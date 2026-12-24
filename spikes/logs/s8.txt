@@ -1,0 +1,13 @@
+getLogs RPC Request failed.
+getLogs RPC Request failed.
+getLogs RPC Request failed.
+getLogs RPC Request failed.
+getLogs RPC Request failed.
+getLogs RPC Request failed.
+head 149954420n public-decryption events found 121 distinct contracts 6
+DECRYPTED contract 0x7B73426b28646E04d3Fda3236f82c6918212d3BD tx 0x820b45e64efd33f0118c0065c79b70636a1d423dcc5dc69e4fc0eb20bb6ee2fa {"0x69a85c7ededa8d6b7ed50152ac4ddc15a4581d9a5eff00000000000000610000":true} 4752ms
+  signatures accepted by KMS contract: true
+DECRYPTED contract 0xa433d936768fEaF940C06F426ec735bFd84db4C7 tx 0x5f6dbde726c5fd0b8f825ae069106da34ec21bb381dbca022a5e94c9ad2e06a3 {"0xaed737595885b1999cf016030785a6e20aea996859ff00000000000000610000":false} 2774ms
+  signatures accepted by KMS contract: true
+DECRYPTED contract 0x3cAEF27f1b2277b8680cbE408D85225bE08d5162 tx 0x3b96ee68ae6999be2d6d50c1c74f450d745b11a72735bdfb8e1e8f2ba51de1ec {"0x0a185db66da4807b27f6d101093e929d7fe82ed68bff00000000000000610500":"10000000"} 2769ms
+  signatures accepted by KMS contract: true

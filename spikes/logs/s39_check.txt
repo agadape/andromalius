@@ -1,0 +1,6 @@
+0xeb26f0 day 1 block 90517443 direct 11.0988 page 11.0989 off 0.00% of total
+0xeb26f0 day 7 block 91667891 direct 13.9689 page 13.9689 off 0.00% of total
+0xeb26f0 day 21 block 94352259 direct 14.0116 page 14.0116 off 0.00% of total
+0x40828c day 1 block 104319621 direct 3.1359 page 3.1359 off 0.00% of total
+0x40828c day 7 block 105470874 direct 6.8600 page 6.8600 off 0.00% of total
+0x40828c day 21 block 108157938 direct 7.7980 page 7.7980 off 0.00% of total

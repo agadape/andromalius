@@ -1,0 +1,31 @@
+[smolmix] starting tunnel...
+this new storage will not use any encryption
+attempting to load cryptographic keys...
+Websocket to "wss://nym-exit.node9.vinlexnodes.xyz:9001/" is now open!
+finished registration with gateway 2EJk2oBtjq7Qik5V9Yxs8RXnBU9BhRLLj3biLCXksRWA
+attempting to load cryptographic keys...
+attempting to load cryptographic keys...
+Websocket to "wss://nym-exit.node9.vinlexnodes.xyz:9001/" is now open!
+[smolmix] no IPR specified, auto-discovering...
+[smolmix] auto-discovered 613 IPR candidate(s); preferred v1.46.0: 6yHmsTF7SLsxWGfinMy153vdCgYKc1fNz1PoCPBem1Vw.212JyRsuA9bp63vNJGaXp2aEyucq1bttk6zHfXE22RPL@A87Dg2wJ9zjd9tQ568oCUcRYSi6EcxMPSgDb1gdFWdKn
+[smolmix] connecting to IPR 6yHmsTF7SLsxWGfinMy153vdCgYKc1fNz1PoCPBem1Vw.212JyRsuA9bp63vNJGaXp2aEyucq1bttk6zHfXE22RPL@A87Dg2wJ9zjd9tQ568oCUcRYSi6EcxMPSgDb1gdFWdKn...
+[ipr] sending connect handshake...
+[smolmix] IPR connected: 6yHmsTF7SLsxWGfinMy153vdCgYKc1fNz1PoCPBem1Vw.212JyRsuA9bp63vNJGaXp2aEyucq1bttk6zHfXE22RPL@A87Dg2wJ9zjd9tQ568oCUcRYSi6EcxMPSgDb1gdFWdKn (in 2.817231s)
+[smolmix] tunnel ready
+## tunnel 12760ms
+## start MIX POST bsc-testnet-rpc.publicnode.com/ req 136
+## fail  MIX POST bsc-testnet-rpc.publicnode.com/ This operation was aborted 10011ms
+## start MIX POST bsc-testnet-rpc.publicnode.com/ req 136
+## fail  MIX POST bsc-testnet-rpc.publicnode.com/ This operation was aborted 10000ms
+## start MIX POST bsc-testnet-rpc.publicnode.com/ req 136
+## done  MIX POST bsc-testnet-rpc.publicnode.com/ 200 bytes 231 5008ms
+## start MIX POST bsc-testnet-rpc.publicnode.com/ req 136
+## done  MIX POST bsc-testnet-rpc.publicnode.com/ 200 bytes 231 1635ms
+## start MIX POST bsc-testnet-rpc.publicnode.com/ req 136
+## done  MIX POST bsc-testnet-rpc.publicnode.com/ 200 bytes 231 1021ms
+## start MIX GET relayer.testnet.zama.org/v2/keyurl req 0
+## done  MIX GET relayer.testnet.zama.org/v2/keyurl 200 bytes 578 27485ms
+## start MIX GET zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/PublicKey/040000000000000000000000000000000000000000 req 0
+## start MIX GET zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/050000000000000000000000000000000000000000000000 req 0
+## done  MIX GET zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/PublicKey/040000000000000000000000000000000000000000 200 bytes 33018 10639ms
+## HARD STOP 80s

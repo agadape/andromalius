@@ -1,0 +1,46 @@
+## tunnel 0ms
+## start CLEAR POST bsc-testnet-rpc.publicnode.com/ req 136
+## done  CLEAR POST bsc-testnet-rpc.publicnode.com/ 200 bytes 231 332ms
+## start CLEAR POST bsc-testnet-rpc.publicnode.com/ req 136
+## done  CLEAR POST bsc-testnet-rpc.publicnode.com/ 200 bytes 231 226ms
+## start CLEAR POST bsc-testnet-rpc.publicnode.com/ req 136
+## done  CLEAR POST bsc-testnet-rpc.publicnode.com/ 200 bytes 231 227ms
+## start CLEAR GET relayer.testnet.zama.org/v2/keyurl req 0
+## done  CLEAR GET relayer.testnet.zama.org/v2/keyurl 200 bytes 578 856ms
+## start CLEAR GET zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/PublicKey/040000000000000000000000000000000000000000 req 0
+## start CLEAR GET zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/050000000000000000000000000000000000000000000000 req 0
+## done  CLEAR GET zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/PublicKey/040000000000000000000000000000000000000000 200 bytes 33018 914ms
+## done  CLEAR GET zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/050000000000000000000000000000000000000000000000 200 bytes 4571368 3516ms
+## start CLEAR POST ethereum-sepolia-rpc.publicnode.com/ req 47
+## done  CLEAR POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 45 257ms
+## start CLEAR POST ethereum-sepolia-rpc.publicnode.com/ req 136
+## done  CLEAR POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 231 264ms
+## start CLEAR POST ethereum-sepolia-rpc.publicnode.com/ req 136
+## done  CLEAR POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 103 278ms
+## start CLEAR POST ethereum-sepolia-rpc.publicnode.com/ req 136
+## done  CLEAR POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 103 296ms
+## start CLEAR POST ethereum-sepolia-rpc.publicnode.com/ req 200
+## done  CLEAR POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 5031 227ms
+## start CLEAR POST ethereum-sepolia-rpc.publicnode.com/ req 200
+## done  CLEAR POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 4135 365ms
+## start CLEAR POST ethereum-sepolia-rpc.publicnode.com/ req 47
+## done  CLEAR POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 45 217ms
+## start CLEAR POST ethereum-sepolia-rpc.publicnode.com/ req 137
+## done  CLEAR POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 232 299ms
+## start CLEAR POST ethereum-sepolia-rpc.publicnode.com/ req 137
+## done  CLEAR POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 104 207ms
+## start CLEAR POST ethereum-sepolia-rpc.publicnode.com/ req 137
+## done  CLEAR POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 104 216ms
+## start CLEAR POST ethereum-sepolia-rpc.publicnode.com/ req 201
+## done  CLEAR POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 5032 240ms
+## start CLEAR POST ethereum-sepolia-rpc.publicnode.com/ req 201
+## done  CLEAR POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 4136 224ms
+## start CLEAR POST relayer.testnet.zama.org/v2/input-proof req 37792
+## done  CLEAR POST relayer.testnet.zama.org/v2/input-proof 202 bytes 128 335ms
+## start CLEAR GET relayer.testnet.zama.org/v2/input-proof/9068b374-89f6-40c6-b672-eb6f1ab86e8f req 0
+## done  CLEAR GET relayer.testnet.zama.org/v2/input-proof/9068b374-89f6-40c6-b672-eb6f1ab86e8f 200 bytes 620 233ms
+## start CLEAR POST bsc-testnet-rpc.publicnode.com/ req 137
+## done  CLEAR POST bsc-testnet-rpc.publicnode.com/ 200 bytes 104 517ms
+## start CLEAR POST bsc-testnet-rpc.publicnode.com/ req 137
+## done  CLEAR POST bsc-testnet-rpc.publicnode.com/ 200 bytes 488 247ms
+## encrypt over nym OK 0x211f3957508a3689fae9ddc5d2a870d87cf18469d60000000000000000610500 14241ms

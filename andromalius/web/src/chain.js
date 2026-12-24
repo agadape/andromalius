@@ -1,0 +1,150 @@
+// Reads and writes. No keys, no server: the page talks to a public BSC node and to the visitor's own wallet.
+import { createPublicClient, createWalletClient, custom, fallback, http, parseAbi, keccak256, getAddress, isAddress, BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from 'viem';
+import { CHAIN, RPC, COIL_TEMPLATE, FIRST_COIL, TOKEN_TEMPLATES, FORWARD_CODE, FORWARD_BEACON } from './config.js';
+
+export const pub = createPublicClient({ chain: CHAIN, transport: fallback(RPC.map(u => http(u, { timeout: 12000, retryCount: 2 }))), pollingInterval: 1500, batch: { multicall: true } });
+const UNIT = 10n ** 18n, BEACON_SLOT = '0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50';
+
+const TOKEN = parseAbi(['function name() view returns (string)', 'function symbol() view returns (string)', 'function totalSupply() view returns (uint256)', 'function founder() view returns (address)', 'function rateHolder() view returns (uint256)',
+  'function balanceOf(address) view returns (uint256)', 'function allowance(address,address) view returns (uint256)', 'function approve(address,uint256) returns (bool)', 'function claimableFee(address) view returns (uint256)', 'function claimFee()']);
+const FORWARD = parseAbi(['function clonedVault() view returns (address)']);
+const COIL = parseAbi(['struct Status { address creator; uint256 balance; uint256 paid; uint256 unlocked; uint256 pending; uint256 roundId; uint8 delays; uint8 dripsLeft; bool abandoned; uint64 start; uint64 stepTime; uint64 voteTime; uint64 absentAfter; uint64 nextRequestAt; uint64 nextDripAt; }',
+  'function status() view returns (Status)', 'function taxVaultToken() view returns (address)', 'function seal() view returns (address)', 'function request()', 'function settle()', 'function checkIn()', 'function shareWithHolders()',
+  'error NotCreator()', 'error VaultAbandoned()', 'error RequestPending()', 'error NothingUnlocked()', 'error NothingPending()', 'error VoteRunning()', 'error TooEarly()', 'error CreatorStillHere()']);
+const SEALABI = parseAbi(['struct Round { uint64 end; uint64 closedAt; uint64 counted; uint32 voters; uint8 state; bytes32 verdict; }', 'struct Seat { uint64 locked; uint64 counted; bytes32 objects; uint256 rewardMark; }',
+  'function round(uint256) view returns (Round)', 'function seatOf(address) view returns (Seat)', 'function rewardOf(address) view returns (uint256)', 'function counted() view returns (uint64)', 'function voters() view returns (uint32)', 'function cap() view returns (uint64)', 'function quorum() view returns (uint64)', 'function totalLocked() view returns (uint256)', 'function waitingRemovals() view returns (uint256)',
+  'function join(uint64 wholeTokens, bytes32 ballot, bytes proof)', 'function sealAgain(bytes32 ballot, bytes proof)', 'function leave()', 'function claimReward()', 'function close()', 'function finalize(bytes,bytes)', 'function removeLeft(uint256)',
+  'error WrongState()', 'error TooEarly()', 'error WindowRunning()', 'error CloseFirst()', 'error RemoveFirst()', 'error AlreadyJoined()', 'error NotJoined()', 'error NothingLocked()', 'error TokenTakesFee()']);
+export const ROUND = { None: 0, Open: 1, Counting: 2, Released: 3, Objected: 4 };
+
+const clone = a => `0x363d3d373d3d3d363d73${a.slice(2).toLowerCase()}5af43d82803e903d91602b57fd5bf3`;
+const read = (address, abi, functionName, args = []) => pub.readContract({ address, abi, functionName, args });
+const pause = ms => new Promise(ok => setTimeout(ok, ms));
+
+/** Is this token's royalty really held? Answers with a reason, and never trusts what the token says about itself. */
+export async function inspect(input) {
+  if (!isAddress(input, { strict: false })) return { ok: false, why: 'address' };
+  // asked in parallel because each trip to a public node is slow; nothing is believed until the code checks pass
+  const token = getAddress(input.toLowerCase()), maybe = p => p.catch(() => undefined);
+  const [code, name, symbol, founder, supply, holderShare] = await Promise.all([pub.getCode({ address: token }), ...['name', 'symbol', 'founder', 'totalSupply', 'rateHolder'].map(f => maybe(read(token, TOKEN, f)))]);
+  if (!code) return { ok: false, why: 'empty', token };
+  const base = { token, name, symbol };
+  if (!TOKEN_TEMPLATES.some(t => clone(t) === code.toLowerCase())) return { ok: false, why: 'unknown', ...base };
+  if (!founder || supply === undefined || holderShare === undefined) throw new Error('incomplete answer');
+  const [fcode, beacon, coil] = await Promise.all([pub.getCode({ address: founder }), pub.getStorageAt({ address: founder, slot: BEACON_SLOT }), maybe(read(founder, FORWARD, 'clonedVault'))]);
+  if (!fcode || keccak256(fcode) !== FORWARD_CODE || !beacon?.toLowerCase().endsWith(FORWARD_BEACON.slice(2))) return { ok: false, why: 'direct', ...base };
+  if (!coil) throw new Error('incomplete answer');
+  const [ccode, bound, seal] = await Promise.all([pub.getCode({ address: coil }), maybe(read(coil, COIL, 'taxVaultToken')), maybe(read(coil, COIL, 'seal'))]);
+  if (ccode?.toLowerCase() === clone(FIRST_COIL) && bound === token) return { ok: false, why: 'first', ...base };
+  if (ccode?.toLowerCase() !== clone(COIL_TEMPLATE) || bound !== token) return { ok: false, why: 'other', ...base };
+  if (!seal) throw new Error('incomplete answer');
+  return { ok: true, coil, seal, supply: supply / UNIT, holderShare: Number(holderShare), ...base };
+}
+
+/** Current state of the vault, its sealed ballots, the latest release and, when a wallet is connected, that wallet's part in it. */
+export async function load(t, me) {
+  const seal = (f, args) => read(t.seal, SEALABI, f, args), [block, s, counted, voters, cap, quorum] = await Promise.all([pub.getBlock(), read(t.coil, COIL, 'status'), ...['counted', 'voters', 'cap', 'quorum'].map(f => seal(f))]);
+  const [r, mine] = await Promise.all([s.roundId ? seal('round', [s.roundId]) : null, me ? part() : null]);
+  async function part() {
+    const [tokens, claimable, seat, known, total, unclaimed] = await Promise.all([read(t.token, TOKEN, 'balanceOf', [me]), read(t.token, TOKEN, 'claimableFee', [me]), seal('seatOf', [me]), seal('rewardOf', [me]), seal('totalLocked'), read(t.token, TOKEN, 'claimableFee', [t.seal])]);
+    return { tokens: tokens / UNIT, claimable, locked: seat.locked, counted: seat.counted, ballot: seat.objects, reward: known + (total ? unclaimed * seat.locked / total : 0n), creator: me.toLowerCase() === s.creator.toLowerCase() };
+  }
+  const n = Number; // the values below are unix times or small counts
+  // the contract fixes both limits when the first holder joins
+  return { ...s, now: n(block.timestamp), at: Date.now(), start: n(s.start), stepTime: n(s.stepTime), voteTime: n(s.voteTime), absentAfter: n(s.absentAfter), nextRequestAt: n(s.nextRequestAt), nextDripAt: n(s.nextDripAt), counted, voters, cap: cap || t.supply / 100n, quorum: quorum || t.supply / 100n * 5n, round: r && { ...r, id: s.roundId, end: n(r.end), closedAt: n(r.closedAt) }, mine };
+}
+
+/** Fewest other wallets that would have to give away their ballots before one opened answer shows yours. Same rule as The Seal: 60% of what is counted. */
+export function helpers(total, mine, cap) {
+  const need = (total * 6000n + 9999n) / 10000n, up = (a, b) => a <= 0n ? 0n : (a + b - 1n) / b;
+  const passed = total - mine < need ? 0n : (total - mine - need) / cap + 1n, failed = up(need - mine, cap);
+  return Number(passed < failed ? passed : failed);
+}
+
+// ---------------------------------------------------------------- wallet
+const found = new Map();
+export const wallets = () => { const l = [...found.values()]; return l.length ? l : window.ethereum ? [{ info: { name: 'Browser wallet', uuid: 'injected' }, provider: window.ethereum }] : []; };
+export const discover = () => { addEventListener('eip6963:announceProvider', e => found.set(e.detail.info.uuid, e.detail)); dispatchEvent(new Event('eip6963:requestProvider')); };
+let wallet = null, kit = null;
+export async function connect(provider, onChange) {
+  const use = a => { kit = null; wallet = a ? createWalletClient({ account: getAddress(a), chain: CHAIN, transport: custom(provider) }) : null; return wallet?.account.address ?? null; };
+  const [account] = await provider.request({ method: 'eth_requestAccounts' });
+  provider.on?.('accountsChanged', a => { if (wallet) onChange(use(a[0])); });
+  return use(account);
+}
+export const disconnect = () => { wallet = null; kit = null; warm = null; };
+export const onTestnet = async () => await wallet?.getChainId() === CHAIN.id;
+export const height = () => pub.getBlockNumber({ cacheTime: 0 });
+export async function rightChain() {
+  if (await wallet.getChainId() === CHAIN.id) return;
+  try { await wallet.switchChain({ id: CHAIN.id }); } catch (e) { if (rejected(e)) throw e; await wallet.addChain({ chain: CHAIN }); await wallet.switchChain({ id: CHAIN.id }); }
+}
+// Every write is tried on a read-only node first, so a mistake costs no gas.
+async function send(address, abi, functionName, args = [], say = () => {}) {
+  if (!wallet) throw new Error('no wallet');
+  await rightChain(); const account = wallet.account;
+  await pub.simulateContract({ account: account.address, address, abi, functionName, args });
+  say('Confirm in your wallet.'); const hash = await wallet.writeContract({ address, abi, functionName, args });
+  say('Waiting for BNB Chain.', hash); const r = await pub.waitForTransactionReceipt({ hash, timeout: 90000 }); if (r.status !== 'success') throw new Error('reverted'); return hash;
+}
+
+// ---------------------------------------------------------------- sealed ballot
+// The Zama kit is large, so it loads only when someone votes or opens a verdict.
+const zama = () => kit ??= (async () => {
+  const [{ ZamaSDK }, { web }, { createConfig }, { bscTestnet: z }] = await Promise.all([import('@zama-fhe/sdk'), import('@zama-fhe/sdk/web'), import('@zama-fhe/sdk/viem'), import('@zama-fhe/sdk/chains')]);
+  const chain = { ...z, network: RPC[0] };
+  return new ZamaSDK(createConfig({ chains: [chain], publicClient: pub, walletClient: wallet, relayers: { [chain.id]: web() }, telemetry: 'off' }));
+})().catch(e => { kit = null; throw e; });
+// The first ballot costs 16 s and later ones 6 s, so a throwaway one (always "no", never sent to the chain) is sealed while the holder fills in the form.
+let warm = null;
+export const warmUp = t => { if (wallet) warm ??= encrypt(t.seal, false).catch(() => { warm = null; }); };
+
+const encrypt = async (seal, objects) => (await zama()).encrypt({ values: [{ type: 'ebool', value: objects }], contractAddress: seal, userAddress: wallet.account.address });
+
+/** Locks tokens with a first ballot, or replaces the ballot of a wallet that is already in. */
+export async function ballot(t, whole, objects, say) {
+  const me = wallet.account.address, allowed = async () => await read(t.token, TOKEN, 'allowance', [me, t.seal]) >= whole * UNIT;
+  say('Sealing your ballot in this browser. This can take half a minute.');
+  const sealed = (await warm, await encrypt(t.seal, objects)), b = [sealed.encryptedValues[0], sealed.inputProof];
+  if (!whole) return send(t.seal, SEALABI, 'sealAgain', b, (m, h) => say(`Replacing your sealed ballot. ${m}`, h));
+  if (!await allowed()) {
+    await send(t.token, TOKEN, 'approve', [t.seal, whole * UNIT], (m, h) => say(`Step 1 of 2: allow The Seal to lock your tokens. ${m}`, h));
+    for (let i = 0; i < 8 && !await allowed(); i++) await pause(1500); // public nodes can lag a block behind
+  }
+  return send(t.seal, SEALABI, 'join', [whole, ...b], (m, h) => say(`Last step: send the sealed ballot. ${m}`, h));
+}
+
+/** Counts the ballots, opens the one public answer and applies it. Picks up wherever the last visitor stopped. */
+export async function count(t, id, say, refresh) {
+  const round = async not => { let r; for (let i = 0; i < 8; i++) { r = await read(t.seal, SEALABI, 'round', [id]); if (r.state !== not) break; await pause(1500); } return r; };
+  let r = await round();
+  if (r.state === ROUND.Open) {
+    if (await read(t.seal, SEALABI, 'waitingRemovals')) await send(t.seal, SEALABI, 'removeLeft', [20n], (m, h) => say(`Taking out ballots of holders who left. ${m}`, h));
+    await send(t.seal, SEALABI, 'close', [], (m, h) => say(`Counting the sealed ballots. ${m}`, h)); r = await round(ROUND.Open); await refresh();
+  }
+  if (r.state === ROUND.Counting) {
+    say('Asking Zama to open the verdict, and nothing else.'); const sdk = await zama(); let d;
+    for (let i = 0; !d; i++) try { d = await sdk.decryption.decryptPublicValues([r.verdict]); } catch (e) { if (i > 8) throw e; await pause(3000); }
+    await send(t.seal, SEALABI, 'finalize', [d.abiEncodedClearValues, d.decryptionProof], (m, h) => say(`Posting the signed verdict. ${m}`, h)); await round(ROUND.Counting); await refresh();
+  }
+  return send(t.coil, COIL, 'settle', [], (m, h) => say(`Applying the verdict. ${m}`, h));
+}
+export const leave = (t, say) => send(t.seal, SEALABI, 'leave', [], say);
+export const reward = (t, say) => send(t.seal, SEALABI, 'claimReward', [], say);
+export const request = (t, say) => send(t.coil, COIL, 'request', [], say);
+export const checkIn = (t, say) => send(t.coil, COIL, 'checkIn', [], say);
+export const share = (t, say) => send(t.coil, COIL, 'shareWithHolders', [], say);
+export const claim = (t, say) => send(t.token, TOKEN, 'claimFee', [], say);
+
+const WORDS = { NotCreator: 'Only the creator can do that.', VaultAbandoned: 'The creator was away too long. This royalty now belongs to the holders.', RequestPending: 'A release is already being decided.', NothingUnlocked: 'There is nothing to release yet.', NothingPending: 'This was already applied.', VoteRunning: 'The ballots are not counted yet.', TooEarly: 'It is too early for that. Wait for the timer.', CreatorStillHere: 'The creator is still active.', WrongState: 'Someone else was faster. The page now shows the new state.', WindowRunning: 'A release is being decided. You can leave when it ends.', CloseFirst: 'The ballots of this release have to be counted first.', RemoveFirst: 'Someone left in the meantime. Try once more.', AlreadyJoined: 'This wallet already has a ballot in place.', NotJoined: 'This wallet has no ballot here.', NothingLocked: 'That is less than one token.', TokenTakesFee: 'This token takes a fee on transfers, so it cannot be locked.' };
+const rejected = e => e?.code === 4001 || (e instanceof BaseError && !!e.walk(x => x instanceof UserRejectedRequestError || x?.code === 4001));
+export function explain(e) {
+  if (rejected(e)) return 'You cancelled it in your wallet. Nothing was sent.';
+  if (e?.code === -32002) return 'Your wallet already has a request open. Finish it there.';
+  if (e instanceof BaseError) {
+    const name = e.walk(x => x instanceof ContractFunctionRevertedError)?.data?.errorName; if (WORDS[name]) return WORDS[name];
+    if (/insufficient funds/i.test(e.message)) return 'This wallet needs a little test BNB for gas.';
+    if (/exceeds balance/i.test(e.message)) return 'This wallet does not hold that many tokens.';
+  }
+  console.error(e); return 'No clear answer came back. Look at the state above before you try again.';
+}

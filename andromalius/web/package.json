@@ -1,0 +1,25 @@
+{
+  "name": "andromalius-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5220 --strictPort --host 127.0.0.1",
+    "test:wallet": "vite --config test/vite.config.js --port 5221 --strictPort --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --port 5222 --strictPort --host 127.0.0.1",
+    "test:bundle": "vite build --config test/vite.config.js && vite preview --config test/vite.config.js --host 127.0.0.1 --port 5223 --strictPort"
+  },
+  "dependencies": {
+    "@fontsource/grenze": "^5.3.1",
+    "@fontsource/grenze-gotisch": "^5.3.1",
+    "@tanstack/query-core": "^5.108.9",
+    "@zama-fhe/sdk": "^3.10.0",
+    "viem": "^2.58.15"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

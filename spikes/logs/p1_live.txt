@@ -1,0 +1,16 @@
+OK   sdk import {"exports":438,"deployments":["11155111"],"manifest":["deposit","ragequit","transact_1x1","transact_1x2","transact_1x3","transact_1x4","transact_1x5","transact_2x1","transact_2x2","transact_2x3","transact_2x4","transact_2x5","transact_3x1","transact_3x2","transact_3x3","transact_3x4","transact_3x5","transact_4x1","transact_4x2","transact_4x3","transact_4x4","transact_4x5","transact_5x1","transact_5x2","transact_5x3","transact_5x4","transact_5x5"]} 721ms
+OK   relayer details [200,11102,"{\"version\":\"1.2.0\",\"chains\":[{\"id\":4114,\"name\":\"citrea\",\"type\":\"evm\",\"contracts\":{\"entrypoint\":\"0xca1e072236D231130059eeA6Bfceb7F4e9a1F0C3\",\"poolVault\":\"0x0Eb42804BF897662aF851370eaeAdcDBEC1b97ed\",\"relay\":\"0x01a8Fa4dbb60187aD8d3c3d08E7Fb8C14198A461\"},\"swapsSupported\":false,\"destinationCallsSupported\":false,\"assets\":[{\"address\":\"0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE\",\"ticker\":\"CBTC\",\"fixedFeeAmount\":\"21000\",\"feeBPS\":\"10\"},{\"address\":\"0x9f3096Bac87e7F03DC09b0B416eB0DF837304dc4\",\"ticker\":\"USDT.e\",\"fixedFeeAmount\":\"21000\",\"feeBPS\":\"10\"},{\"address\":\"0xE045e6c36cF77FAA2CfB54466D71A3aEF7bbE839\",\"ticker\":\"USDC.e\",\"fixedFeeAmount\":\"21000\",\"feeBPS\":\"10\"},{\"address\":\"0x8D82c4E3c936C7B5724A382a9c5a"] 1181ms
+OK   relayer CORS "http://localhost:5173" 1163ms
+OK   ASP public-key [200,"{\"publicKey\":\"0x3f651e2321b9b78c3690064b025b610942cbf755e28d44726378cf853cfd8f34\"}"] 1836ms
+FAIL code Keystore HTTP request failed.
+FAIL vault BNB HTTP request failed.
+FAIL code PoolVault HTTP request failed.
+FAIL MAX_BATCH HTTP request failed.
+FAIL code Relay HTTP request failed.
+FAIL code Entrypoint HTTP request failed.
+OK   vault BNB "1.048837877686721329" 1081ms
+OK   code Relay 6698 1082ms
+OK   code Entrypoint 142 1097ms
+OK   code PoolVault 142 1118ms
+OK   MAX_BATCH "10" 1097ms
+OK   code Keystore 142 1111ms

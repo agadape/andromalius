@@ -1,0 +1,51 @@
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from ..\.env // tip: ⌘ suppress logs { quiet: true }
+{
+  "fork": "C:\\BNB Privacy\\andromalius\\openfour-testnet.json",
+  "core": "0xb9a687325b36675c9ed7c4a717458d488b7d0b28",
+  "presets": [
+    "bondingTaxV1"
+  ],
+  "raiseAmount": "0.05",
+  "buyBudget": "0.06",
+  "doSell": false,
+  "skipBuy": false,
+  "forwardVault": true,
+  "taxVaultTemplate": "0xF11E5B71E01bE99A0E6535EbDd3118E49B90ff50"
+}
+{
+  "preset": "bondingTaxV1",
+  "presetId": "1778027615723",
+  "token": "0x4977f6bCfcE997a29e69738C74B61C80B9abD46b",
+  "quote": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+  "raiseAmount": "0.05",
+  "createTx": "0x99da1baa18baa220c0d6d9528754ecf302bbb69bafe49db0b5adf5678bd8cc69",
+  "vault": "0x4B7C9DA2AcDab8f92de86f5b11191b8014C9607c",
+  "forwardVault": {
+    "enabled": true,
+    "template": "0xF11E5B71E01bE99A0E6535EbDd3118E49B90ff50",
+    "taxVaultTypeId": "0x31305495a6a67b3607bd1db8a49c23bbd2dc1d0fc23df7f46f7c94da62d6c99a"
+  },
+  "buyTx": "0x6d8b3b6019f37b4099bcb22b27dfaa4146acd76ee7bdc38467108ff5a927e6e5",
+  "buyRounds": 1,
+  "vaultState": {
+    "soldOut": true,
+    "phase": "Migrated",
+    "totalRaised": "0.049999999999999997",
+    "remainingForSale": "0"
+  },
+  "migrate": {
+    "auto": true,
+    "note": "sold-out buy already migrated (do not call migrate again)"
+  }
+}
+wrote C:\BNB Privacy\spikes\openfour\src\developer\fork-deploy\out\create-test-preset-result.json
+token 0x4977f6bCfcE997a29e69738C74B61C80B9abD46b coil 0xb7A1F6Ae46739B870326EcbEdEc67aA80c2ea27b seal 0x085042B7110743136534F77b13C710CFEd3E9bE8 held 0.000000000000000000 wallet 0.086066607690724730
+0xfe9a82383f11e10ef468fd4409d8e5534c0dc3b597280690ea18c1d997f7a9e1
+0x68ba6d5b30f0ca40db07a30eab2a1d6b8737cade9c83ae39d67da00ba78078ff
+0xf76fc771824b59b4345298f32260f7d2b63e3d8a8be64ca2229960e6c9842676
+0x6325d570a0a8b77bd4c9b0b7bef7a71d25bb829f2f25c7096ab7c65c3086d377
+0x9b3e034b56A405571ef75a9989dcd69C7501706d 150000000000000000000000000 [1.5e26] gas 0.000926352900000000
+0x1d2D7ddF59EfbAe6a0E2936825D61ea0681C034C 150000000000000000000000000 [1.5e26] gas 0.001448825100000000
+0x298d10aD8EA575AC7C1f41265cc92007943b5B8d 150000000000000000000000000 [1.5e26] gas 0.001383775000000000
+0xB070D545F80d62e79A51dfa940b2F21b73cc448f 150000000000000000000000000 [1.5e26] gas 0.001399033800000000

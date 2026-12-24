@@ -1,0 +1,7 @@
+volume lookup missed 0 | pays a founder 840 of 1104 | quote is WBNB 723
+age 0-2d n=1 median vol24 $8165.15 | vol>$1k: 1 | vol>$10k: 0 | median lifetime founder pay 48.32 BNB
+age 2-7d n=4 median vol24 $1876.72 | vol>$1k: 2 | vol>$10k: 0 | median lifetime founder pay 12.38 BNB
+age 7-30d n=10 median vol24 $34.96 | vol>$1k: 3 | vol>$10k: 2 | median lifetime founder pay 5.89 BNB
+age 30-90d n=40 median vol24 $0 | vol>$1k: 1 | vol>$10k: 1 | median lifetime founder pay 12.41 BNB
+age 90-999d n=785 median vol24 $0 | vol>$1k: 9 | vol>$10k: 2 | median lifetime founder pay 44336714.42 BNB
+HARD STOP at 225 of 230

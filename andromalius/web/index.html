@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Andromalius</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Holds a token creator's royalty from launch. Sealed ballots of the holders wait for every release.">
+<meta property="og:title" content="Andromalius: creators get paid for staying">
+<meta property="og:description" content="Holds a token creator's royalty from launch. Sealed ballots of the holders wait for every release.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://andromalius.vercel.app/"><meta property="og:image" content="https://andromalius.vercel.app/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://andromalius.vercel.app/">
+<meta name="theme-color" content="#2a0710">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f7a13c'/%3E%3Cpath d='M16 5a11 11 0 1 0 11 11' fill='none' stroke='%232a0710' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='m16 11 4 5-4 5-4-5z' fill='%237d0f22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="#">Andromalius</a>
+  <ul class="ways" id="ways"><li><a href="#how">How it works</a></li><li><a href="#check">Tokens</a></li><li><a href="#replay">Rewind</a></li><li><a href="#questions">Questions</a></li></ul>
+  <div><button id="sound" aria-pressed="false" aria-label="Sound off"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 29V8q0-5 4-5 2 0 2 2t-2 2q9-3 18 0-2 0-2-2t2-2q4 0 4 5v21h-3V10H6v19z"/><path fill-rule="evenodd" d="M16 12a7.500 7.500 0 1 0 0 15 7.500 7.500 0 0 0 0-15m0 4.500a3 3 0 1 1 0 6 3 3 0 0 1 0-6"/><path class="ring" d="M7.500 15q-2.500 4.500 0 9M24.500 15q2.500 4.500 0 9"/></svg><span class="lab"><span>Sound off</span></span></button><a class="tocheck" href="#check" aria-label="Tokens"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M16 1c1 6 10 10 10 18 0 4-4 5-4 8h-4v4h-4v-4h-4c0-3-4-4-4-8C6 11 15 7 16 1m0 9-3.500 5.500L16 21l3.500-5.500zM11 19.500a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3m10 0a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3"/></svg><span class="lab"><span>Tokens</span></span></a><button id="wallet" aria-label="Connect wallet"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M9 2q3.500 2.500 7 0 3.500 2.500 7 0-.5 4.500-3 7h-8Q9.500 6.500 9 2m2.500 9.500h9Q29 17 29 24q0 6.500-7 6.500H10Q3 30.500 3 24q0-7 8.500-12.500M16 15.500 12 21l4 5.500 4-5.500z"/><path class="tie" d="M10 10.300h12"/></svg><span class="lab"><span>Connect wallet</span></span></button><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="ways"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7h24v3.500H4zM4 14.300h24v3.500H4zM4 21.600h24v3.500H4z"/></svg></button></div>
+</nav>
+<div id="purse" role="dialog" aria-label="Your wallet" hidden></div>
+<main class="track" id="top"><div class="stage">
+  <canvas id="c" role="img" aria-label="Shadow puppets on a lamp-lit cloth"></canvas>
+  <section class="beat hero" data-a="0" data-b=".1"><h1>Andromalius</h1><p>Creators get paid for staying.</p><div class="acts"><a class="go" href="#try">Try a sealed vote</a><a class="go soft" href="#check">Open a live token</a></div></section>
+  <section class="beat ink" data-a=".105" data-b=".16"><h2>Some creators stay. Some do not.</h2></section>
+  <section class="beat b1" data-play="hang" data-a=".17" data-b=".3"><h2>A hand reaches for the gold</h2><p>On Four.meme a tax token pays its creator from day one. Here the serpent holds the royalty first.</p></section>
+  <section class="beat b2" data-play="coil" data-a=".32" data-b=".56"><h2>Four turns, <output data-steps>100%</output> paid</h2><p>One turn opens at each step. Every release has to be asked for, and the holders’ ballots are already waiting.</p></section>
+  <section class="beat b3" data-play="raise" data-a=".59" data-b=".74"><h2>The crowd answers in the dark</h2><p>Lock tokens and seal your ballot once. It counts in every release, and not even the creator knows how many object.</p></section>
+  <section class="beat dark b4" data-a=".77" data-b=".87"><h2>One light tells the verdict</h2><p>Objection passed, or not. Never the ballots, never how many tokens objected.</p></section>
+  <section class="beat b5" data-play="slip" data-a=".89" data-b="1"><h2>The creator slips away. <br>The gold does not</h2><p>The held royalty is shared among all holders in ten parts.</p></section>
+  <div class="marks" role="group" aria-label="Scenes"></div>
+</div></main>
+<section id="how">
+  <h2>How it works</h2>
+  <ol>
+    <li><div class="pic" data-pic="held"></div><h3>The serpent holds the royalty</h3><p>A creator launches a tax token with The Coil as its royalty receiver. It cannot be added later.</p></li>
+    <li><div class="pic" data-pic="holders"></div><h3>Holders seal once</h3><p>They lock tokens with an encrypted ballot. It counts before every release, until they change it or leave.</p></li>
+    <li><div class="pic" data-pic="ask"></div><h3>The creator asks</h3><p>A quarter unlocks at each step. The ballots are counted sealed, and only a yes or no is opened.</p></li>
+    <li><div class="pic" data-pic="paid"></div><h3>Paid now, or one step later</h3><p>No objection pays the creator. An objection delays the release, twice in a row at most.</p></li>
+  </ol>
+  <dl><div><dt>1%</dt><dd>of the supply is the most one wallet can count for</dd></div><div><dt>5%</dt><dd>of the supply has to be locked before anything is counted</dd></div><div><dt>60%</dt><dd>of what is counted has to object to delay a release</dd></div><div><dt>10</dt><dd>parts go to all holders if the creator disappears</dd></div></dl>
+</section>
+<section id="seat">
+  <div><h2>Now take a seat in the crowd</h2><p>Seal a ballot in a rehearsal and open the verdict. No wallet, no tokens.</p><a class="go" href="#try">Try a sealed vote</a></div>
+  <div class="hands" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span class="yours" style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span></div><i class="log"></i>
+</section>
+<section id="check">
+  <h2>Pick a token and look inside</h2>
+  <div class="doors">
+    <a class="door" id="demo" href="#"><svg viewBox="-74 -188 148 192" aria-hidden="true"></svg><strong>Copper Serpent</strong><span class="wait">Reading the chain</span></a>
+    <a class="door" id="quick" href="#"><svg viewBox="-74 -188 148 192" aria-hidden="true"></svg><strong>Standing Test</strong><span class="wait">Reading the chain</span></a>
+    <a class="door" id="direct" href="#"><svg viewBox="-74 -188 148 192" aria-hidden="true"></svg><strong>Paid Directly</strong><span class="wait">Reading the chain</span></a>
+  </div>
+</section>
+<section id="replay">
+  <div class="top"><div><h2>Rewind a real Four.meme token</h2><p>See when its creator was really paid, and what The Coil would have released by the same day.</p></div>
+    <form class="look" novalidate><label for="old">Token address on BNB Chain</label><div class="row"><input id="old" spellcheck="false" autocomplete="off" placeholder="0x…"><button>Rewind</button></div><p class="msg" role="status"></p><div class="picks" role="group" aria-label="Examples"></div></form></div>
+  <div class="count"><p class="day" aria-hidden="true">Day 0</p><dl><div class="gold"><dt>The creator got</dt><dd class="paid">0</dd></div><div class="scale"><dt>The Coil would have released</dt><dd class="out">0</dd></div><div class="held"><dt>Still held</dt><dd class="kept">0</dd></div></dl></div>
+  <div class="scene" role="img" aria-label="A heap of coins shows what the creator was paid. A serpent climbs one stair a week and shows what The Coil would have released."></div>
+  <input type="range" min="0" max="35" step="any" value="0" aria-label="Day after launch">
+  <div class="moral"><div><p class="name"></p><h3></h3><p></p><button type="button" class="again">Play it again</button></div>
+    <div class="fine"><p><span class="read"></span> <a class="proof" target="_blank" rel="noreferrer"></a></p><p>The payments are read from the token itself. The Coil’s side is worked out for the same trades, a creator who asks at every step and no objections, before the 6% that goes to its makers.</p><details><summary>See the numbers</summary><table><caption></caption><thead><tr><th scope="col">By</th><th scope="col">Creator got</th><th scope="col">The Coil releases</th></tr></thead><tbody></tbody></table></details></div></div>
+</section>
+<section id="ask"><i id="lit"></i>
+  <div class="lord" aria-hidden="true"></div>
+  <div class="asking"><h2>Is your token’s royalty held?</h2>
+    <form class="look" novalidate><label for="tok">Token address</label><div class="row"><input id="tok" spellcheck="false" autocomplete="off" placeholder="0x…"><button>Check token</button></div><p class="msg" role="status"></p></form></div>
+  <div class="hung"><h2>What stays sealed</h2><svg class="cord" aria-hidden="true"></svg><ul class="shut"><li style="--i:0"><code>0x596f…0500</code><span>Your ballot</span></li><li style="--i:1"><span>Whether you changed it</span></li><li style="--i:2"><span>How many tokens object</span></li><li style="--i:3"><span>How close it was</span></li></ul></div>
+  <div class="hung"><h2>What everyone sees</h2><svg class="cord" aria-hidden="true"></svg><ul class="bared"><li style="--i:0"><b>0x298d…5B8d</b><span>Your wallet</span></li><li style="--i:1"><b>100 million tokens</b><span>The amount you lock</span></li><li style="--i:2"><b>Joined 23 Dec, 05:18</b><span>When you join, seal again or leave</span></li><li style="--i:3"><b>No objection</b><span>The final yes or no</span></li></ul>
+    <p class="source">These are real entries of Standing Test, from one of our test wallets. <a href="https://testnet.bscscan.com/tx/0x642dc616b76d7b345682c640b1f24b605f134d90c81c77c40c1223f1e2fb76c6" target="_blank" rel="noreferrer">See it join</a> and <a href="https://testnet.bscscan.com/tx/0x1aef899f56fd81aa63eec61d2fde0f4029a9fc39e90ea8d3bac688cc7a4a8319" target="_blank" rel="noreferrer">see the answer opened</a>.</p></div>
+  <div class="crowd" aria-hidden="true"></div>
+</section>
+<article id="panel" hidden>
+  <form class="look mine" novalidate><label for="tok2">Token address</label><div class="row"><input id="tok2" spellcheck="false" autocomplete="off"><button>Check token</button></div></form>
+  <p id="stale" role="status" hidden>BNB Chain is not answering. What you see may be old.</p>
+  <div id="head"></div>
+  <div id="facts"></div>
+  <div id="tabs" class="tabs" role="tablist" hidden><button role="tab" id="t-holders" aria-controls="act" aria-selected="true">Holders</button><button role="tab" id="t-creator" aria-controls="act" aria-selected="false">Creator</button></div>
+  <div id="act" role="tabpanel" aria-labelledby="t-holders"></div>
+  <p id="say" role="status" hidden></p>
+  <div id="rules"></div>
+</article>
+<section id="questions"><div class="ahead"><h2>Questions people ask</h2><p>The limits are in here too.</p><a class="go" href="#try">Try a sealed vote</a></div><div class="answers"><details name="q"><summary>Can the creator find out who objects?</summary><p>No. Ballots are encrypted in your browser and added up without being opened. The creator learns one thing per release: whether the objection passed. At least five wallets stand behind every answer.</p></details><details name="q"><summary>What can still be guessed?</summary><p>Your wallet and the amount you lock are public, and locking may already look like doubt. If only one wallet changed its ballot between two releases and the answer flipped, that ballot can be worked out.</p></details><details name="q"><summary>Can I get my tokens back?</summary><p>Yes, at any time except while a release is being decided. You cannot sell them while they are locked.</p></details><details name="q"><summary>What if the creator disappears?</summary><p>After a long silence anyone can start sharing the held royalty with all holders, one tenth at a time. This needs a holder share in the token’s tax settings, set at launch.</p></details><details name="q"><summary>Does this make a token safe?</summary><p>No. It covers the creator’s royalty only. It does not stop a creator from selling their own tokens, and it says nothing about the price.</p></details><details name="q"><summary>Can I add it to a token that already exists?</summary><p>No. The royalty receiver is fixed when a token is launched. You can still rewind an existing token to see what would have happened.</p></details><details name="q"><summary>What if Zama does not answer?</summary><p>You can still leave with your tokens. If a count stays stuck for three days, the release counts as no objection.</p></details><details name="q"><summary>What does it cost?</summary><p>6% of the royalty goes to the makers of Andromalius before it reaches the vault. Holders pay only the network fee.</p></details><details name="q"><summary>Has it been audited?</summary><p>No, and it runs on BSC testnet only. The contracts have 52 tests of their own, and full rounds with real Zama decryption have run on testnet.</p></details></div></section>
+<footer><div class="foot">
+    <div class="now"><p class="big">Creators get paid for staying.</p><p class="net"><i></i><span>BSC testnet</span></p><p>Not audited. Test tokens only.</p></div>
+    <nav aria-label="Explore"><h3>Explore</h3><ul><li><a href="#how">How it works</a></li><li><a href="#try">Rehearsal</a></li><li><a href="#check">Live tokens</a></li><li><a href="#replay">Rewind a token</a></li><li><a href="#questions">Questions</a></li></ul></nav>
+    <div><h3>Contracts</h3><ul class="deeds"><li><a href="https://testnet.bscscan.com/address/0x5957788064b0C9C70660A7674C48b7EF028c47e9" target="_blank" rel="noreferrer">The Seal</a><button data-copy="0x5957788064b0C9C70660A7674C48b7EF028c47e9" aria-label="Copy the address of The Seal">Copy</button></li><li><a href="https://testnet.bscscan.com/address/0xF11E5B71E01bE99A0E6535EbDd3118E49B90ff50" target="_blank" rel="noreferrer">The Coil</a><button data-copy="0xF11E5B71E01bE99A0E6535EbDd3118E49B90ff50" aria-label="Copy the address of The Coil">Copy</button></li><li><a href="https://testnet.bscscan.com/address/0xC0d18e4D811bd4cbd2AADBb1e3e9CA00BF590450" target="_blank" rel="noreferrer">Standing Test</a><button data-copy="0xC0d18e4D811bd4cbd2AADBb1e3e9CA00BF590450" aria-label="Copy the address of Standing Test">Copy</button></li><li><a href="https://testnet.bscscan.com/address/0x4977f6bCfcE997a29e69738C74B61C80B9abD46b" target="_blank" rel="noreferrer">Copper Serpent</a><button data-copy="0x4977f6bCfcE997a29e69738C74B61C80B9abD46b" aria-label="Copy the address of Copper Serpent">Copy</button></li></ul></div>
+    <div><h3>Built with</h3><ul><li><a href="https://github.com/four-meme-community/openfour-docs" target="_blank" rel="noreferrer">OpenFour by Four.meme</a></li><li><a href="https://docs.zama.org" target="_blank" rel="noreferrer">Zama FHEVM</a></li><li><a href="https://docs.bnbchain.org" target="_blank" rel="noreferrer">BNB Chain</a></li></ul></div></div>
+  <p class="mark" aria-hidden="true">Andromalius</p></footer>
+<dialog id="pick"><h2>Choose a wallet</h2><div></div><button class="quiet">Cancel</button></dialog>
+<script type="module" src="/src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Andromalius: Red Print</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Barlow+Condensed:wght@500;700&display=swap"><link rel="stylesheet" href="kit.css">
+<style>
+:root{color-scheme:light;--r:#e3170a;--k:#0c0808;--w:#fff;--bg:var(--r);--ink:var(--k);--hot:var(--k);--on:#fff;--field:#fff}
+body{font:500 21px/1.3 "Barlow Condensed",sans-serif}h1,h2,.steps b{font-family:"Bowlby One",sans-serif;text-transform:uppercase;line-height:.92}
+nav{mix-blend-mode:normal}nav a{background:var(--k);color:#fff;padding:0 16px;font-weight:700}
+.track{height:auto;position:relative}
+#snake{position:absolute;inset:0 0 auto 0;width:100%;pointer-events:none;z-index:2;overflow:visible}
+.s{position:relative;min-height:150vh;padding:0 max(5vw,18px);display:flex;align-items:center;overflow:hidden}
+.s>div{position:relative;z-index:3;width:min(44vw,40rem)}.s:not(#hero)>div{background:var(--plate,var(--r));padding:22px 26px 26px;margin-left:-26px;clip-path:polygon(0 1.5%,38% 0,100% 2%,99% 97%,55% 100%,1% 98%)}.s.white{--plate:#fff}.s.black{--plate:var(--k)}.s.v{--plate:none}.s.r{justify-content:flex-end}
+.s.white{background:#fff}.s.black{background:var(--k);color:#fff}
+.s h2{font-size:clamp(2.5rem,5.6vw,6rem);margin-bottom:.35em}.s p{font-size:1.25em;max-width:27rem}
+.art{position:absolute;z-index:1;pointer-events:none}
+#hero{min-height:118vh;align-items:flex-start;padding-top:13vh}#hero>div{width:100%;z-index:3}
+#hero h1{font-size:clamp(3.3rem,18.2vw,21rem);line-height:.8;color:#fff;letter-spacing:-.03em}#hero h1 span{display:block}#hero h1 span+span{text-align:right}
+#hero p{font-size:clamp(1.4rem,2.4vw,2.2rem);font-weight:700;margin-top:26px;max-width:none}
+#steps{min-height:230vh;align-items:flex-start;padding-top:9vh}#steps>div{width:min(62vw,54rem)}
+.lab{position:absolute;z-index:3;color:#fff;font:400 clamp(1.5rem,4.4vw,4.4rem)/1 "Bowlby One",sans-serif;transform:translate(-50%,-50%);white-space:nowrap;text-shadow:0 0 0 #000;background:var(--k);padding:.05em .35em;clip-path:inset(0 calc(100% - var(--o,0)*100%) 0 0)}
+#check{background:var(--r);z-index:3}#check h2{font-size:clamp(2rem,3.8vw,3.8rem);color:#fff}
+#check dd{font-weight:700;font-size:1.5em}#check dt{opacity:1}
+footer{background:var(--k);color:#fff}
+@media(max-width:760px){body{font-size:19px}.s>div,#steps>div{width:100%}.s:not(#hero):not(#steps){align-items:flex-end;padding-bottom:16vh}.s:not(#hero)>div{background:var(--plate,var(--r));padding:22px 26px 26px;margin-left:-26px;clip-path:polygon(0 1.5%,38% 0,100% 2%,99% 97%,55% 100%,1% 98%)}.s.white{--plate:#fff}.s.black{--plate:var(--k)}.s.r{justify-content:flex-start}.s h2{font-size:2.7rem}}
+@media(max-width:760px){#coins{right:-22vw!important;top:34%!important;width:120vw!important}#eye{right:auto!important;left:-26vw;top:36%!important;width:116vw!important}}</style></head><body>
+<nav><a href="#top">Andromalius</a><a href="#check">Check a token</a></nav>
+<main class="track" id="top">
+<svg id="snake" aria-hidden="true"></svg>
+<section class="s" id="hero" data-x=".8"><div><h1 aria-label="Andromalius"><span>Andro</span><span>malius</span></h1><p>Creators get paid for staying.</p></div></section>
+<section class="s white v" data-x=".74"><svg class="art" id="coins"></svg><div><h2>The snake sits on the gold</h2><p>On Four.meme a tax token pays its creator from the first trade. Here the royalty is held instead.</p></div></section>
+<section class="s" id="steps" data-x="loop"><div><h2>Four turns. A quarter paid at each.</h2><p>Every release has to be asked for, and holders can object first.</p></div></section>
+<section class="s black r" data-x=".2"><svg class="art" id="votes"></svg><div><h2>Vote with your mouth shut</h2><p>Lock tokens and send an encrypted ballot. Nobody sees which way you went.</p></div></section>
+<section class="s white v" data-x=".92"><svg class="art" id="eye"></svg><div><h2>One answer comes out</h2><p>Objection passed, or not. Never the ballots, never how many tokens objected.</p></div></section>
+<section class="s r" data-x=".16"><svg class="art" id="ten"></svg><div><h2>Creator gone? Holders eat</h2><p>The held royalty is shared among all holders in ten parts.</p></div></section>
+</main><section id="check"></section><footer></footer>
+<script src="kit.js"></script>
+<script>
+K.check();{
+const { clamp, mix, seg, rnd } = K, $ = q => document.querySelector(q), svg = $('#snake'), main = $('main'), RED = '#e3170a', INK = '#0c0808';
+// carved ray burst: tapered gouges around a point, like tool marks in lino
+const gouge = (x, y, a, l, w) => { const c = Math.cos(a), s = Math.sin(a), px = -s * w, py = c * w; return `M${x} ${y}L${x + c * l * .3 + px} ${y + s * l * .3 + py}L${x + c * l} ${y + s * l}L${x + c * l * .3 - px} ${y + s * l * .3 - py}Z`; };
+const rays = (r0, r1, n, seed) => Array.from({ length: n }, (_, i) => { const a = i / n * 6.283 + rnd(i + seed) * .04, s = r0 + rnd(i * 3 + seed) * r0 * .12; return gouge(Math.cos(a) * s, Math.sin(a) * s, a, (r1 - r0) * (.45 + rnd(i * 7 + seed) * .55), r0 * .022); }).join('');
+const place = (id, css, vb, html) => { const e = $(id); e.style.cssText = css; e.setAttribute('viewBox', vb); e.innerHTML = html; };
+const coin = (x, y, r, f, b) => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${f}"/><circle r="${r * .8}" fill="none" stroke="${b}" stroke-width="${r * .07}"/><path d="M0 ${-r * .52}L${r * .4} 0L0 ${r * .52}L${-r * .4} 0Z" fill="${b}"/><path d="M0 ${-r * .26}L${r * .2} 0L0 ${r * .26}L${-r * .2} 0Z" fill="${f}"/></g>`;
+place('#coins', 'right:-10vw;top:50%;width:66vw;overflow:visible;transform:translateY(-50%)', '-500 -500 1000 1000', `<path d="${rays(215, 480, 72, 3)}" fill="${RED}"/>` + coin(0, 0, 200, RED, '#fff'));
+place('#votes', 'inset:0;width:100%;height:100%', '0 0 1200 1000', Array.from({ length: 72 }, (_, i) => { const x = 60 + i % 9 * 135, y = 70 + Math.floor(i / 9) * 125, a = (rnd(i) - .5) * 16; return `<g transform="translate(${x} ${y}) rotate(${a.toFixed(1)})" class="env"><path d="M-46-31H46V31H-46Z" fill="#fff"/><path d="M-46-31L0 8L46-31" fill="none" stroke="${INK}" stroke-width="5"/><circle cy="8" r="13" fill="${RED}"/></g>`; }).join(''));
+$('#votes').setAttribute('preserveAspectRatio', 'xMidYMid slice');
+place('#eye', 'right:-7vw;top:50%;width:62vw;overflow:visible;transform:translateY(-50%)', '-600 -420 1200 840', `<path d="${rays(330, 600, 96, 9)}" fill="${INK}"/><path d="M-430 0Q0-390 430 0Q0 390-430 0Z" fill="${RED}"/><g id="iris"><circle r="176" fill="${INK}"/><path d="${rays(70, 168, 44, 5)}" fill="#fff"/><path id="slit" d="" fill="#fff"/></g>`);
+place('#ten', 'left:-4vw;top:50%;width:68vw;transform:translateY(-50%)', '-500 -500 1000 1000', `<path d="${rays(90, 190, 40, 2)}" fill="#fff"/><g id="tens"></g>`);
+
+// the serpent: one path down the whole page, its head follows the scroll
+let L = 0, bw = 0, tab = [], marks = [], labs = [], path, body, edge, head, H = 0, W = 0;
+function build() {
+  W = main.clientWidth; H = main.offsetHeight; bw = clamp(W * .125, 74, 190); const tall = W < 761;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
+  let d = '', x = 0, y = 0; const go = (nx, ny) => { const m = (y + ny) / 2; d += `C${x} ${m} ${nx} ${m} ${nx} ${ny}`; x = nx; y = ny; };
+  document.querySelectorAll('.lab').forEach(e => e.remove()); labs = [];
+  document.querySelectorAll('.s').forEach((s, i) => {
+    const t = s.offsetTop, h = s.offsetHeight;
+    if (!i) { x = W * 1.06; y = t + innerHeight * .8; d = `M${x} ${y}`; const nx = W * (tall ? .74 : .3); d += `C${W * .8} ${y - bw * .6} ${nx + W * .25} ${y + bw * 1.1} ${nx} ${y + bw * .75}`; d += `C${W * .02} ${y + bw * .4} ${W * .02} ${t + h - bw * .2} ${W * .3} ${t + h}`; x = W * .3; y = t + h; const X = W * (tall ? .7 : .74), Y = t + h + innerHeight * .75; d += `C${W * .62} ${t + h + bw * .5} ${X} ${Y - innerHeight * .3} ${X} ${Y}`; x = X; y = Y; return; }
+    if (s.dataset.x === 'loop') { // four passes across the page
+      const top = t + h * (tall ? .33 : .34), gap = Math.max(bw * 1.65, h * .145), l = bw * .75, r = W - bw * .75, R = gap / 2;
+      go(r, top - R); d += `A${R} ${R} 0 0 1 ${r - R} ${top}`; let right = true;
+      for (let k = 0; k < 4; k++) {
+        const yy = top + k * gap, e = document.createElement('b'); e.className = 'lab'; e.textContent = (k + 1) * 25 + '% paid'; e.style.left = '50%'; e.style.top = yy - t + 'px'; s.append(e); labs.push({ e, y: yy });
+        if (right) { d += `L${l + R} ${yy}`; if (k < 3) d += `A${R} ${R} 0 0 0 ${l + R} ${yy + gap}`; } else { d += `L${r - R} ${yy}`; if (k < 3) d += `A${R} ${R} 0 0 1 ${r - R} ${yy + gap}`; } right = !right;
+      }
+      x = r - R; y = top + 3 * gap; d += `A${R} ${R} 0 0 1 ${r} ${y + R}`; x = r; y += R; return;
+    }
+    const X = W * (tall ? (+s.dataset.x > .5 ? .8 : .2) : +s.dataset.x); if (i > 1) go(X, t + h * (tall ? .3 : .5));
+  });
+  go(W * .5, H + bw * 2);
+  svg.innerHTML = `<path id="edge" d="${d}" fill="none" stroke="#fff" stroke-width="${bw + 14}"/><path id="body" d="${d}" fill="none" stroke="${INK}" stroke-width="${bw}"/><g id="marks"></g><g id="head"></g>`;
+  body = $('#body'); edge = $('#edge'); head = $('#head'); L = body.getTotalLength(); body.style.strokeDasharray = edge.style.strokeDasharray = L + ' ' + L;
+  tab = []; let my = 0; for (let i = 0; i <= 900; i++) { const q = body.getPointAtLength(L * i / 900); my = Math.max(my + .2, q.y); tab.push(my); }
+  // carved pattern on the back
+  const st = bw * .5; let m = ''; const n = Math.floor(L / st);
+  for (let i = 0; i < n; i++) { const s = i * st, a = body.getPointAtLength(s), b = body.getPointAtLength(s + 2), an = Math.atan2(b.y - a.y, b.x - a.x) * 57.3, f = clamp(s / (bw * 6)), z = bw / 2 * (i % 2 ? .62 : 1), u = st * .5, big = i % 2 === 0; m += `<g transform="translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${an.toFixed(1)})"><path d="${big ? `M${-u * .95} 0L0 ${-z * .56}L${u * .95} 0L0 ${z * .56}Z` : `M${-u * .4} ${-z * 1.45}L${u * .1} ${-z * .75}L${u * .6} ${-z * 1.45}ZM${-u * .4} ${z * 1.45}L${u * .1} ${z * .75}L${u * .6} ${z * 1.45}Z`}" fill="#fff"/>${big ? `<path d="M${-u * .42} 0L0 ${-z * .25}L${u * .42} 0L0 ${z * .25}Z" fill="${i % 4 ? INK : RED}"/>` : ''}</g>`; }
+  $('#marks').innerHTML = m; marks = [...$('#marks').children].map((e, i) => ({ e, s: i * st, on: null }));
+  const u = bw / 100; head.innerHTML = `<g transform="scale(${u})"><path id="tongue" d="M150 0H205L240-22M205 0L240 22" fill="none" stroke="${RED}" stroke-width="9"/><path d="M-40-50C10-62 30-92 78-82C130-70 172-34 172 0C172 34 130 70 78 82C30 92 10 62-40 50Z" fill="${INK}" stroke="#fff" stroke-width="14" paint-order="stroke"/><path d="M-20-20C20-26 60-40 84-34L60 0L84 34C60 40 20 26-20 20L4 0Z" fill="#fff"/><path d="M96-58C122-58 140-40 146-26C124-26 104-36 96-58ZM96 58C122 58 140 40 146 26C124 26 104 36 96 58Z" fill="${RED}"/><path d="M116-54L124-30M116 54L124 30" stroke="${INK}" stroke-width="7"/><path d="M156-9l8 4M156 9l8-4" stroke="#fff" stroke-width="5"/></g>`;
+}
+let cur = -1; const tens = $('#tens'); tens.innerHTML = Array.from({ length: 10 }, () => coin(0, 0, 62, INK, '#fff')).join('');
+const rel = id => { const r = $(id).parentElement.getBoundingClientRect(); return clamp((innerHeight - r.top) / (r.height + innerHeight)); };
+function frame(now) {
+  if (main.offsetHeight !== H || main.clientWidth !== W) build();
+  const vy = clamp((scrollY + innerHeight * mix(.8, .62, clamp(scrollY / 300))) , tab[0], tab[900]); let a = 0, b = 900; while (b - a > 1) { const m = (a + b) >> 1; tab[m] < vy ? a = m : b = m; }
+  const intro = K.still ? 1 : clamp(now / 1600), tgt = Math.max(L * a / 900, scrollY < 40 ? K.ease(intro) * W * 1.05 : 0); cur = cur < 0 ? (K.still ? tgt : 0) : cur + (tgt - cur) * (K.still ? 1 : .1);
+  body.style.strokeDashoffset = edge.style.strokeDashoffset = L - cur; const c = cur - bw * .5; for (const m of marks) { const on = m.s < c; if (on !== m.on) { m.on = on; m.e.style.display = on ? '' : 'none'; } }
+  const q = body.getPointAtLength(cur), r = body.getPointAtLength(Math.max(0, cur - bw * .35)), an = Math.atan2(q.y - r.y, q.x - r.x) * 57.3 + (K.still ? 0 : Math.sin(now / 420) * 3); head.setAttribute('transform', `translate(${q.x} ${q.y}) rotate(${an})`); $('#tongue').style.opacity = Math.sin(now / 160) > .2 && Math.sin(now / 900) > -.2 ? 1 : 0;
+  const hy = q.y; for (const l of labs) l.e.style.setProperty('--o', seg(hy, l.y + bw * .2, l.y + bw * .9 ));
+  $('#coins').firstChild.setAttribute('transform', `rotate(${rel('#coins') * 50})`);
+  const e = rel('#eye'), open = mix(4, 74, seg(e, .4, .62)); $('#slit').setAttribute('d', `M0-150Q${open} 0 0 150Q${-open} 0 0-150Z`);
+  const v = rel('#votes'); $('#votes').querySelectorAll('.env').forEach((g, i) => { g.style.opacity = seg(v, .12 + rnd(i) * .3, .16 + rnd(i) * .3) > .5 ? 1 : 0; });
+  const t = seg(rel('#ten'), .3, .62); [...tens.children].forEach((g, i) => { const an = i / 10 * 6.283 - 1.57, R = mix(30, 360, t); g.setAttribute('transform', `translate(${Math.cos(an) * R} ${Math.sin(an) * R}) rotate(${t * 180})`); });
+  requestAnimationFrame(frame);
+}
+document.fonts.ready.then(() => { build(); requestAnimationFrame(frame); });
+}
+</script></body></html>

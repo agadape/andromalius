@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Andromalius: Snake 72</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@500&display=swap"><link rel="stylesheet" href="kit.css">
+<style>
+:root{color-scheme:light;--bg:#a9bd1e;--ink:#1c2605;--hot:#1c2605;--on:#c3d63a;--field:#98ab17}
+body{font:400 25px/1.15 "Jersey 10",monospace;-webkit-font-smoothing:none}h1,h2{font-weight:400;line-height:.82}
+nav a{background:var(--ink);color:var(--on);padding:0 14px;min-height:40px}
+canvas{image-rendering:pixelated}
+.stage::after,#game::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#a9bd1e66 1px,#0000 1px) 0 0/var(--px,8px) var(--px,8px),linear-gradient(#a9bd1e66 1px,#0000 1px) 0 0/var(--px,8px) var(--px,8px)}
+.hero{inset:0;max-width:none;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 7vw}
+.hero h1{font-size:clamp(4.6rem,21.5vw,24rem);line-height:.68;padding-bottom:.08em}.hero p{font-size:1.5em;background:var(--bg);padding:4px 12px;max-width:none}
+.beat:not(.hero){left:max(6vw,18px);top:50%;transform:translateY(-50%);max-width:min(36rem,42vw)}
+.beat h2{font-size:clamp(3.2rem,6.6vw,7rem);margin-bottom:.25em;clip-path:inset(0 calc(100% - var(--o)*100%) 0 0)}.beat p{font-size:1.15em}
+.big{font-size:clamp(7rem,17vw,18rem);line-height:.7;display:block;margin-bottom:.1em}
+.inv{color:var(--on)}
+#check{border-top:8px solid var(--ink)}#check h2{font-size:clamp(3rem,4.8vw,5rem)}#check button{border-radius:0}#check input:not([type=radio]){font-size:22px;border:4px solid var(--ink)}
+#check .pick label,.steps li{border:4px solid var(--ink)}#check dt{opacity:1}#check dd{font-size:1.5em}
+#play{padding:0 max(6vw,18px) 80px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px;align-items:center}#play h2{font-size:clamp(3rem,4.8vw,5rem);margin-bottom:.3em}
+#game{position:relative;border:8px solid var(--ink);--px:0px;touch-action:none}#game canvas{display:block;width:100%}#game::after{display:none}
+#go{min-height:52px;padding:0 24px;border:0;background:var(--ink);color:var(--on);margin-top:18px}
+footer{background:var(--ink);color:var(--on)}
+@media(max-width:760px){body{font-size:23px}.beat:not(.hero){top:auto;bottom:7vh;right:18px;max-width:none;transform:none}#play{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<nav><a href="#top">Andromalius</a><a href="#check">Check a token</a></nav>
+<main class="track" id="top"><div class="stage" id="stage"><canvas id="c" role="img" aria-label="An old phone screen where a snake guards a block of coins"></canvas>
+<section class="beat hero" data-a="0" data-b=".11"><h1>Andro<br>malius</h1><p>Creators get paid for staying.</p></section>
+<section class="beat" data-a=".15" data-b=".3"><h2>The snake got there first</h2><p>On Four.meme a tax token pays its creator from the first trade. Here the royalty gets wrapped up.</p></section>
+<section class="beat" data-a=".32" data-b=".56"><output class="big" data-steps>0%</output><p>Four loops. One opens at each step. Every release has to be asked for, and holders can object first.</p></section>
+<section class="beat" data-a=".59" data-b=".74"><h2>Send a sealed vote</h2><p>Lock tokens and send an encrypted ballot. Nobody sees which way you went.</p></section>
+<section class="beat inv" data-a=".77" data-b=".87"><h2>You get one bit</h2><p>0: no objection. 1: objection passed. Never the ballots, never how many tokens objected.</p></section>
+<section class="beat" data-a=".9" data-b="1"><h2>Creator left the chat</h2><p>The held royalty is shared among all holders in ten parts.</p></section>
+</div></main><section id="check"></section>
+<section id="play"><div><h2>Reach 72</h2><p>He is the 72nd spirit, so that is the score to beat. Use the arrow keys, or swipe on the screen.</p><p id="score" role="status">Score 0. Best 0.</p><button id="go">Start game</button></div><div id="game"><canvas id="gc" width="160" height="100" tabindex="0" aria-label="Snake game"></canvas></div></section>
+<footer></footer>
+<script src="kit.js"></script>
+<script>
+K.check();{
+const { clamp, mix, seg, rnd } = K, cv = document.getElementById('c'), g = cv.getContext('2d'), stage = document.getElementById('stage'), OFF = [169, 189, 30], ON = [28, 38, 5];
+let cols = 0, rows = 0, px = 8, T, V, img;
+const spr = s => { const r = s.trim().split('\n').map(l => l.trim()); return { w: r[0].length, h: r.length, d: r }; };
+const COIN = spr(`.####.\n##..##\n#.##.#\n#.##.#\n##..##\n.####.`), ENV = spr(`#########\n##.....##\n#.##.##.#\n#...#...#\n#..###..#\n#...#...#\n#########`), MAN = spr(`..###..\n..#.#..\n..###..\n.#####.\n#.###.#\n#.###.#\n..#.#..\n..#.#..\n.##.##.`), MANW = spr(`#..###..\n.#.#.#..\n.#.###..\n..#####.\n...###.#\n...###.#\n...#.#..\n...#..#.\n..##..##`);
+const set = (x, y, v = 1) => { x |= 0; y |= 0; if (x >= 0 && y >= 0 && x < cols && y < rows) T[y * cols + x] = v; };
+const box = (x, y, w, h, v = 1) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) set(x + i, y + j, v); };
+const draw = (s, x, y, f, sc = 1) => { x = Math.round(x); y = Math.round(y); for (let j = 0; j < s.h; j++) for (let i = 0; i < s.w; i++) if (s.d[j][f ? s.w - 1 - i : i] === '#') box(x + i * sc, y + j * sc, sc, sc); };
+// a snake made of 5-pixel cells: list of [cx, cy], last one is the head
+const G = 5; function snake(list, ox, oy, v = 1) { list.forEach(([x, y], i) => { box(ox + x * G, oy + y * G, 4, 4, v); if (i) { const [a, b] = list[i - 1]; if (Math.abs(a - x) + Math.abs(b - y) === 1) box(ox + Math.min(a, x) * G + (a !== x ? 4 : 0), oy + Math.min(b, y) * G + (b !== y ? 4 : 0), a !== x ? 1 : 4, b !== y ? 1 : 4, v); } if (i && i < list.length - 1 && i % 2) box(ox + x * G + 1, oy + y * G + 1, 2, 2, 1 - v); });
+  if (list.length > 1) { const [x, y] = list[list.length - 1], [a, b] = list[list.length - 2], dx = clamp(x - a, -1, 1), dy = clamp(y - b, -1, 1), hx = ox + x * G + 2, hy = oy + y * G + 2; box(hx - 3, hy - 3, 6, 6, v); set(hx - 1 + dy, hy - 1 + dx, 1 - v); set(hx - 1 - dy * 2 + (dy ? 1 : 0), hy - 1 - dx * 2 + (dx ? 1 : 0), 1 - v); return [hx, hy, dx, dy]; } return null; }
+const ring = r => { const o = []; for (let x = -r + 1; x <= r; x++) o.push([x, -r]); for (let y = -r + 1; y <= r; y++) o.push([r, y]); for (let x = r - 1; x >= -r; x--) o.push([x, r]); for (let y = r - 1; y >= -r; y--) o.push([-r, y]); return o; };
+const frameW = () => Math.floor((cols - 2) / G), frameH = () => Math.floor((rows - 10) / G);
+function size() { const W = stage.clientWidth, H = stage.clientHeight; px = Math.max(4, Math.round(W / (W > H ? 176 : 92))); const c = Math.ceil(W / px), r = Math.ceil(H / px); if (c === cols && r === rows) return; cols = c; rows = r; cv.width = c; cv.height = r; cv.style.width = c * px + 'px'; cv.style.height = r * px + 'px'; stage.style.setProperty('--px', px + 'px'); T = new Float32Array(c * r); V = new Float32Array(c * r); img = g.createImageData(c, r); }
+K.stage((p, t, dt) => {
+  size(); T.fill(0); const tall = cols < rows, cx = Math.round(cols * (tall ? .5 : .74)), cy = Math.round(rows * (tall ? .32 : .53)), inv = seg(p, .755, .775) > .5 && p < .885, st = K.steps(p), clock = K.still ? 40 : t;
+  if (p < .125) { // walks around the edge of the screen, eating
+    const w = frameW(), h = frameH(), per = 2 * (w + h) - 4, at = n => { n = ((n % per) + per) % per; if (n < w) return [n, 0]; n -= w; if (n < h - 1) return [w - 1, n + 1]; n -= h - 1; if (n < w - 1) return [w - 2 - n, h - 1]; n -= w - 1; return [0, h - 2 - n]; };
+    const hd = Math.floor(clock * 13 + 34), len = 34 - Math.floor(seg(p, .08, .125) * 34), l = []; for (let i = len; i >= 0; i--) l.push(at(hd - i)); const oy = 9, food = Math.ceil((hd + 1) / 9) * 9; for (let k = 0; k < 3; k++) { const [x, y] = at(food + k * 9); if (p < .09) box(1 + x * G + 1, oy + y * G + 1, 2, 2), set(1 + x * G, oy + y * G + 1), set(1 + x * G + 3, oy + y * G + 2); } if (len > 1) snake(l, 1, oy);
+  }
+  if (p > .11 && p < .6) { // coins and four loops
+    const k = 1 - seg(p, .56, .595), R = [5, 4, 3, 2], ox = cx - 2, oy = cy - 2 + Math.round((1 - k) * rows), left = 4 - Math.floor(st + .02);
+    for (let q = 0; q < 4; q++) if (q >= 4 - left) { const x = cx - 6 + q % 2 * 7, y = oy + 2 - 6 + (q >> 1) * 7; if (seg(p, .11 + q * .008, .125 + q * .008) > .5) draw(COIN, x, y); }
+    const path = []; for (const r of [2, 3, 4, 5]) path.push(...ring(r)); // inner to outer, contiguous
+    const inn = seg(p, .15, .27), tail = Array.from({ length: 40 }, (_, i) => [-5, -6 - i]); const full = [...path, ...tail]; // enters from the left, wraps outwards in
+    const total = path.length, show = Math.round(mix(total + 40, 0, inn)), cutOff = [0, 40, 72, 96, 112]; const outN = mix(cutOff[Math.floor(st)], cutOff[Math.min(4, Math.floor(st) + 1)], st % 1); let body = full.slice(show, Math.min(full.length, show + total)).slice(0); if (inn >= 1) body = path.slice(0, Math.max(3, Math.round(total - outN))); body = body.reverse(); if (body.length > 1) { const h = snake(body, ox, oy); if (h && Math.sin(clock * 6) > .3) { box(h[0] + h[2] * 4 - 1, h[1] + h[3] * 4 - 1, 2, 1); } }
+    const mx = tall ? 6 : cols - 14, my = oy + 24; if (p > .3) { draw(Math.sin(clock * 5) > 0 && st % 1 > .05 ? MANW : MAN, mx, my - 2); for (let q = 0; q < 4; q++) { const o = clamp(st - q); if (o > 0) draw(COIN, mix(cx - 3, mx + 1, o), mix(oy, my - 9 - q * 7, o) - Math.sin(o * Math.PI) * 14); } }
+  }
+  if (p > .575 && p < .775) { // sealed votes fill the screen
+    const x0 = tall ? 4 : Math.round(cols * .5), nx = Math.floor((cols - x0 - 3) / 11), y0 = 11, ny = Math.floor(((tall ? rows * .56 : rows) - y0 - 2) / 10), gone = seg(p, .745, .77); for (let i = 0; i < nx * ny; i++) { const r = rnd(i), on = seg(p, .58 + r * .09, .6 + r * .09); if (on > 0 && gone < .02 + r * .98) { const x = x0 + i % nx * 11, y = y0 + (i / nx | 0) * 10; draw(ENV, x + Math.round((1 - on) * (cols - x)), y); } }
+  }
+  if (p > .77 && p < .89) { const k = seg(p, .78, .81), s = Math.max(1, Math.round(6 * k)) * (tall ? .7 : 1), w = Math.round(5 * s), h = Math.round(9 * s), x = cx - (w >> 1), y = cy - (h >> 1), b = Math.max(1, Math.round(s)); if (k > .05) { box(x + b, y, w - 2 * b, b * 1.4); box(x + b, y + h - b, w - 2 * b, b * 1.4); box(x, y + b, b * 1.4, h - 2 * b); box(x + w - b, y + b, b * 1.4, h - 2 * b); } }
+  if (p > .885) { // ten holders, coins fall to each
+    const k = seg(p, .89, .93), n = 5, w = tall ? cols - 8 : cols * .46, x0 = tall ? 4 : cols * .51, base = tall ? cy + 14 : cy + 26; for (let i = 0; i < 10; i++) { const x = x0 + (i % n + .5) * w / n - 3, y = base + (i < 5 ? -26 : 0) + Math.round((1 - k) * 50); draw(MAN, x, y); const f = (clock * .55 + rnd(i) + p * 6) % 1, top = y - 24; if (k > .9) draw(COIN, x, mix(top - 10, y - 7, f * f)); } const e = seg(p, .9, .99), mx = tall ? mix(cols * .5, -12, e) : mix(cols * .47, -12, e); draw(Math.sin(clock * 9) > 0 ? MANW : MAN, mx, rows - 13, true); box(0, rows - 3, cols, 1);
+  }
+  // status bar like an old phone
+  if (p > .125 && !inv) { box(0, 8, cols, 1); }
+  const d = img.data, lag = 1 - Math.pow(.62, dt / 16.7), sh = new Float32Array(1); for (let i = 0; i < T.length; i++) { const tv = inv ? 1 - T[i] : T[i]; V[i] += (tv - V[i]) * lag; const up = i > cols ? V[i - cols - 1] : 0, v = Math.max(V[i], up * .13); d[i * 4] = mix(OFF[0], ON[0], v); d[i * 4 + 1] = mix(OFF[1], ON[1], v); d[i * 4 + 2] = mix(OFF[2], ON[2], v); d[i * 4 + 3] = 255; } g.putImageData(img, 0, 0);
+});
+// ---- the game
+const gc = document.getElementById('gc'), x = gc.getContext('2d'), CW = 20, CH = 12, score = document.getElementById('score'), go = document.getElementById('go'); gc.width = CW * 8 + 2; gc.height = CH * 8 + 2;
+let S, dir, next, food, pts = 0, best = 0, timer = 0, alive = false; try { best = +localStorage.andromaliusBest || 0; } catch {}
+const say = m => { score.textContent = `${m || ''}Score ${pts}. Best ${best}.`; }, drop = () => { do food = [Math.random() * CW | 0, Math.random() * CH | 0]; while (S.some(s => s[0] === food[0] && s[1] === food[1])); };
+const paint = () => { x.fillStyle = '#a9bd1e'; x.fillRect(0, 0, gc.width, gc.height); x.fillStyle = '#1c2605'; S.forEach(([a, b], i) => { x.fillRect(a * 8 + 1, b * 8 + 1, 7, 7); if (i) { const [c, e] = S[i - 1]; if (Math.abs(c - a) + Math.abs(e - b) === 1) x.fillRect(Math.min(a, c) * 8 + 4, Math.min(b, e) * 8 + 4, a !== c ? 8 : 2, b !== e ? 8 : 2); } else { x.fillStyle = '#a9bd1e'; x.fillRect(a * 8 + 3, b * 8 + 3, 2, 2); x.fillStyle = '#1c2605'; } }); const [a, b] = food; x.fillRect(a * 8 + 3, b * 8 + 1, 3, 7); x.fillRect(a * 8 + 1, b * 8 + 3, 7, 3); };
+const reset = () => { S = [[9, 6], [8, 6], [7, 6], [6, 6]]; dir = next = [1, 0]; pts = 0; drop(); paint(); };
+const end = m => { alive = false; clearInterval(timer); if (pts > best) { best = pts; try { localStorage.andromaliusBest = best; } catch {} } say(m); go.textContent = 'Play again'; };
+const step = () => { dir = next; const h = [(S[0][0] + dir[0] + CW) % CW, (S[0][1] + dir[1] + CH) % CH]; if (S.some(s => s[0] === h[0] && s[1] === h[1])) return end('You bit yourself. '); S.unshift(h); if (h[0] === food[0] && h[1] === food[1]) { pts += 4; if (pts >= 72) { paint(); return end('72. The seal is yours. '); } drop(); say(); } else S.pop(); paint(); };
+const turn = (a, b) => { if (a !== -dir[0] || b !== -dir[1]) next = [a, b]; };
+go.onclick = () => { clearInterval(timer); reset(); alive = true; say(); gc.focus({ preventScroll: true }); timer = setInterval(step, 125); };
+addEventListener('keydown', e => { const k = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key]; if (k && alive) { e.preventDefault(); turn(...k); } });
+let t0; gc.onpointerdown = e => { t0 = [e.clientX, e.clientY]; }; gc.onpointermove = e => { if (!t0) return; const a = e.clientX - t0[0], b = e.clientY - t0[1]; if (Math.hypot(a, b) > 22) { Math.abs(a) > Math.abs(b) ? turn(Math.sign(a), 0) : turn(0, Math.sign(b)); t0 = [e.clientX, e.clientY]; } }; addEventListener('pointerup', () => { t0 = null; }); reset(); say();
+}
+</script></body></html>

@@ -1,0 +1,11 @@
+join 3        object        gas 600337 | paid for random ciphertext bytes 4564 | everything else 595773
+join 4        no objection  gas 600337 | paid for random ciphertext bytes 4564 | everything else 595773
+join 5        no objection  gas 600313 | paid for random ciphertext bytes 4540 | everything else 595773
+seal again 1  changed       gas 402479 | paid for random ciphertext bytes 4364 | everything else 398115
+seal again 2  same          gas 402483 | paid for random ciphertext bytes 4364 | everything else 398119
+S31: asked at 1798003335, next step began at 1798003380, second question tried after 1798003409: a new step had begun, so ACCEPTED was right
+request success 0x86cb58649a81d430f06264057c261083f97d03f027724565b58dc95bbdbf1726
+close success 0x993c782dec929687144b5f0b97f559563f0e3e97fa5ecc0877a53b103b51c7dc
+settle success 0x0d2725cfce3bc7c755a2c2447361a3fc9d8275e80271e9547e985a3af62fc6c7
+asked 1798003501 dust question at 1798003568 next allowed 1798003620 pending 0n -> TooEarly
+PASS

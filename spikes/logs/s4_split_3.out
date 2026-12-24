@@ -1,0 +1,39 @@
+[smolmix] starting tunnel...
+this new storage will not use any encryption
+attempting to load cryptographic keys...
+Websocket to "wss://gateway3.petroff-staking.space:9001/" is now open!
+finished registration with gateway 3hm1cwHi3t6KLnj2N8iRqd1iJQ59EoP5AjWpZHiQK1qf
+attempting to load cryptographic keys...
+attempting to load cryptographic keys...
+Websocket to "wss://gateway3.petroff-staking.space:9001/" is now open!
+[smolmix] no IPR specified, auto-discovering...
+[smolmix] auto-discovered 613 IPR candidate(s); preferred v1.46.0: 5wAnwKnvMM6YuofeA6pQqp3zrcnTqS7UkAPJxdqD6Kbv.AUSb4ERQkg2j7VWG64iKtTDoRgcbMHQyy5ZhfiZdDiJQ@3VDNUm8iVtQycwN4XwXTT62JxbYj6VixscvMsFsP1rN4
+[smolmix] connecting to IPR 5wAnwKnvMM6YuofeA6pQqp3zrcnTqS7UkAPJxdqD6Kbv.AUSb4ERQkg2j7VWG64iKtTDoRgcbMHQyy5ZhfiZdDiJQ@3VDNUm8iVtQycwN4XwXTT62JxbYj6VixscvMsFsP1rN4...
+[ipr] sending connect handshake...
+[smolmix] IPR connected: 5wAnwKnvMM6YuofeA6pQqp3zrcnTqS7UkAPJxdqD6Kbv.AUSb4ERQkg2j7VWG64iKtTDoRgcbMHQyy5ZhfiZdDiJQ@3VDNUm8iVtQycwN4XwXTT62JxbYj6VixscvMsFsP1rN4 (in 760.795ms)
+[smolmix] tunnel ready
+## tunnel 9127ms
+## start MIX POST bsc-testnet-rpc.publicnode.com/ req 136
+## fail  MIX POST bsc-testnet-rpc.publicnode.com/ This operation was aborted 10019ms
+## start MIX POST bsc-testnet-rpc.publicnode.com/ req 136
+## fail  MIX POST bsc-testnet-rpc.publicnode.com/ This operation was aborted 10014ms
+## start MIX POST bsc-testnet-rpc.publicnode.com/ req 136
+## fail  MIX POST bsc-testnet-rpc.publicnode.com/ This operation was aborted 10007ms
+## start MIX POST bsc-testnet-rpc.publicnode.com/ req 136
+## fail  MIX POST bsc-testnet-rpc.publicnode.com/ This operation was aborted 10064ms
+## encrypt FAIL Encryption failed The request took too long to respond.
+
+URL: https://bsc-testnet-rpc.publicnode.com/
+Request body: {"method":"eth_call","params":[{"data":"0x0d8e6e2c","to":"0x9Adac873Ae2f737AF011f0778305Cff0B220ac36"},"latest"]}
+ 
+Raw Call Arguments:
+  to:    0x9Adac873Ae2f737AF011f0778305Cff0B220ac36
+  data:  0x0d8e6e2c
+ 
+Contract Call:
+  address:   0x9Adac873Ae2f737AF011f0778305Cff0B220ac36
+  function:  getVersion()
+
+Docs: https://viem.sh/docs/contract/readContract
+Details: The request timed out.
+Version: viem@2.58.14 41219ms

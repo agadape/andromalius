@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Andromalius: Wax</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Jost:wght@400;500&display=swap"><link rel="stylesheet" href="kit.css">
+<style>
+:root{color-scheme:light;--bg:#f3f1ee;--ink:#17110f;--hot:#c30f24;--on:#fff;--field:#fff}
+body{font-family:Jost,sans-serif;font-size:18px}h1,h2,.steps b,dd{font-family:"Bodoni Moda",serif;font-weight:500;letter-spacing:-.02em}
+nav a:first-child{font:italic 500 22px "Bodoni Moda",serif}
+.hero{inset:0;max-width:none;padding:0 3vw 7vh;display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{font-size:clamp(3rem,16.4vw,19rem);line-height:.86;transform:translateY(calc((1 - var(--o))*30%));margin-left:-.04em}
+.hero p{font-size:1.3em;max-width:none;margin:0 0 .5em .2em}
+.beat:not(.hero){left:max(6vw,18px);top:50%;transform:translateY(calc(-50% + (1 - var(--o))*40px));width:40vw}
+.beat h2{font-size:clamp(2.7rem,6.4vw,6.6rem);line-height:.95;margin-bottom:.35em}
+.big{font:italic 500 clamp(6rem,17vw,17rem)/.8 "Bodoni Moda",serif;color:var(--hot);display:block;margin-bottom:.12em}
+dd{font-family:Jost,sans-serif!important;font-weight:500!important;letter-spacing:0!important}#check{background:#fff;--field:#f1eeea}#check h2{font-size:clamp(2.2rem,4.2vw,4rem)}
+#check button{border-radius:99px}.steps{gap:0}.steps li{border-radius:50%;aspect-ratio:1;align-items:center;justify-content:center;text-align:center;margin-right:-6px;box-shadow:0 0 0 2px #fff}
+footer{background:#fff}
+@media(max-width:760px){.beat:not(.hero){top:auto;bottom:0;left:0;right:0;padding:56px 18px 7vh;background:linear-gradient(#efeeeb00,#efeeeb 50px);width:auto;transform:translateY(calc((1 - var(--o))*40px))}.steps li{font-size:13px;padding:4px}}
+</style></head><body>
+<nav><a href="#top">Andromalius</a><a href="#check">Check a token</a></nav>
+<main class="track" id="top"><div class="stage"><canvas id="c" role="img" aria-label="A large red wax seal with a coiled serpent"></canvas>
+<section class="beat hero" data-a="0" data-b=".12"><p>Creators get paid for staying.</p><h1>Andromalius</h1></section>
+<section class="beat" data-a=".15" data-b=".3"><h2>Sealed at the first trade</h2><p>On Four.meme a tax token pays its creator from day one. Here the royalty goes under wax first.</p></section>
+<section class="beat" data-a=".32" data-b=".56"><output class="big" data-steps>0%</output><p>A quarter breaks off at each step. Every release has to be asked for, and holders can object first.</p></section>
+<section class="beat" data-a=".59" data-b=".74"><h2>Every ballot stays shut</h2><p>Lock tokens and send an encrypted vote. Nobody sees which way you went.</p></section>
+<section class="beat" data-a=".77" data-b=".87"><h2>Only the verdict breaks</h2><p>Yes or no. Not the ballots, and not how many tokens objected.</p></section>
+<section class="beat" data-a=".9" data-b="1"><h2>Gone? Holders share it</h2><p>If the creator vanishes, the held royalty goes to all holders in ten parts.</p></section>
+</div></main><section id="check"></section><footer></footer>
+<script src="kit.js"></script>
+<script>
+K.check();{
+const { seg, mix, clamp } = K, cv = document.getElementById('c'), gl = cv.getContext('webgl', { antialias: false, alpha: false });
+// the stamp: a serpent in four coils, drawn as a height map
+const s = document.createElement('canvas'); s.width = s.height = 1024; const g = s.getContext('2d');
+g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 1024); g.translate(512, 512); g.lineCap = g.lineJoin = 'round';
+const A0 = 1.2, TAU = Math.PI * 2, spiral = (w, c) => { g.strokeStyle = c; for (let i = 0; i < 700; i++) { const u = i / 700, b = (i + 1.6) / 700, a = u * 4 * TAU + A0, a2 = b * 4 * TAU + A0, r = mix(330, 92, u), r2 = mix(330, 92, b); g.lineWidth = w * Math.min(1, .2 + u * 5); g.beginPath(); g.moveTo(Math.cos(a) * r, Math.sin(a) * r); g.lineTo(Math.cos(a2) * r2, Math.sin(a2) * r2); g.stroke(); } };
+g.strokeStyle = '#999'; g.lineWidth = 10; for (const r of [462, 388]) { g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); }
+for (let k = 0; k <= 10; k++) spiral(46 - k * 4, `hsl(0 0% ${35 + Math.sqrt(k / 10) * 60}%)`);
+g.fillStyle = '#eee'; const ea = 4 * TAU + A0; g.save(); g.translate(Math.cos(ea) * 92, Math.sin(ea) * 92); g.rotate(ea + 1.75);
+g.beginPath(); g.moveTo(-10, -20); g.bezierCurveTo(30, -46, 62, -30, 92, 0); g.bezierCurveTo(62, 30, 30, 46, -10, 20); g.fill(); g.fillStyle = '#111'; for (const y of [-14, 14]) { g.beginPath(); g.arc(44, y, 7, 0, 7); g.fill(); }
+g.strokeStyle = '#ddd'; g.lineWidth = 5; g.beginPath(); g.moveTo(92, 0); g.lineTo(122, 0); g.lineTo(140, -12); g.moveTo(122, 0); g.lineTo(140, 12); g.stroke(); g.restore();
+g.font = '500 56px Didot,"Bodoni MT",Georgia,serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#eee';
+const word = 'ANDROMALIUS · 72 · CREATORS STAY · '; [...word].forEach((c, i) => { g.save(); g.rotate(i / word.length * TAU); g.translate(0, -425); g.fillText(c, 0, 0); g.restore(); });
+// soften the edges so the light rolls over them
+const soft = document.createElement('canvas'); soft.width = soft.height = 512; const sg = soft.getContext('2d'); sg.imageSmoothingQuality = 'high'; sg.drawImage(s, 0, 0, 512, 512); sg.globalAlpha = .25; for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 2], [-2, 2], [2, -2], [-2, -2]]) sg.drawImage(s, x * 1.5, y * 1.5, 512, 512);
+
+const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; }, pr = gl.createProgram();
+gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
+gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `
+precision highp float;
+uniform vec2 uR,uC; uniform float uEdge,uS,uPour,uPress,uOpen,uField,uDim,uTen; uniform vec4 uB; uniform sampler2D uX;
+float n1(float x){return fract(sin(x*91.7)*4375.5);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);float a=n1(i.x+i.y*57.),b=n1(i.x+1.+i.y*57.),c=n1(i.x+(i.y+1.)*57.),d=n1(i.x+1.+(i.y+1.)*57.);return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+float edge(vec2 q,float id){vec2 u=normalize(q+1e-5);return 1.+(vn(u*1.7+id*7.+20.)-.5)*.26+(vn(u*4.+id*3.+40.)-.5)*.09;}
+float stamp(vec2 q){return texture2D(uX,q/.74*.5+.5).r;}
+float dome(float d){float k=1.-clamp(d/.2,0.,1.);return sqrt(max(0.,1.-k*k));}
+// x: height, y: 0 paper, 1 wax, 2 gold
+vec2 H(vec2 q,float id,float mid){
+  vec2 best=vec2(0.);
+  if(mid>.5){
+    vec2 g=q; float ok=1.;
+    if(uTen>.001){float w=6.28318/10.,k=(floor(atan(q.y,q.x)/w)+.5)*w; vec2 d=vec2(cos(k),sin(k)); g=q-d*uTen*.62; ok=step(.0,dot(g,d))*step(abs(dot(g,vec2(-d.y,d.x))),dot(g,d)*tan(w*.5));}
+    float r=length(g);
+    if(ok>.5&&r<.8&&uPress>.5)best=vec2(.05+.05*smoothstep(.8,.77,r)-.03*smoothstep(.74,.72,r)+stamp(g)*.035,2.);
+  }
+  vec2 w=q; float ok=1.;
+  if(mid>.5){
+    vec2 d=vec2(q.x>0.?1.:-1.,q.y>0.?1.:-1.); float b=q.x>0.?(q.y>0.?uB.x:uB.y):(q.y>0.?uB.w:uB.z); float o=b*b*3.4+uOpen*.34;
+    if(o>.0001){float j=(vn(q*9.)-.5)*.05; w=q-d*.7071*o; ok=step(0.,w.x*d.x+j)*step(0.,w.y*d.y-j)*step(b,.985);}
+  }
+  float pour=mid>.5?uPour:1.,P=mid>.5?uPress:1.,e=edge(w,id)*pour,r=length(w),d=e-r;
+  if(ok>.5&&d>0.){
+    float h=.21*dome(d)*(.4+.6*pour); h=mix(h,.105+stamp(w)*.055,smoothstep(.79,.745,r)*P); h+=P*.035*smoothstep(.09,0.,abs(r-.83));
+    if(h+.02>best.x)best=vec2(h+.02,1.);
+  }
+  return best;
+}
+vec3 env(vec3 r){float a=smoothstep(.35,.6,r.y+.25*r.x),b=smoothstep(.02,.0,abs(r.x+.45)-.1);return vec3(.16)+a*vec3(1.05)+b*.8;}
+void main(){
+  vec2 q=(gl_FragCoord.xy-uC)/uS,cell=vec2(0.); float mid=1.;
+  if(uField>.001){
+    cell=floor(q/2.5+.5); float in_=step(-6.5,cell.x)*step(cell.x,5.5)*step(-3.5,cell.y)*step(cell.y,2.5);
+    mid=1.-step(.5,abs(cell.x)+abs(cell.y)); q-=cell*2.5; in_*=step(uEdge,cell.x*2.5*uS+uC.x-uS*1.2); if(in_<.5)q=vec2(1.24);
+  }
+  float id=cell.x*3.+cell.y*17.,e=max(.0022,1.2/uS),show=mid>.5?1.:clamp(uField*2.6-length(cell)*.22,0.,1.);
+  if(show<.999&&mid<.5)q/=max(show,.02);
+  vec2 h=H(q,id,mid); float hx=H(q+vec2(e,0.),id,mid).x,hy=H(q+vec2(0.,e),id,mid).x;
+  vec3 paper=vec3(.953,.945,.933)*(1.-.05*length((gl_FragCoord.xy-uR*.5)/uR.y)),L=normalize(vec3(-.55,.75,.62)),V=vec3(0.,0.,1.),c=paper;
+  float sd=0.; for(int i=1;i<=5;i++){float f=float(i)*.035; sd+=step(f*.6,H(q+vec2(-.62,.85)*f,id,mid).x);}
+  if(h.y<.5)c=paper*(1.-vec3(.42,.5,.5)*sd*.2*show);
+  else{
+    vec3 n=normalize(vec3((h.x-hx)/e,(h.x-hy)/e,1.)),r=reflect(-V,n); float df=clamp(dot(n,L),0.,1.),sp=pow(clamp(dot(r,L),0.,1.),38.),fr=pow(1.-n.z,2.);
+    if(h.y<1.5){
+      vec3 a=mix(vec3(.42,.0,.03),vec3(.92,.05,.1),df)+vec3(.5,.02,.04)*fr*.5; c=a*(.72+.28*df)+env(r)*.085+sp*vec3(1.,.86,.82)*.85;
+      c=mix(c,vec3(dot(c,vec3(.33)))*.5+paper*.42,uDim*(1.-mid)*.85);
+    } else c=vec3(.93,.62,.2)*(.32+.55*df)+vec3(1.,.8,.42)*env(r)*.42+sp*vec3(1.,.95,.8);
+    c*=1.-sd*.06;
+  }
+  gl_FragColor=vec4(c,1.);
+}`));
+gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr); gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, soft); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+const u = Object.fromEntries(['uEdge', 'uR', 'uC', 'uS', 'uPour', 'uPress', 'uOpen', 'uField', 'uDim', 'uTen', 'uB'].map(n => [n, gl.getUniformLocation(pr, n)]));
+let intro = K.still ? 1 : 0;
+K.stage((p, t, dt) => {
+  K.fit(cv, 1.5); const w = cv.width, h = cv.height, m = Math.min(w, h), tall = w < h; gl.viewport(0, 0, w, h); intro = Math.min(1, Math.max(intro + dt / 1900, seg(p, .03, .13)));
+  const st = K.steps(p), shut = seg(p, .565, .61), b = [0, 1, 2, 3].map(i => clamp(st - i) * (1 - shut)), on = seg(p, .1, .19), gone = seg(p, .87, .91);
+  const size = K.keys([[0, .36], [.12, .36], [.2, .34], [.56, .34], [.61, .3], [.7, .085], [.76, .085], [.82, .25], [.88, .3], [1, .24]], p)[0], x = tall ? .5 : mix(.6, .7, on), y = tall ? mix(.6, .7, on) : mix(.58, .5, on);
+  gl.uniform2f(u.uR, w, h); gl.uniform2f(u.uC, w * x, h * y); gl.uniform1f(u.uS, m * size * (tall ? 1.1 : 1));
+  gl.uniform1f(u.uEdge, tall ? -9 : w * .455); gl.uniform1f(u.uPour, .25 + .75 * seg(intro, 0, .6)); gl.uniform1f(u.uPress, seg(intro, .7, .95)); gl.uniform1f(u.uOpen, seg(p, .79, .84)); gl.uniform1f(u.uField, seg(p, .6, .7) * (1 - gone)); gl.uniform1f(u.uDim, seg(p, .77, .82)); gl.uniform1f(u.uTen, seg(p, .9, .98));
+  gl.uniform4f(u.uB, ...b.map(v => Math.max(v, gone))); gl.drawArrays(gl.TRIANGLES, 0, 3);
+});
+}
+</script></body></html>

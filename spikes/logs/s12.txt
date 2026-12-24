@@ -1,0 +1,13 @@
+PASS token graduated with The Coil vault holds 0.000004132742850061 BNB
+PASS holder share is on 
+PASS vault points to The Seal 
+PASS one quarter requested 
+PASS 500 tokens locked with a sealed ballot 
+PASS creator paid 
+PASS voter has every token back 
+PASS sharing too early is refused 
+PASS creator gone: one tenth goes to holders my new claim 0.000084888357993003 of 0.000084888357993003
+PASS late creator is locked out 
+PASS holder claims it balance change -0.000086282
+
+ALL CHECKS PASSED

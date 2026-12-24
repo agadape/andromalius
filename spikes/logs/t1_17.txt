@@ -1,0 +1,1 @@
+MoonRoadx/shadowdesk-privacy | Confidential AI execution terminal & anti-MEV agent on BNB Chain combining 5-hop Nym Mixnet routing (fail-closed kill-switch) with randomized TWAP swaps via NEAR Intents 1Click.

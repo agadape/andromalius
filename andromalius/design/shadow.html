@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Andromalius: Shadow Play</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Grenze:wght@400;600&display=swap"><link rel="stylesheet" href="kit.css">
+<style>
+:root{color-scheme:light;--bg:#f7a13c;--ink:#2a0710;--hot:#7d0f22;--on:#ffe9c4;--field:#ffd089}
+body{font:400 20px/1.4 Grenze,serif}h1,h2,.steps b,dd{font-family:"Grenze Gotisch",serif;font-weight:500}
+nav a{font-weight:600;color:#ffdca4}nav a:first-child{font:500 27px "Grenze Gotisch",serif}
+.hero{inset:0;max-width:none;display:grid;place-content:center;text-align:center;padding:0 4vw 6vh}
+.hero h1{font-size:min(16vw,17rem);line-height:.8;font-weight:700;white-space:nowrap}.cut .hero h1{color:transparent}.hero h1 span{display:inline-block}.hero p{animation:in 1.2s 1.5s both}@keyframes in{from{opacity:0}}.hero p{font-size:1.45em;margin:22px auto 0}
+.beat:not(.hero){left:max(8vw,22px);top:17vh;max-width:min(37rem,32vw)}
+.beat h2{font-size:clamp(2.7rem,5.2vw,5.6rem);line-height:.88;margin-bottom:.25em}.beat p{font-size:1.15em}
+.dark{color:#ffdca4}
+#check{background:linear-gradient(#f7a13c,#f27a35);z-index:1}#check h2{font-size:clamp(2.4rem,4.4vw,4.4rem);line-height:.9}
+#check dd{font-size:1.7em}#check dt{opacity:1}.steps li{border-radius:50% 50% 6px 6px/34% 34% 6px 6px;text-align:center;align-items:center;padding-top:26px;min-height:118px}
+#check button{border-radius:6px;font-weight:600}
+footer{background:#2a0710;color:#ffdca4}
+@media(max-width:760px){.beat:not(.hero){top:11vh;right:22px;max-width:none}}
+.beat p{text-wrap:pretty}.beat{will-change:opacity,transform}
+nav div{display:flex;gap:clamp(14px,2.4vw,34px);align-items:center}#sound{pointer-events:auto;background:none;border:0;padding:0;min-height:44px;font-weight:600;color:#ffdca4}
+nav a,#sound{text-shadow:0 0 10px #5a0f12,0 0 3px #5a0f12}
+@media(prefers-reduced-motion:reduce){.hero p{animation:none}}
+</style></head><body>
+<nav><a href="#top">Andromalius</a><div><button id="sound" aria-pressed="false">Sound off</button><a href="#check">Check a token</a></div></nav>
+<main class="track" id="top"><div class="stage"><canvas id="c" role="img" aria-label="Shadow puppets on a lamp-lit cloth"></canvas>
+<section class="beat hero" data-a="0" data-b=".1"><h1>Andromalius</h1><p>Creators get paid for staying.</p></section>
+<section class="beat" data-a=".15" data-b=".3"><h2>A hand reaches for the gold</h2><p>On Four.meme a tax token pays its creator from day one. Here the serpent holds the royalty first.</p></section>
+<section class="beat" data-a=".32" data-b=".56"><h2>Four turns, <output data-steps>0%</output> paid</h2><p>One turn opens at each step. Every release has to be asked for, and holders can object first.</p></section>
+<section class="beat" data-a=".59" data-b=".74"><h2>The crowd answers in the dark</h2><p>Lock tokens and send an encrypted ballot. Nobody sees which way you went.</p></section>
+<section class="beat dark" data-a=".77" data-b=".87"><h2>One light tells the verdict</h2><p>Objection passed, or not. Never the ballots, never how many tokens objected.</p></section>
+<section class="beat" data-a=".9" data-b="1"><h2>The creator slips away. The gold does not</h2><p>The held royalty is shared among all holders in ten parts.</p></section>
+</div></main><section id="check"></section><footer></footer>
+<script src="kit.js"></script>
+<script src="shadow.js"></script></body></html>

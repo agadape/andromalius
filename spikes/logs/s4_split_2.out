@@ -1,0 +1,60 @@
+[smolmix] starting tunnel...
+this new storage will not use any encryption
+attempting to load cryptographic keys...
+Websocket to "wss://nym-exit.node14.vinlexnodes.xyz:9001/" is now open!
+finished registration with gateway 5m6VRtkn3GMqiLhoJXm2E8hvqUCjCvzLAV8MbcKym5dF
+attempting to load cryptographic keys...
+attempting to load cryptographic keys...
+Websocket to "wss://nym-exit.node14.vinlexnodes.xyz:9001/" is now open!
+[smolmix] no IPR specified, auto-discovering...
+[smolmix] auto-discovered 613 IPR candidate(s); preferred v1.46.0: 6SW21B8Yuc7grKxhbU7qEVSgUbmpQd5d6Zbv3EiN3g3A.FTpTHoGcMXsFR8taP95EB2PeywTe54PFouUZpK1fFDqZ@4zabxHCZtiHm9eKDfDkccqvtMYnrniAeagGAdZpeKZct
+[smolmix] connecting to IPR 6SW21B8Yuc7grKxhbU7qEVSgUbmpQd5d6Zbv3EiN3g3A.FTpTHoGcMXsFR8taP95EB2PeywTe54PFouUZpK1fFDqZ@4zabxHCZtiHm9eKDfDkccqvtMYnrniAeagGAdZpeKZct...
+[ipr] sending connect handshake...
+[smolmix] IPR connected: 6SW21B8Yuc7grKxhbU7qEVSgUbmpQd5d6Zbv3EiN3g3A.FTpTHoGcMXsFR8taP95EB2PeywTe54PFouUZpK1fFDqZ@4zabxHCZtiHm9eKDfDkccqvtMYnrniAeagGAdZpeKZct (in 1.910641s)
+[smolmix] tunnel ready
+## tunnel 7726ms
+## start MIX POST bsc-testnet-rpc.publicnode.com/ req 136
+## done  MIX POST bsc-testnet-rpc.publicnode.com/ 200 bytes 231 9087ms
+## start MIX POST bsc-testnet-rpc.publicnode.com/ req 136
+## done  MIX POST bsc-testnet-rpc.publicnode.com/ 200 bytes 231 661ms
+## start MIX POST bsc-testnet-rpc.publicnode.com/ req 136
+## done  MIX POST bsc-testnet-rpc.publicnode.com/ 200 bytes 231 906ms
+## start MIX GET relayer.testnet.zama.org/v2/keyurl req 0
+## done  MIX GET relayer.testnet.zama.org/v2/keyurl 200 bytes 578 9132ms
+## start CLEAR GET zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/PublicKey/040000000000000000000000000000000000000000 req 0
+## start CLEAR GET zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/050000000000000000000000000000000000000000000000 req 0
+## done  CLEAR GET zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/PublicKey/040000000000000000000000000000000000000000 200 bytes 33018 900ms
+## done  CLEAR GET zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com/PUB-p1/CRS/050000000000000000000000000000000000000000000000 200 bytes 4571368 5683ms
+## start MIX POST ethereum-sepolia-rpc.publicnode.com/ req 47
+## done  MIX POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 45 8848ms
+## start MIX POST ethereum-sepolia-rpc.publicnode.com/ req 136
+## done  MIX POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 231 2731ms
+## start MIX POST ethereum-sepolia-rpc.publicnode.com/ req 136
+## done  MIX POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 103 1014ms
+## start MIX POST ethereum-sepolia-rpc.publicnode.com/ req 136
+## done  MIX POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 103 513ms
+## start MIX POST ethereum-sepolia-rpc.publicnode.com/ req 200
+## done  MIX POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 5031 877ms
+## start MIX POST ethereum-sepolia-rpc.publicnode.com/ req 200
+## done  MIX POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 4135 1097ms
+## start MIX POST ethereum-sepolia-rpc.publicnode.com/ req 47
+## done  MIX POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 45 721ms
+## start MIX POST ethereum-sepolia-rpc.publicnode.com/ req 137
+## done  MIX POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 232 2171ms
+## start MIX POST ethereum-sepolia-rpc.publicnode.com/ req 137
+## done  MIX POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 104 653ms
+## start MIX POST ethereum-sepolia-rpc.publicnode.com/ req 137
+## done  MIX POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 104 653ms
+## start MIX POST ethereum-sepolia-rpc.publicnode.com/ req 201
+## done  MIX POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 5032 1107ms
+## start MIX POST ethereum-sepolia-rpc.publicnode.com/ req 201
+## done  MIX POST ethereum-sepolia-rpc.publicnode.com/ 200 bytes 4136 808ms
+## start MIX POST relayer.testnet.zama.org/v2/input-proof req 37792
+## done  MIX POST relayer.testnet.zama.org/v2/input-proof 202 bytes 128 15229ms
+## start MIX GET relayer.testnet.zama.org/v2/input-proof/5b6513ab-eb6a-470a-b1de-c7d2de9c69aa req 0
+## done  MIX GET relayer.testnet.zama.org/v2/input-proof/5b6513ab-eb6a-470a-b1de-c7d2de9c69aa 200 bytes 620 699ms
+## start MIX POST bsc-testnet-rpc.publicnode.com/ req 137
+## done  MIX POST bsc-testnet-rpc.publicnode.com/ 200 bytes 104 501ms
+## start MIX POST bsc-testnet-rpc.publicnode.com/ req 137
+## done  MIX POST bsc-testnet-rpc.publicnode.com/ 200 bytes 488 781ms
+## encrypt OK mode split 0xbf80fa0327405e3e9b9f1a19027f4d7e803825d1820000000000000000610500 70878ms

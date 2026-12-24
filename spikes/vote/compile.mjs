@@ -1,0 +1,4 @@
+import solc from 'solc'; import fs from 'fs';
+const o = JSON.parse(solc.compile(JSON.stringify({ language: 'Solidity', sources: { 'S.sol': { content: fs.readFileSync('vote/Sealed.sol', 'utf8') } }, settings: { optimizer: { enabled: true, runs: 200 }, evmVersion: 'cancun', outputSelection: { '*': { '*': ['abi', 'evm.bytecode.object'] } } } }), { import: p => { try { return { contents: fs.readFileSync('node_modules/' + p, 'utf8') }; } catch (e) { return { error: e.message }; } } }));
+for (const e of o.errors ?? []) if (e.severity === 'error') { console.log(e.formattedMessage); process.exitCode = 1; }
+if (!process.exitCode) for (const n of ['SpikeToken', 'SealedVote', 'RoyaltyVault']) { const c = o.contracts['S.sol'][n]; fs.writeFileSync(`vote/${n}.json`, JSON.stringify({ abi: c.abi, bytecode: '0x' + c.evm.bytecode.object })); console.log(n, c.evm.bytecode.object.length / 2, 'bytes'); }

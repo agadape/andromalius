@@ -1,0 +1,1 @@
+export default { resolve: { preserveSymlinks: true }, optimizeDeps: { exclude: ['@zama-fhe/sdk', '@fhevm/sdk', '@nymproject/mix-fetch', '@nymproject/mix-tunnel'] }, worker: { format: 'es' }, server: { fs: { allow: ['..'] }, headers: { 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'credentialless' } } };

@@ -1,0 +1,308 @@
+import { live } from './stage.js';
+import { formatEther } from 'viem';
+import { DEMO, QUICK, DIRECT, EXPLORER } from './config.js';
+import * as net from './chain.js';
+import { rewind } from './rewind.js';
+
+const $ = i => document.getElementById(i), { ROUND } = net;
+const esc = s => String(s ?? '').slice(0, 40).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), short = a => `${a.slice(0, 6)}…${a.slice(-4)}`, whole = n => BigInt(n).toLocaleString('en');
+const bnb = v => { const n = Number(formatEther(v)); return `${n === 0 ? '0' : n < 1e-6 ? '&lt;0.000001' : n >= 1 ? n.toLocaleString('en', { maximumFractionDigits: 3 }) : n.toFixed(2 - Math.floor(Math.log10(n))).replace(/0+$/, '')} BNB`; };
+const span = s => { s = Math.max(0, Math.round(s)); const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60, one = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`; return d ? one(d, 'day') + (h ? ` ${h} h` : '') : h ? one(h, 'hour') + (m ? ` ${m} min` : '') : m ? `${m} min${s % 60 ? ` ${s % 60} s` : ''}` : `${s} s`; };
+const percent = (a, b) => b ? Number(a * 10000n / b) / 100 : 0;
+
+let token = null, state = null, me = null, tab = 'holders', busy = false, turn = 0, choice = null, amount = '', again = false, verdictUntil = 0, sayTimer;
+const now = () => state.now + Math.floor((Date.now() - state.at) / 1000);
+// the text is filled in by the clock, so a tick does not redraw the page around it
+const left = t => `<span data-until="${t}"></span>`;
+const tick = () => { let due = false; for (const el of document.querySelectorAll('[data-until]')) { const n = +el.dataset.until - now(), text = span(n); if (el.textContent !== text) el.textContent = text; if (n <= 0) due = true; } return due; };
+const put = (id, html) => { const el = $(id); if (el.shown !== html) { el.shown = html; el.innerHTML = html; } };
+
+const phase = () => {
+  const s = state, r = s.round; if (s.abandoned) return 'abandoned';
+  if (s.pending) return r.state === ROUND.Open ? (now() < r.end ? 'asking' : 'ended') : r.state === ROUND.Counting ? 'ended' : 'decided';
+  return now() > s.absentAfter ? 'absent' : 'idle';
+};
+// where in the play this vault is right now
+const scene = f => {
+  if (Date.now() < verdictUntil) return .85;
+  if (f !== 'idle' && f !== 'absent') return { asking: .71, ended: .79, decided: .85, abandoned: .975 }[f];
+  const total = state.paid + state.balance, turns = total ? Math.floor(Number(state.paid * 400n / total) / 100 + .02) : 0;
+  return turns ? .375 + (turns - 1) * .055 : .235;
+};
+
+const HEAD = {
+  idle: () => state.delays && now() < state.nextRequestAt ? ['The objection passed', `This release has to wait. The creator can ask again in ${left(state.nextRequestAt)}.`]
+    : Date.now() < verdictUntil ? ['No objection', 'The creator has been paid.']
+    : ['This royalty is held', state.balance || !state.paid ? 'The Coil keeps it and releases it in four steps. The sealed ballots of the holders decide each one.' : 'Everything so far has been released. New royalty still comes here first.'],
+  absent: () => ['The creator went silent', 'Nobody checked in before the deadline. Anyone can now start sharing the royalty with all holders.'],
+  asking: () => ['The creator is asking', `They want ${bnb(state.pending)}. The sealed ballots are counted in ${left(state.round.end)}.`],
+  ended: () => ['The ballots are in', `The creator asked for ${bnb(state.pending)}. The verdict is still sealed.`],
+  decided: () => state.round.state === ROUND.Objected ? ['The objection passed', 'The release waits one full step once the verdict is applied.'] : ['No objection', 'The creator is paid once the verdict is applied.'],
+  abandoned: () => ['The gold stays with holders', 'The creator was silent for too long. The held royalty is shared in ten parts.'],
+};
+const NOT = {
+  address: ['That is not an address', 'A token address starts with 0x and has 42 characters.'],
+  empty: ['Nothing lives here', 'There is no contract at this address on BSC testnet.'],
+  unknown: ['Not a token we can vouch for', 'Its code is not the OpenFour tax token this page knows, so nothing it says about its royalty can be trusted.'],
+  direct: ['No. The creator is paid directly', 'The royalty of this token goes straight to its receiver, with no steps and no ballots. It cannot be moved into The Coil later.'],
+  other: ['No. Another vault holds it', 'This royalty goes through a vault, but not The Coil. This page cannot tell how it pays out.'],
+  first: ['Held by our first version', 'This royalty is held, but with older voting rules that this page no longer speaks.'],
+  offline: ['BNB Chain did not answer', 'Check your connection and try again.'],
+};
+const label = t => `<p class="who">${t.name ? `${esc(t.name)}${t.symbol && t.symbol !== t.name ? ` (${esc(t.symbol)})` : ''}, ` : ''}<a href="${EXPLORER}/address/${t.token}" target="_blank" rel="noreferrer">${short(t.token)}</a> <button class="copy" data-copy="${t.token}" aria-label="Copy the token address">Copy</button></p>`;
+const act = (what, words) => me ? `<button data-do="${what}">${words}</button>` : '<button data-do="connect">Connect wallet</button>';
+const people = n => n === 1 ? '1 wallet' : `${n} wallets`;
+
+// Weight behind the ballots in place, and whether that is enough for a count.
+const weight = () => { const s = state, enough = s.counted >= s.quorum; return `<p>${s.voters ? `${people(s.voters)} ${s.voters === 1 ? 'has a sealed ballot' : 'have sealed ballots'} in place, counting for ${percent(s.counted, token.supply)}% of the supply.` : 'No ballots are in place yet.'} ${enough ? 'That is enough for a count.' : 'Below 5%, a release goes through without a count.'}</p>`; };
+const form = m => `<form id="ballot" novalidate><fieldset class="pick"><legend>${m.locked ? 'What should your ballot say from now on?' : 'Should the creator get the next releases?'}</legend><label><input type="radio" name="b" value="pass">Let them pass</label><label><input type="radio" name="b" value="object">Object</label></fieldset>
+  ${m.locked ? '' : '<div><label for="amt">Tokens to lock</label><div class="row"><input id="amt" inputmode="numeric" autocomplete="off"><button type="button" class="quiet" data-do="all">Use the most that counts</button></div></div>'}
+  <button class="wide">${m.locked ? 'Seal it again' : 'Lock tokens and seal my ballot'}</button>${m.locked ? '<button type="button" class="quiet wide" data-do="keep">Keep it as it is</button>' : '<p class="note" id="hint"></p>'}</form>`;
+
+// ---------------------------------------------------------------- the panel is the gilded side of the screen: gates for the steps, envelopes for the ballots
+const SKULL = '<path class="tongue" d="M-34 6-58 10M-58 10l-9-6M-58 10l-8 7" stroke="#ff3a12" stroke-width="2.600"/><path d="M8-14c-8-10-6-20 2-30-2 12 4 16 8 20-1-9 3-15 9-20-3 12 2 18 3 28Z" fill="#170509" stroke="#ffb52e" stroke-width="1.4"/><path d="M12-15C-4-24-24-16-40-3c-3 4-1 8 4 9l22 1C-4 18 6 16 14 13Z" fill="#170509" stroke="#ffc05a" stroke-width="2"/><path d="M-20-6q9-9 18-1-9 6-18 1Z" fill="#ffe08a"/><circle cx="-11" cy="-6" r="2.600" fill="#c0170c"/>';
+const LEAF = 'M0-166C6-128 58-104 62-56 63-34 52-24 52 0H-52C-52-24-63-34-62-56-58-104-6-128 0-166Z', gem = (x, y, w, h, c, r = 0) => `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)})" d="M${-w} 0 0${-h} ${w} 0 0 ${h}Z" fill="${c}"/>`;
+const LEAFDOOR = s => `<g transform="scale(${s} 1)"><g class="wing"><path d="M0-160C-6-126-54-102-57-56-58-34-48-26-48 0H0Z" fill="#6d1120" stroke="#e9a33a" stroke-width="1.6"/><path d="M-9-122c-2 20-30 28-36 58 10-10 22-8 22 2s-14 9-13 0M-9-14c-22 2-32-10-31-24M-9-84c-10 6-16 16-14 28" fill="none" stroke="#e9a33a" stroke-width="2" stroke-linecap="round"/><path d="M-20-30 -13-40-6-30-13-20Z" fill="#ff5a26"/></g></g>`;
+// Gates that are still shut are guarded: the serpent lies in front of them, its head at the next one to open.
+const gates = (opened, words) => {
+  const pts = [], from = 34 + opened * 150; let snake = '';
+  if (opened < 4) {
+    const y = x => 186 + Math.sin(x / 24) * 7; for (let x = from + 34; x <= 700; x += 6) pts.push([x, y(x)]);
+    const d = 'M' + pts.map(p => p.map(n => n.toFixed(1)).join(' ')).join('L'); let gems = ''; for (let x = from + 66, i = 0; x < 700; x += 31, i++) gems += gem(x, y(x), 10, 6.5, i % 2 ? '#ffb52e' : '#ff3a12', Math.cos(x / 24) * 16) + gem(x, y(x), 4, 2.6, '#170509', Math.cos(x / 24) * 16);
+    snake = `<g class="snake"><path d="${d}" stroke="#ffc05a" stroke-width="27"/><path d="${d}" stroke="#170509" stroke-width="23"/><path d="${d}" stroke="#ffc05a" stroke-width="17" stroke-dasharray="2 6" opacity=".55"/><path d="${d}" stroke="#170509" stroke-width="13"/>${gems}
+      <g transform="translate(${from + 36} ${y(from + 34).toFixed(1)})">${SKULL}</g></g>`;
+  }
+  return `<div class="gates"><svg viewBox="0 0 600 206" aria-hidden="true">${[0, 1, 2, 3].map(i => `<g transform="translate(${75 + i * 150} 184)" class="gate${i < opened ? ' on' : i === opened ? ' next' : ''}" style="--i:${i}"><path d="${LEAF}" transform="scale(1.110 1.070)" fill="#170509" stroke="#e9a33a" stroke-width="2"/><path d="${LEAF}" fill="url(#lit)"/>${[-2, -1, 0, 1, 2].map(k => `<path d="M0-52 ${k * 26 - 5}-140 ${k * 26 + 5}-140Z" fill="#fff3cf" opacity=".28" clip-path="url(#gate)"/>`).join('')}${LEAFDOOR(1)}${LEAFDOOR(-1)}${gem(0, -184, 5, 8, '#ff5a26')}</g>`).join('')}<path d="M0 186H600" stroke="#e9a33a" stroke-width="2"/>${snake}
+    <defs><radialGradient id="lit" cx=".5" cy=".7" r=".75"><stop stop-color="#fff6d8"/><stop offset=".4" stop-color="#ffc04d"/><stop offset="1" stop-color="#c33c17"/></radialGradient><clipPath id="gate"><path d="${LEAF}"/></clipPath></defs></svg>
+    <ol>${[0, 1, 2, 3].map(i => `<li class="${i < opened ? 'on' : ''}"><b>Step ${i + 1}</b><span>${words(i)}</span></li>`).join('')}</ol></div>`;
+};
+// ---------------------------------------------------------------- three gates on the start page. They stay shut until the chain has answered, then show what is really behind them.
+const skin = (pts, w) => { // a length of serpent as a drawing: pts are [x, y], w is its thickness
+  const d = 'M' + pts.map(p => p.map(n => n.toFixed(3)).join(' ')).join('L'), line = (c, k, more = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${(w * k).toFixed(3)}" stroke-linecap="round"${more}/>`; let run = 0, next = w * .8, n = 0, gems = '';
+  for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); while (run + l >= next) { const t = (next - run) / l, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, r = Math.atan2(b[1] - a[1], b[0] - a[0]) * 57.3; for (const [q, c] of [[1, n % 2 ? '#ffb52e' : '#ff3a12'], [.4, '#170509']]) gems += `<path transform="translate(${x.toFixed(3)} ${y.toFixed(3)}) rotate(${r.toFixed(0)}) scale(${(w * q).toFixed(3)})" d="M-.36 0 0-.24 .36 0 0 .24Z" fill="${c}"/>`; n++; next += w * 1.15; } run += l; }
+  return line('#ffc05a', 1.14) + line('#170509', 1) + line('#ffc05a', .74, ` stroke-dasharray="${w * .07} ${w * .22}" opacity=".6"`) + line('#170509', .56) + gems;
+};
+const pictures = {}, puppet = (n, x, y, s, r = 0, flip = 1, more = '') => { const a = pictures[n + live.cut] ??= live.art(n, 0, 520); return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s * flip} ${s})"><image href="${a.url}" x="${-a.w / 2}" y="${-a.h / 2}" width="${a.w}" height="${a.h}"${more}/></g>`; };
+const pile = (rows, X, Y) => rows.map((n, row) => Array.from({ length: n }, (_, i) => puppet('coin', X + (i - (n - 1) / 2) * .115, Y - row * .085, .15, i * 40)).join('')).join('');
+const arc = (R, y, sag) => Array.from({ length: 41 }, (_, i) => { const a = .3 + i / 40 * (Math.PI - .6); return [Math.cos(a) * R, y + Math.sin(a) * sag]; });
+const inside = (guarded, gold, ghost = true) => {
+  if (!guarded) return `<g transform="translate(-9 -5) scale(74)">${ghost ? puppet('lord', .5, -1.1, 1.5, 0, -1, ' opacity=".12"') : ''}<g class="reach" transform-origin="-.2 -1.2">${puppet('arm', -.3, -.99, .6, 14)}</g>${puppet('maker', -.06, -.92, .86)}<g transform="translate(.17 -1.18) rotate(-24)">${puppet('arm', 0, .24, .6)}<g transform="translate(0 .47) rotate(-62)">${puppet('hand', 0, .22, .6)}</g></g>${pile([5, 4, 3, 1], .36, -.06)}</g>`;
+  const neck = Array.from({ length: 40 }, (_, i) => { const s = i / 39, r = 1 - s, b = [r * r * r, 3 * r * r * s, 3 * r * s * s, s * s * s]; return [b[0] * .46 + b[1] * 1.02 + b[2] * .6 + b[3] * -.06, b[0] * -.69 + b[1] * -1 + b[2] * -1.96 + b[3] * -1.6]; });
+  return `<g transform="translate(-3 -4) scale(66)">${ghost ? puppet('lord', .4, -1.3, 1.75, 0, -1, ' opacity=".2"') : ''}${gold ? pile([6, 5, 4, 2], 0, -.88) : ''}${puppet('urn', 0, -.5, .95)}<g class="neck">${skin(neck, .17)}<g transform="translate(-.02 -1.6) rotate(-8) scale(.0068)">${SKULL}</g></g>${[[.56, -.715, 3], [.65, -.53, 2], [.64, -.345, 1], [.56, -.16, 0]].map(([R, y, i]) => `<g class="band" style="--i:${i}">${skin(arc(R, y, .09), .17)}</g>`).join('')}</g>`;
+};
+const gateway = (id, guarded, gold) => `<defs><radialGradient id="l-${id}" cx=".5" cy=".58" r=".72"><stop stop-color="#fffbe8"/><stop offset=".34" stop-color="#ffd275"/><stop offset=".72" stop-color="#ef7a34"/><stop offset="1" stop-color="#8c1f20"/></radialGradient><clipPath id="g-${id}"><path d="${LEAF}"/></clipPath></defs>
+  <path d="${LEAF}" transform="translate(0 1.500) scale(1.150 1.090)" fill="#170509" stroke="#e9a33a" stroke-width="1.2"/><path d="${LEAF}" transform="translate(0 .7) scale(1.080 1.050)" fill="none" stroke="#e9a33a" stroke-width="1.6" stroke-dasharray="0 4.500" stroke-linecap="round"/>
+  <path class="light" d="${LEAF}" fill="url(#l-${id})"/><g clip-path="url(#g-${id})">${inside(guarded, gold)}${LEAFDOOR(1)}${LEAFDOOR(-1)}</g>${gem(0, -184, 3, 5, '#ff5a26')}`;
+// an arm in two pieces, the same joints as on the stage
+const limb = (sx, sy, tx, ty, l, bend) => { const dx = tx - sx, dy = ty - sy, d = Math.min(l * 1.72, Math.hypot(dx, dy)), an = Math.atan2(dy, dx), k = Math.acos(Math.min(1, d / (2 * l * .87))) * bend, ex = sx + Math.cos(an + k) * l * .87, ey = sy + Math.sin(an + k) * l * .87, hx = sx + Math.cos(an) * d, hy = sy + Math.sin(an) * d; return puppet('arm', (sx + ex) / 2, (sy + ey) / 2, l * 1.12, (an + k) * 57.3 - 90) + puppet('hand', (ex + hx) / 2, (ey + hy) / 2, l * 1.12, Math.atan2(hy - ey, hx - ex) * 57.3 - 90); };
+const envelope = (x, y, w, light) => `<g class="env" transform="translate(${x - w / 2} ${y - w * .36}) scale(${w / 80})"><path d="M2 2h76v54H2z" fill="${light ? '#ffdf9e' : '#1a0409'}" stroke="${light ? '#a8501b' : '#d98a3a'}"/><path d="m4 4 36 28L76 4M4 54l26-26M76 54 50 28" fill="none" stroke="${light ? '#a8501b' : '#d98a3a'}" stroke-width="1.200"/><path d="M40 23c6-1 9 3 8 8s-5 7-9 6-8-4-7-8 3-5 8-6z" fill="#d3200e"/></g>`;
+const pole = (x, y0, x1, y1, w = .022) => `<path d="M${x} ${y0}L${x1} ${y1}" stroke="#0f0206" stroke-width="${w}"/>`;
+// a holder with a sealed ballot on a stick: the hand closes over the stick, and the stick stands on the ground
+const holder = (light = false) => `${pole(.39, -1.2, .35, 1.2)}${envelope(.39, -1.34, .66, light)}${puppet('folk', 0, 0, 1)}${limb(.14, -.368, .385, -.6, .36, 1)}`;
+const mine = () => `${pole(0, -1.3, 0, 1.2, .034)}${envelope(0, -1.5, .9, true)}${limb(.4, 1.5, -.09, .06, .86, 1)}`;
+const NOTE = '<svg viewBox="0 0 80 58"><path d="M2 2h76v54H2z"/><path class="line" d="m4 4 36 28L76 4M4 54l26-26M76 54 50 28"/><path class="seal" d="M40 23c6-1 9 3 8 8s-5 7-9 6-8-4-7-8 3-5 8-6z"/></svg>';
+const SHOW = {
+  held: () => inside(true, true, false), paid: () => inside(false, false, false),
+  holders: () => `<g transform="translate(-8 -62) scale(54)">${[[-.92, .9], [.62, .9], [-.16, 1]].map(([x, s], i) => `<g transform="translate(${x} ${(1 - s) * 1.05}) scale(${s})">${holder(i === 2)}</g>`).join('')}</g>`,
+  ask: () => `<g transform="translate(-12 -70) scale(66)">${limb(-.27, -.27, -.36, .3, .52, 1)}${puppet('maker', 0, .05, .92)}${limb(.24, -.27, .92, -.52, .5, 1)}${puppet('coin', .98, -.66, .3)}</g>`,
+};
+function dress() {
+  const seats = document.querySelectorAll('.hands span'); for (const el of seats) el.innerHTML = `<svg viewBox="-70 -186 140 300"><g transform="scale(100)">${el.className ? mine() : holder()}</g></svg>`;
+  for (const el of document.querySelectorAll('[data-pic]')) el.innerHTML = `<svg viewBox="-84 -186 168 190">${SHOW[el.dataset.pic]()}</svg><i class="log"></i>`;
+}
+dress(); addEventListener('dressed', dress);
+// Cards hang from a rope that is tied to both posts. Where the rope is, and so where each ring sits, follows from its own weight.
+function hang(box) {
+  const ul = box.querySelector('ul'), svg = box.querySelector('.cord'), items = [...ul.children], left = box.getBoundingClientRect().left, W = document.documentElement.clientWidth, side = Math.min(14, W * .01 + 4), L = 37, rows = new Map(); let out = '';
+  for (const li of items) { li.style.top = '0px'; } for (const li of items) { const y = li.offsetTop; if (!rows.has(y)) rows.set(y, []); rows.get(y).push(li); }
+  svg.style.left = `${-left}px`; svg.style.width = `${W}px`;
+  for (const [y, row] of rows) { const top = y - L, sag = Math.min(26, 8 + W * .012), at = x => { const t = (x - side) / (W - 2 * side); return sag * 4 * t * (1 - t); };
+    for (const li of row) li.style.top = `${at(left + li.offsetLeft + li.offsetWidth / 2).toFixed(1)}px`;
+    out += `<path d="M${side} ${top}Q${W / 2} ${top + sag * 2} ${W - side} ${top}"/>` + [side, W - side].map(x => `<g transform="translate(${x} ${top})"><path class="knot" d="M-9-5 9-2M-9 0 9 3M-9 5 9 8"/><path class="tail" d="M3 7q5 9 1 20"/></g>`).join(''); }
+  svg.innerHTML = out;
+}
+const ropes = [...document.querySelectorAll('.hung')], rehang = () => { if (!document.body.classList.contains('live')) ropes.forEach(hang); }; new ResizeObserver(rehang).observe($('ask'));
+// one envelope for each wallet, as many as fit; an empty frame is a seat that is still free
+const seals = (n, free = 0) => n + free ? `<div class="seals" aria-hidden="true">${NOTE.repeat(Math.min(n, 9))}${NOTE.replace('<svg', '<svg class="free"').repeat(free)}</div>` : '';
+
+function holders(f) {
+  const s = state, m = s.mine, out = [], open = f === 'idle' || f === 'asking';
+  if (f === 'ended') out.push('<p>Anyone can open the verdict. It takes up to three confirmations. Only the final yes or no becomes public.</p>', act('count', 'Open the verdict'));
+  if (f === 'decided') out.push('<p>Anyone can apply it.</p>', act('count', 'Apply the verdict'));
+  if (f === 'idle' && s.delays >= 2) out.push('<p>Two objections in a row have passed, so the next release is paid without a count.</p>');
+  if (open) out.push(seals(s.voters), weight());
+  if (open && !me) out.push('<button data-do="connect">Connect wallet to seal a ballot</button>');
+  if (m?.locked) {
+    if (again && open) out.push(form(m));
+    else {
+      out.push(f === 'abandoned' ? '<p>There are no more releases to decide, so your ballot is no longer needed.</p>' : `<p>Your ballot is sealed. It counts in every release until you change it or leave. Nobody can read it, not even this page.</p>${secrecy(s.counted, m.counted)}`);
+      if (open) out.push('<button data-do="again">Change my ballot</button>');
+      out.push(f === 'asking' || f === 'ended' ? `<p>Your ${whole(m.locked)} tokens can leave once this release is counted.</p>` : `<button class="quiet" data-do="leave">Take back my ${whole(m.locked)} tokens</button>`);
+    }
+  } else if (m && open) out.push(m.tokens ? form(m) : '<p>This wallet holds none of this token, so it cannot take part.</p>');
+  if (m?.reward) out.push(`<p>Your locked tokens earned ${bnb(m.reward)} of holder rewards.</p>`, '<button class="quiet" data-do="reward">Collect it</button>');
+  if (f === 'absent') out.push(token.holderShare ? act('share', 'Share the first part') : '<p>This token was launched without a holder share, so the royalty can only wait for the creator.</p>');
+  if (f === 'abandoned' && s.balance) out.push(now() < s.nextDripAt ? `<p>The next part opens in ${left(s.nextDripAt)}.</p>` : act('share', 'Share the next part'));
+  if (m?.claimable) out.push(`<p>${bnb(m.claimable)} of holder rewards is waiting for you.</p>`, '<button data-do="claim">Claim rewards</button>');
+  return out.join('');
+}
+
+function creator(f) {
+  const s = state, out = [];
+  if (f === 'abandoned') return '<p>The creator can no longer ask for this royalty.</p>';
+  if (!s.mine?.creator) return `<p>Only <a href="${EXPLORER}/address/${s.creator}" target="_blank" rel="noreferrer">${short(s.creator)}</a> can ask for a release.${me ? ' You are connected with another wallet.' : ''}</p>${me ? '' : '<button data-do="connect">Connect the creator wallet</button>'}`;
+  if (s.pending) out.push(`<p>You asked for ${bnb(s.pending)}. ${f === 'asking' ? `The sealed ballots are counted in ${left(s.round.end)}. You cannot see how many object, and neither can anyone else.` : 'The ballots are in.'}</p>`, f === 'asking' ? '' : act('count', f === 'decided' ? 'Apply the verdict' : 'Open the verdict'));
+  else if (now() < s.nextRequestAt) out.push(`<p>${s.delays ? 'The last objection passed.' : 'One request per step.'} You can ask again in ${left(s.nextRequestAt)}.</p>`);
+  else if (!s.unlocked) out.push(now() < s.start + s.stepTime ? `<p>You can ask for the first quarter in ${left(s.start + s.stepTime)}.</p>` : '<p>There is nothing to release yet.</p>');
+  else out.push(`<p>${s.delays >= 2 ? 'Two objections in a row have passed, so this release is paid at once, without a count.' : `${s.voters ? `${people(s.voters)} ${s.voters === 1 ? 'has a sealed ballot' : 'have sealed ballots'} waiting. You cannot see how many object.` : 'No ballots are waiting.'} They are counted ${span(s.voteTime)} after you ask.`}</p>`, `<button data-do="request">Ask for ${bnb(s.unlocked)}</button>`);
+  out.push(`<p>Show up before ${new Date(s.absentAfter * 1000).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}, or the royalty goes to the holders.</p>`, '<button class="quiet" data-do="checkIn">I am still here</button>');
+  return out.join('');
+}
+
+function draw() {
+  if (!token) return;
+  if (!token.ok) {
+    const [a, b] = NOT[token.why]; put('head', `<h2>${a}</h2><p>${b}</p>${token.token ? label(token) : ''}`); for (const i of ['facts', 'act', 'rules']) put(i, ''); if (token.why === 'empty') put('facts', `<p class="msg">If it was launched on Four.meme itself, <a href="#replay/${token.token}">rewind it</a> and see when its creator was paid.</p>`); $('tabs').hidden = true;
+    live.bare = token.why !== 'first'; live.p = .215; return;
+  }
+  if (busy && phase() === 'decided') verdictUntil = Date.now() + 12000; // long enough to see it
+  const s = state, f = phase(), [a, b] = HEAD[f](), opened = Math.min(4, Math.floor((now() - s.start) / s.stepTime));
+  live.bare = false; live.p = scene(f); live.voters = s.voters; live.red = s.round?.state === ROUND.Objected ? 1 : 0;
+  put('head', `<h2>${a}</h2><p>${b}</p>${label(token)}`);
+  put('facts', `<dl><div class="held"><dt>Held now</dt><dd>${bnb(s.balance)}</dd></div><div><dt>${s.abandoned ? 'Parts shared' : 'Paid to the creator'}</dt><dd>${s.abandoned ? `${10 - s.dripsLeft} of 10` : bnb(s.paid)}</dd></div></dl>
+    ${s.abandoned ? `<div class="parts" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < 10 - s.dripsLeft ? ' class="gone"' : ''}></i>`).join('')}</div>` : gates(opened, i => i < opened ? 'Open' : i === opened ? `in ${left(s.start + (i + 1) * s.stepTime)}` : 'Closed')}
+    ${token.holderShare ? '' : '<p class="msg">Warning: this token has no holder share. If the creator disappears, the royalty cannot reach the holders.</p>'}`);
+  $('tabs').hidden = false; for (const n of ['holders', 'creator']) $('t-' + n).setAttribute('aria-selected', n === tab); $('act').setAttribute('aria-labelledby', 't-' + tab);
+  put('act', tab === 'holders' ? holders(f) : creator(f));
+  put('rules', `<details><summary>The rules of this vault</summary><p>A step takes ${span(s.stepTime)} and the ballots are counted ${span(s.voteTime)} after a request. Neither can be changed. The creator can ask once per step.</p><p>One wallet counts for 1% of the supply at most. A count needs 5%. An objection passes with 60% of what is counted.</p><p>An objection delays the release by one step. After two in a row, the next request is paid without a count.</p><p>If the creator is silent past the deadline, the held royalty is shared with all holders in ten parts.</p><p>6% of the royalty goes to the makers of Andromalius before it reaches the vault.</p></details>`);
+  tick(); fill(); lock();
+}
+const lock = () => { for (const b of document.querySelectorAll('#act button, #act input')) b.disabled = busy; };
+// The form is redrawn when the chain moves, so what was typed is kept in memory. It is never stored.
+const fill = () => { const f = $('ballot'); if (!f) return; net.warmUp(token); if ($('amt') && $('amt').value !== amount) $('amt').value = amount; if (choice) f.elements.b.value = choice; hint(); };
+const typed = () => BigInt(amount.replace(/\D/g, '') || 0);
+// How well one opened answer hides this wallet, worked out from public amounts only.
+const secrecy = (all, mine) => { const s = state; if (all < s.quorum || !mine) return ''; const n = net.helpers(all, mine, s.cap); return `<p>One opened answer cannot show your choice, unless at least ${n} other wallets give their ballots away.</p>`; };
+const most = () => state.mine.tokens < state.cap ? state.mine.tokens : state.cap;
+const hint = () => {
+  const h = $('hint'); if (!h) return; const n = typed(), s = state;
+  h.textContent = n > s.mine.tokens ? `This wallet holds ${whole(s.mine.tokens)} tokens.` : n > s.cap ? `One wallet counts for ${whole(s.cap)} tokens at most. The rest would be locked for nothing.` : 'Your wallet and amount are public. Your choice is not. You can leave at any time, except while a release is being decided.';
+};
+const say = (m, hash, wait = true) => { const el = $('say'); clearTimeout(sayTimer); if (m && hash && !wait) sayTimer = setTimeout(() => say(''), 15000); el.hidden = !m; el.replaceChildren(); if (!m) return; const s = document.createElement('span'); s.textContent = m; if (wait) s.className = 'wait'; el.append(s); if (hash) { const a = document.createElement('a'); a.href = `${EXPLORER}/tx/${hash}`; a.target = '_blank'; a.rel = 'noreferrer'; a.textContent = 'See it on BscScan'; el.append(' ', a); } };
+
+async function refresh() { if (!token?.ok) return; const mine = turn, s = await net.load(token, me); if (mine === turn) { state = s; draw(); } }
+async function open(address) {
+  $('stale').hidden = true;
+  const mine = ++turn; token = state = null; verdictUntil = 0; choice = null; amount = ''; again = false; say('');
+  document.body.classList.add('live'); $('panel').hidden = false; $('tok2').value = address; scrollTo(0, 0); live.p ??= .215;
+  put('head', '<h2 class="wait">Reading the chain</h2>'); for (const i of ['facts', 'act', 'rules']) put(i, ''); $('tabs').hidden = true;
+  let t, s = null; try { t = await net.inspect(address); if (t.ok) s = await net.load(t, me); } catch (e) { console.error(e); t = { ok: false, why: 'offline' }; }
+  if (mine !== turn) return; token = t; state = s; draw(); document.title = t.name ? `${t.name.slice(0, 40)}, Andromalius` : 'Andromalius';
+}
+const old = rewind({ skin, puppet, SKULL, LEAF, LEAFDOOR, live });
+function route() {
+  const h = location.hash.slice(1); if (h === 'try') return openRehearsal(); act2 = null; document.body.classList.remove('play'); if (/^0x/i.test(h)) return open(h);
+  turn++; token = state = null; live.p = null; document.body.classList.remove('live', 'night'); $('panel').hidden = true; document.title = 'Andromalius';
+  if (['how', 'check', 'questions'].includes(h)) $(h).scrollIntoView(); else if (h.startsWith('replay')) { $('replay').scrollIntoView(); const t = h.slice(7); if (/^0x[0-9a-f]{40}$/i.test(t)) old.open(t); } else scrollTo(0, 0);
+}
+
+// ---------------------------------------------------------------- the rehearsal: the same play with a made-up token. Nothing here touches a wallet, Zama or the chain.
+let act2 = null;
+const SCENES = {
+  ask: () => ({ p: .71, voters: 4, head: 'The creator is asking', text: 'They want 0.25 BNB of the held royalty. You are one of five holders with the same amount. The other four have sealed their ballots. What should yours say?', keys: [['pass', 'Let it pass'], ['object', 'Object']] }),
+  sealed: () => ({ p: .71, voters: 5, head: 'Your ballot is in the crowd', text: 'Five envelopes, all alike. Nobody can tell which way yours went, and you cannot tell theirs. Even the count stays shut. Only one light will be lit.', keys: [['open', 'Open the verdict']] }),
+  verdict: () => ({ p: .85, voters: 5, head: act2.passed ? 'The objection passed' : 'No objection', text: `That is all anyone learns. It takes three of the five to object, but not who they were, nor whether it was close.`, keys: [['after', 'What happens to the gold?']] }),
+  after: () => ({ p: act2.passed ? .235 : .375, voters: 5, head: act2.passed ? 'The gold stays put' : 'One turn opens', text: act2.passed ? 'The release waits one full step. Then the creator may ask again, and your ballot is already there.' : 'A quarter of the royalty goes to the creator. Your ballot stays sealed and counts again next time.', keys: [['again', 'Play it again'], ['real', 'Open a real token']] }),
+};
+function rehearse(step) {
+  const s = SCENES[act2.step = step](); live.bare = false; live.voters = s.voters; live.red = act2.passed ? 1 : 0; live.p = s.p;
+  put('head', `<h2>${s.head}</h2><p>${s.text}</p>`); put('facts', step === 'ask' ? seals(4, 1) : step === 'after' ? gates(act2.passed ? 0 : 1, i => !act2.passed && !i ? 'Open' : 'Closed') : seals(5)); put('act', s.keys.map(([k, w], i) => `<button class="wide${i && step !== 'ask' ? ' quiet' : ''}" data-play="${k}">${w}</button>`).join('')); put('rules', '<p class="note">This is a rehearsal with a made-up token. Nothing is encrypted or sent. On a real token the ballot is encrypted in your browser with Zama.</p>');
+}
+function openRehearsal() {
+  turn++; token = state = null; act2 = { step: 'ask', passed: false }; say(''); document.body.classList.add('live', 'play'); $('panel').hidden = false; $('stale').hidden = true; $('tabs').hidden = true; put('facts', ''); document.title = 'Rehearsal, Andromalius'; scrollTo(0, 0); rehearse('ask');
+}
+const PLAY = { pass: () => cast(false), object: () => cast(true), open: () => rehearse('verdict'), after: () => rehearse('after'), again: () => { act2.passed = false; rehearse('ask'); }, real: () => { location.hash = 'check'; } };
+// four coin flips and your answer; three of five is the 60% The Seal asks for
+const cast = objects => { act2.passed = [0, 1, 2, 3].reduce((n) => n + (Math.random() < .5), +objects) >= 3; const red = act2.passed; rehearse('sealed'); act2.passed = red; };
+$('act').addEventListener('click', e => { const k = e.target.closest('[data-play]')?.dataset.play; if (k && act2) { PLAY[k](); $('head').querySelector('h2').focus?.(); } });
+
+const notice = m => { if (document.body.classList.contains('live')) say(m, null, false); else { const el = document.querySelector('#check .msg'); el.textContent = m; el.scrollIntoView({ block: 'center' }); } };
+async function pickWallet() {
+  const list = net.wallets(); if (!list.length) { notice('No wallet found. Install one in this browser, or open this page inside your wallet app.'); return null; }
+  if (list.length === 1) return list[0].provider;
+  return new Promise(ok => { const d = $('pick'); d.querySelector('div').replaceChildren(...list.map(w => { const b = document.createElement('button'); b.textContent = w.info.name; b.onclick = () => { ok(w.provider); d.close(); }; return b; })); d.querySelector('.quiet').onclick = () => d.close(); d.onclose = () => ok(null); d.showModal(); });
+}
+const account = a => { me = a; $('wallet').querySelector('.lab span').textContent = $('wallet').ariaLabel = a ? short(a) : 'Connect wallet'; $('wallet').classList.toggle('on', !!a); choice = null; amount = ''; again = false; if (state) state.mine = null; refresh().catch(() => {}); };
+async function connect() { const p = await pickWallet(); if (!p) return; try { account(await net.connect(p, account)); say(''); } catch (e) { notice(net.explain(e)); } }
+
+const DONE = { request: 'Asked. The new state is on the page.', checkIn: 'Noted. The deadline moved.', leave: 'Your tokens and their rewards are back in your wallet.', reward: 'Collected.', share: 'Shared with all holders.', claim: 'Claimed.', ballot: 'Sealed and sent. This page keeps no copy of your choice.' };
+async function run(what, job) {
+  if (busy) return; busy = true; lock(); say('Checking.'); const before = state.mine?.ballot, sent = () => { choice = null; amount = ''; again = false; };
+  try { const hash = await job(say); if (what === 'ballot') sent(); await refresh().catch(() => {}); say(what === 'count' ? (state.round.state === ROUND.Objected ? 'Applied. The release is delayed.' : 'Applied. The creator is paid.') : DONE[what], hash, false); }
+  catch (e) {
+    // A slow node can lose the answer to a transaction that did land, so the chain is asked before anything is called a failure.
+    const words = net.explain(e); await refresh().catch(() => {});
+    if (what === 'ballot' && state?.mine?.locked && state.mine.ballot !== before) { sent(); draw(); say(DONE.ballot, null, false); } else say(words, null, false);
+  } finally { busy = false; lock(); }
+}
+const JOBS = { request: s => net.request(token, s), checkIn: s => net.checkIn(token, s), count: s => net.count(token, state.round.id, s, refresh), leave: s => net.leave(token, s), reward: s => net.reward(token, s), share: s => net.share(token, s), claim: s => net.claim(token, s) };
+
+$('act').addEventListener('click', e => { const what = e.target.closest('[data-do]')?.dataset.do; if (!what) return; if (what === 'connect') connect(); else if (what === 'all') { amount = whole(most()); fill(); } else if (what === 'again' || what === 'keep') { again = what === 'again'; choice = null; draw(); } else run(what, JOBS[what]); });
+$('act').addEventListener('input', e => { if (e.target.name === 'b') { choice = e.target.value; } if (e.target.id === 'amt') { amount = e.target.value; hint(); } });
+$('act').addEventListener('submit', e => {
+  e.preventDefault(); const stays = state.mine.locked > 0n, n = stays ? 0n : typed(), objects = choice === 'object';
+  if (!choice) return say('Choose one: let them pass, or object.', null, false);
+  if (!stays && !n) return say('Enter how many tokens to lock.', null, false);
+  if (n > state.mine.tokens) return say('This wallet does not hold that many tokens.', null, false);
+  run('ballot', s => net.ballot(token, n, objects, s));
+});
+for (const n of ['holders', 'creator']) $('t-' + n).onclick = () => { tab = n; draw(); };
+$('tabs').onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { tab = tab === 'holders' ? 'creator' : 'holders'; draw(); $('t-' + tab).focus(); } };
+// a connected wallet opens a small purse: which account, which network, and the way out
+const purse = $('purse'), shut = () => { purse.hidden = true; };
+async function openPurse() {
+  purse.innerHTML = `<p><b>${short(me)}</b><button data-copy="${me}" aria-label="Copy your address">Copy</button></p><p class="net"><i></i><span>Checking the network</span></p><a href="${EXPLORER}/address/${me}" target="_blank" rel="noreferrer">See it on BscScan</a><button data-purse="leave" class="wide">Disconnect</button>`; purse.hidden = false; purse.querySelector('button').focus();
+  const ok = await net.onTestnet().catch(() => false), n = purse.querySelector('.net'); if (!n) return; n.classList.toggle('off', !ok); n.querySelector('span').textContent = ok ? 'On BSC testnet' : 'On another network'; if (!ok) n.insertAdjacentHTML('beforeend', '<button data-purse="switch">Switch</button>');
+}
+purse.addEventListener('click', async e => { const what = e.target.closest('[data-purse]')?.dataset.purse; if (what === 'leave') { net.disconnect(); account(null); shut(); $('wallet').focus(); } if (what === 'switch') try { await net.rightChain(); openPurse(); } catch (x) { shut(); notice(net.explain(x)); } });
+$('wallet').onclick = () => me ? purse.hidden ? openPurse() : shut() : connect();
+const ways = $('ways'), menu = $('menu'), fold = open => { ways.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); menu.ariaLabel = open ? 'Close menu' : 'Menu'; };
+menu.onclick = () => fold(!ways.classList.contains('open')); ways.onclick = e => { if (e.target.closest('a')) fold(false); };
+addEventListener('pointerdown', e => { if (!purse.hidden && !purse.contains(e.target) && !$('wallet').contains(e.target)) shut(); if (!ways.contains(e.target) && !menu.contains(e.target)) fold(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (!purse.hidden) { shut(); $('wallet').focus(); } if (ways.classList.contains('open')) { fold(false); menu.focus(); } } });
+// a link to the section you are already at still has to go there
+addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash === location.hash && !document.body.classList.contains('live')) route(); });
+addEventListener('click', async e => { const b = e.target.closest('[data-copy]'); if (!b) return; try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = 'Not copied'; } setTimeout(() => { b.textContent = 'Copy'; }, 1600); });
+{ const here = new IntersectionObserver(es => { for (const e of es) { const a = ways.querySelector(`[href="#${e.target.id}"]`); if (e.isIntersecting) a?.setAttribute('aria-current', 'true'); else a?.removeAttribute('aria-current'); } }, { rootMargin: '-45% 0px -54% 0px' }); for (const i of ['how', 'check', 'replay', 'questions']) here.observe($(i)); }
+{ const el = document.querySelector('footer .net'); let seen = false, timer; const ask = async () => { clearTimeout(timer); if (!seen) return; if (!document.hidden) try { const n = await net.height(); el.classList.remove('off'); el.querySelector('span').textContent = `BSC testnet, block ${n.toLocaleString('en')}`; } catch { el.classList.add('off'); el.querySelector('span').textContent = 'BSC testnet is not answering'; } timer = setTimeout(ask, 5000); }; new IntersectionObserver(([e]) => { seen = e.isIntersecting; ask(); }).observe(el); }
+// The menu is light over the stage and dark over the lit token section.
+const over = new Map(), shade = new IntersectionObserver(es => { for (const e of es) over.set(e.target.id, e.isIntersecting); const c = document.querySelector('nav').classList; c.toggle('ink', !!over.get('lit')); c.toggle('dusk', !!(over.get('how') || over.get('questions') || over.get('seat') || over.get('check') || over.get('replay'))); }, { rootMargin: '-36px 0px -94% 0px' });
+for (const i of ['how', 'questions', 'seat', 'check', 'replay', 'lit']) shade.observe($(i));
+// The name at the very end is only visible where the visitor holds the lamp.
+const foot = document.querySelector('footer'); foot.addEventListener('pointerleave', () => foot.classList.remove('held')); foot.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; foot.classList.add('held'); const r = foot.querySelector('.mark').getBoundingClientRect(); foot.style.setProperty('--x', `${e.clientX - r.left}px`); foot.style.setProperty('--y', `${e.clientY - r.top}px`); }, { passive: true });
+// The doors on the start page. What they say is read from the chain and checked like any other token, once, when they come into view.
+for (const [id, address] of [['demo', DEMO], ['quick', QUICK], ['direct', DIRECT]]) {
+  const el = $(id), text = el.querySelector('span'); el.href = '#' + address; let asked = false; el.querySelector('svg').innerHTML = gateway(id, id !== 'direct', false);
+  new IntersectionObserver(([e]) => el.classList.toggle('near', e.isIntersecting), { threshold: .45 }).observe(el);
+  new IntersectionObserver(async ([e]) => {
+    if (!e.isIntersecting || asked) return; asked = true; let gold = null;
+    try { const t = await net.inspect(address), s = t.ok && await net.load(t, null); gold = !!s && s.balance > 0n; if (t.name) el.querySelector('strong').textContent = t.name.slice(0, 40); text.innerHTML = s ? `${bnb(s.balance)} held<br>${s.voters} sealed ${s.voters === 1 ? 'ballot' : 'ballots'}<br>One step lasts ${span(s.stepTime)}` : t.why === 'direct' ? 'No vault around it<br>Its creator is paid directly' : NOT[t.why][0]; }
+    catch { asked = false; text.textContent = NOT.offline[0]; } text.classList.remove('wait');
+    if (gold !== null) { el.querySelector('svg').innerHTML = gateway(id, id !== 'direct', gold); void el.offsetWidth; el.classList.add('known'); }
+  }, { rootMargin: '60% 0px' }).observe(el);
+}
+for (const f of document.querySelectorAll('#ask .look, #panel .look')) f.onsubmit = e => {
+  e.preventDefault(); const v = f.querySelector('input').value.trim(), m = f.querySelector('.msg');
+  if (/^0x[0-9a-f]{40}$/i.test(v)) { if (m) m.textContent = ''; if (location.hash === '#' + v) open(v); else location.hash = v; }
+  else if (m) m.textContent = NOT.address[1]; else { turn++; state = null; token = { ok: false, why: 'address' }; draw(); }
+};
+
+setInterval(() => { if (state && !document.hidden && tick()) draw(); }, 1000);
+// When the network is down: say that the numbers are old, and ask less often.
+let missed = 0;
+(async function poll() {
+  if (state && !busy && !document.hidden) try { await refresh(); missed = 0; $('stale').hidden = true; } catch { missed++; $('stale').hidden = missed < 2; }
+  setTimeout(poll, 6000 * 2 ** Math.min(missed, 3));
+})();
+addEventListener('visibilitychange', () => { if (!document.hidden && state && !busy) refresh().catch(() => {}); });
+net.discover(); addEventListener('hashchange', route); route();

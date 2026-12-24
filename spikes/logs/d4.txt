@@ -1,0 +1,7 @@
+creators paid in WBNB, readable: 435; lifetime pay BNB p25 1.34 median 4.35 p75 16.17 max 1054.79; total 9369.06
+age>=30d: 825, zero volume in 24h: 794, over $1k: 10
+sampled 10 failed 0
+share of all DEX volume by d1: p25 0.5 median 0.97
+share of all DEX volume by d3: p25 0.69 median 1
+share of all DEX volume by d7: p25 0.86 median 1
+share of all DEX volume by d30: p25 0.98 median 1

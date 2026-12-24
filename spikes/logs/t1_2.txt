@@ -1,0 +1,2 @@
+pedieth/darkstop | Hunt-proof encrypted stop-loss / take-profit on BNB Chain with Zama FHE
+gyfps/ripcord | Stop-losses bots can't see. Encrypted stop-loss, take-profit and trailing-stop orders for BNB Chain memecoins, built on Zama FHE.

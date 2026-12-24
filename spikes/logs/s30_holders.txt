@@ -1,0 +1,23 @@
+tokens asked 1094 answered 1094 pay holders 284
+read 34 skipped 3 seconds 75
+-- tokens with at least 0 holders: 34, median top wallet 0.862%
+old     reachable 10 of 34 median wallets needed 5 one wallet is enough 1
+c2q10   reachable 7 of 34 median wallets needed 12 one wallet is enough 0
+c2q5    reachable 14 of 34 median wallets needed 4 one wallet is enough 0
+c1q5    reachable 13 of 34 median wallets needed 9 one wallet is enough 0
+c1q3    reachable 14 of 34 median wallets needed 4 one wallet is enough 0
+c05q25  reachable 13 of 34 median wallets needed 5 one wallet is enough 0
+-- tokens with at least 100 holders: 10, median top wallet 1.2486%
+old     reachable 6 of 10 median wallets needed 12 one wallet is enough 0
+c2q10   reachable 6 of 10 median wallets needed 12 one wallet is enough 0
+c2q5    reachable 9 of 10 median wallets needed 8 one wallet is enough 0
+c1q5    reachable 9 of 10 median wallets needed 8 one wallet is enough 0
+c1q3    reachable 9 of 10 median wallets needed 4 one wallet is enough 0
+c05q25  reachable 9 of 10 median wallets needed 5 one wallet is enough 0
+-- tokens with at least 500 holders: 2, median top wallet 1.8904%
+old     reachable 2 of 2 median wallets needed 6 one wallet is enough 0
+c2q10   reachable 2 of 2 median wallets needed 6 one wallet is enough 0
+c2q5    reachable 2 of 2 median wallets needed 3 one wallet is enough 0
+c1q5    reachable 2 of 2 median wallets needed 5 one wallet is enough 0
+c1q3    reachable 2 of 2 median wallets needed 3 one wallet is enough 0
+c05q25  reachable 2 of 2 median wallets needed 5 one wallet is enough 0

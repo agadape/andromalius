@@ -1,0 +1,15 @@
+chain 97
+deploy token 0x87ea3532e7ae020aec843b689ad982107229e82b
+deploy vote 0xea226ab63f6be6a57876753669d0bf5f58cbcba2
+deploy vault 0xa014ea18cd04d5b4c20354bbfafb54b7bab010f5
+vote -> Voted {"id":"1","voter":"0x7Bb432c270C003aEC5028676d24Ba158Af3e75c3","wholeTokens":"2000000000"}
+close -> Closed {"id":"1","quorum":true,"resultHandle":"0x0f50354b7c493ff92f06d626ef9161c69996f08d1fff00000000000000610000"}
+finalize -> PublicDecryptionVerified {"handlesList":["0x0f50354b7c493ff92f06d626ef9161c69996f08d1fff00000000000000610000"],"abiEncodedCleartexts":"0x0000000000000000000000000000000000000000000000000000000000000001"}
+finalize -> Finalized {"id":"1","objected":true}
+settle -> Delayed {"count":"1"}
+vote -> Voted {"id":"2","voter":"0x7Bb432c270C003aEC5028676d24Ba158Af3e75c3","wholeTokens":"2000000000"}
+close -> Closed {"id":"2","quorum":true,"resultHandle":"0xed829f6f072cf533965b304822b94fe85c9b00770dff00000000000000610000"}
+finalize -> PublicDecryptionVerified {"handlesList":["0xed829f6f072cf533965b304822b94fe85c9b00770dff00000000000000610000"],"abiEncodedCleartexts":"0x0000000000000000000000000000000000000000000000000000000000000000"}
+finalize -> Finalized {"id":"2","objected":false}
+settle -> Paid {"amount":"100000000000000"}
+17 of 17 transactions succeeded

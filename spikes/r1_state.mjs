@@ -1,0 +1,10 @@
+// Read-only: current state of the demo vault, token and vote, plus the three test wallets.
+import fs from 'fs'; import { createPublicClient, http, parseAbi, formatEther as f } from 'viem';
+const p = createPublicClient({ transport: http('https://bsc-testnet-rpc.publicnode.com', { retryCount: 5 }) }), abi = n => JSON.parse(fs.readFileSync(`../andromalius/contracts/out/${n}.sol/${n}.json`)).abi;
+const T = '0x61D8E3d58eb3B2D8a7568896cC0F09F853784a40', C = '0x00e2994Eec2Fec80C3bBD0C885f4BB80c0887EbC', S = '0x5D5E8E60087c78a09e6Ffac97E07328DAb3Fe4Ef';
+const s = await p.readContract({ address: C, abi: abi('TheCoil'), functionName: 'status' }), b = await p.getBlock(); const j = (k, v) => typeof v === 'bigint' ? String(v) : v;
+console.log('now', b.timestamp, b.number, JSON.stringify(s, j)); console.log(JSON.stringify(await p.readContract({ address: S, abi: abi('TheSeal'), functionName: 'round', args: [1n] }), j));
+const E = parseAbi(['function name() view returns(string)', 'function symbol() view returns(string)', 'function totalSupply() view returns(uint256)', 'function rateHolder() view returns(uint256)', 'function rateFounder() view returns(uint256)', 'function founder() view returns(address)', 'function balanceOf(address) view returns(uint256)', 'function minDispatch() view returns(uint256)', 'function claimableReward(address) view returns(uint256)', 'function claimReward()']);
+for (const n of ['name', 'symbol', 'totalSupply', 'rateHolder', 'rateFounder', 'founder']) console.log(n, await p.readContract({ address: T, abi: E, functionName: n }).catch(e => 'ERR'));
+const cfg = Object.fromEntries(fs.readFileSync('.env', 'utf8').split(/\r?\n/).filter(x => x.includes('=')).map(x => [x.slice(0, x.indexOf('=')), x.slice(x.indexOf('=') + 1).trim()])); const { privateKeyToAccount } = await import('viem/accounts');
+for (const k of ['TEST_PRIVATE_KEY', 'VOTER2_KEY', 'VOTER3_KEY']) { const a = privateKeyToAccount(cfg[k]).address; console.log(a, 'tBNB', f(await p.getBalance({ address: a })), 'tokens', f(await p.readContract({ address: T, abi: E, functionName: 'balanceOf', args: [a] }))); }

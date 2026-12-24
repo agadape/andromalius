@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot GET /community-takeovers/recent/v1</pre>
+<script>window.__CF$cv$params={r:'a6df0a051e13ce77',t:'MTc5Nzk0MTU5MQ==',u:'01a29dab802d7642a3459a829fc118c3',ut:'CtI7IkSQU5GXPl7dnQwZ9icBAz8IOJkWThG8ZjOLwxYAEtfr73STe9GjkJu3ieto4dxlpNr0vnvoO9_UAwlAaIxg8GIODQbK2_P3ylPBnLmVG1QGKlwSebD6JhbTlYtb057DWpQK1uPW9IU0CC9NkSLqkbQJ-CNMPTkK5_7TcgejQJJiERQvgBIPZkr4zAdBuQ',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a6df0a051e13ce77',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>

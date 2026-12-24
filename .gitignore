@@ -1,0 +1,29 @@
+# secrets and builds
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+dist-test/
+.vercel/
+out/
+cache/
+broadcast/
+lib/
+__pycache__/
+.claude/
+
+# local copies of older website versions
+spikes/web_v*/
+
+# other people's work, fetched by setup or scan scripts
+spikes/openfour/src/
+spikes/logs/full_*
+spikes/logs/rm_*
+spikes/logs/q_*
+
+# working notes, not part of the project
+/ASSET_PROMPTS.md
+/GOING_FURTHER.md
+/IDEAS.md
+/RECON.md

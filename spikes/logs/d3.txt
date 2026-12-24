@@ -1,0 +1,30 @@
+WBNB founder tokens 723 with quoteFounder 435 without 288 newest without 0.17 d, newest with 190.159
+A 0xba1d3bd2886d613be2e931258d5a92d6fd77ffff 五爷 age 277.957 fee 300 0.03 cumVol(API) 9122.584051793605475264 quoteFounder 282.257 dispatched*share 187736336.108
+A 0xd4b0cd944463fe7a4a196de227465c7cc1e0ffff Dev Wallet age 193.657 fee 300 0.03 cumVol(API) 274.024998002254127178 quoteFounder 1.399 dispatched*share 51819276.4
+A 0xb29de8455acd47bb10755a133c54d0e595c6ffff PP age 257.469 fee 300 0.03 cumVol(API) 35329.089497066598312229 quoteFounder 1054.794 dispatched*share 1376307424.388
+A 0x0c8a5ffc9305a4f9bf8b9b3974bf6ddf281fffff AHA age 250.593 fee 300 0.03 cumVol(API) 1923.578731021530862609 quoteFounder 59.862 dispatched*share 27528750.467
+A 0x0c69c2f36b515321fa356fa1607dce7f65dfffff 豆包 age 312.859 fee 300 0.03 cumVol(API) 13049.006818161048189869 quoteFounder 388.901 dispatched*share 163806330.555
+B 0x610ff73ca3e9348ba45ae9f26eaa173b178effff 空气币 age 0.17 taxFee 0.03 cumVol(API) 1708.123517880721106528 dispatched*share 48.321
+B 0x2e27e02670ffa8d0e6d13921c02468b2b011ffff 祥绵绵 age 2.216 taxFee 0.03 cumVol(API) 421.721840017672162922 dispatched*share 12.379
+B 0xd4ff7c3292af3868c9c12077481fbb9f20acffff WAJ age 3.33 taxFee 0.01 cumVol(API) 736.505010652939082625 dispatched*share 7.461
+B 0x14eb8864d4a84a9bdf41e0fd05fd35a693f3ffff TWO age 6.214 taxFee 0.05 cumVol(API) 580.589623563299787489 dispatched*share 28.397
+B 0x57131f90416439b347cce5143d98ca1de66affff CCB age 8.229 taxFee 0.03 cumVol(API) 1032.921008294627114685 dispatched*share 30.662
+CTO checked 225 null 0 order types {"tokenProfile:approved":85,"communityTakeover:approved":2,"communityTakeover:cancelled":1,"tokenAd:approved":2,"tokenProfile:cancelled":1,"tokenProfile:on-hold":1}
+CTO 0x8c0800f0318b37de891352d17a0fac927886ffff CZ age 177 approved 2026-07-10 vol24 $138.32 liq $18455 share 100% quoteFounder - BNB founder=creator false
+CTO 0x903badf5bf9175297cc889030e051431950cffff $Cardio age 274 cancelled 2026-03-25 vol24 $78.7 liq $20819 share 50% quoteFounder 29.139 BNB founder=creator true
+CTO 0xeb26f0c511b3bf4e2814d60b90bfcdec64c0ffff 咕咕嘎嘎 age 263 approved 2026-04-03 vol24 $0 liq $0 share 100% quoteFounder 14.173 BNB founder=creator true
+live now, >$1k/day, age>7d:
+  TNV age 88 vol24 $94140 tax 0.01 share 4% => founder/day ~$37.656 orders 
+  BNI age 165 vol24 $20077 tax 0.02 share 100% => founder/day ~$401.532 orders 
+  WAG age 24 vol24 $13590 tax 0.01 share 30% => founder/day ~$40.77 orders 
+  五爷 age 278 vol24 $12069 tax 0.03 share 100% => founder/day ~$362.075 orders 
+  BOOSTER age 27 vol24 $11271 tax 0.01 share 100% => founder/day ~$112.706 orders 
+  共识球 age 20 vol24 $1987 tax 0.03 share 100% => founder/day ~$59.599 orders 
+  Dev Wallet age 194 vol24 $1682 tax 0.03 share 20% => founder/day ~$10.094 orders 
+  天文 age 116 vol24 $1503 tax 0.02 share 50% => founder/day ~$15.029 orders 
+  EQD age 110 vol24 $1320 tax 0.03 share 10% => founder/day ~$3.959 orders 
+  PP age 257 vol24 $1256 tax 0.03 share 100% => founder/day ~$37.685 orders tokenProfile
+  AST age 116 vol24 $1202 tax 0.01 share 100% => founder/day ~$12.017 orders tokenAd,tokenProfile
+  GRIOT age 113 vol24 $1185 tax 0.01 share 80% => founder/day ~$9.483 orders tokenProfile
+  AHA age 251 vol24 $1042 tax 0.03 share 100% => founder/day ~$31.252 orders 
+founders sampled 40 are contracts 4

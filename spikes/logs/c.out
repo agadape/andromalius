@@ -1,0 +1,18 @@
+ParserError: Source file requires different compiler version (current compiler is 0.9.0+commit.e1c1dafd.Emscripten.clang) - note that nightly builds are considered to be strictly less than the released version
+ --> Vault.sol:2:1:
+  |
+2 | pragma solidity ^0.8.27;
+  | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+file:///C:/milih_hackathon/spikes/compile.mjs:5
+const c = o.contracts['Vault.sol'].SpikeVault; fs.writeFileSync('Vault.json', JSON.stringify({ abi: c.abi, bytecode: '0x' + c.evm.bytecode.object })); console.log('compiled bytes', c.evm.bytecode.object.length / 2);
+                     ^
+
+TypeError: Cannot read properties of undefined (reading 'Vault.sol')
+    at file:///C:/milih_hackathon/spikes/compile.mjs:5:22
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.19.0

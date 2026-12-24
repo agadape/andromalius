@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Andromalius: The Coil</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Mulish:wght@400;600&display=swap"><link rel="stylesheet" href="kit.css">
+<style>
+:root{color-scheme:dark;--bg:#080605;--ink:#efe3cc;--hot:#b3172a;--on:#fff3e2;--field:#1b1512}
+body{font-family:Mulish,sans-serif}h1,h2,.steps b,dd{font-family:Forum,serif;font-weight:400}
+nav a:first-child{font:22px Forum,serif}
+.beat{left:max(6vw,18px);bottom:15vh}
+.beat h2{font-size:clamp(2.4rem,5.2vw,4.9rem);margin-bottom:.35em}
+.beat h2 span{display:block;overflow:hidden}.beat h2 i{display:block;font-style:normal;transform:translateY(calc((1 - var(--o))*105%))}
+.beat p{color:#d8cab0}
+.hero{inset:0;max-width:none;display:grid;place-content:end center;text-align:center;padding:0 4vw 11vh}
+.hero h1{font-size:clamp(3.1rem,14.2vw,15rem);line-height:.9}
+.hero p{margin:18px auto 0;font-size:1.2em}
+.big{font:clamp(5rem,13vw,12rem)/.9 Forum,serif;display:block}
+#check{background:linear-gradient(#080605,#120c0a)}#check h2{font-size:clamp(2rem,3.6vw,3.3rem)}
+#check button{border-radius:99px}#check input:not([type=radio]),#check .pick label,.steps li{border-radius:14px}
+footer{background:#120c0a}
+@media(max-width:760px){.beat:not(.hero){bottom:9vh;right:18px}}
+.hero h1,.hero p{text-shadow:0 0 .5em #050302,0 0 .18em #050302}.hero p{color:#fff3dc}</style></head><body>
+<nav><a href="#top">Andromalius</a><a href="#check">Check a token</a></nav>
+<main class="track" id="top"><div class="stage"><canvas id="c" role="img" aria-label="A bronze serpent coiled around a pillar of gold coins"></canvas>
+<section class="beat hero" data-a="0" data-b=".12"><h1>Andromalius</h1><p>Creators get paid for staying.</p></section>
+<section class="beat" data-a=".15" data-b=".3"><h2><span><i>The royalty is held</i></span><span><i>from the first trade.</i></span></h2><p>On Four.meme a tax token pays its creator from day one. Here it goes to the serpent first.</p></section>
+<section class="beat" data-a=".32" data-b=".56"><output class="big" data-steps>0%</output><h2><span><i>Four coils. One loosens</i></span><span><i>at each step.</i></span></h2><p>Every release has to be asked for, and holders can object first.</p></section>
+<section class="beat" data-a=".59" data-b=".74"><h2><span><i>Holders vote</i></span><span><i>under seal.</i></span></h2><p>Lock tokens and send an encrypted ballot. Nobody sees which way you went.</p></section>
+<section class="beat" data-a=".77" data-b=".87"><h2><span><i>Only the verdict</i></span><span><i>is opened.</i></span></h2><p>Not the ballots. Not how many tokens objected.</p></section>
+<section class="beat" data-a=".9" data-b="1"><h2><span><i>If the creator vanishes,</i></span><span><i>holders get the rest.</i></span></h2><p>The held royalty is shared among all holders in ten parts.</p></section>
+</div></main><section id="check"></section><footer></footer>
+<script src="kit.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+K.check();{
+const { clamp, mix, seg, ease, rnd } = K, cv = document.getElementById('c'), T = THREE;
+const R = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
+R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+const S = new T.Scene(); S.background = new T.Color(0x080605); S.fog = new T.Fog(0x080605, 9, 24);
+const cam = new T.PerspectiveCamera(36, 1, .1, 60);
+{ // light panels, only used for reflections
+  const e = new T.Scene(), panel = (c, k, w, h, x, y, z) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); e.add(m); };
+  e.add(new T.Mesh(new T.SphereGeometry(30, 16, 12), new T.MeshBasicMaterial({ color: 0x050302, side: T.BackSide })));
+  panel(0xffc27a, 1.7, 2, 9, 7, 3, 3); panel(0xffe2b8, 1.3, 7, 1.4, 0, 8, -1); panel(0xb01c24, .8, 3, 8, -8, 1, -3); panel(0xffb868, .9, 9, 1.6, 0, 3, 9); panel(0xfff4e0, 2.4, .5, 8, -5, 4, 6);
+  S.environment = new T.PMREMGenerator(R).fromScene(e, .02).texture;
+}
+const key = new T.SpotLight(0xffd39a, 2, 30, .6, .7, 1.2); key.position.set(5, 9, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -.0008; S.add(key, key.target);
+const red = new T.PointLight(0xc01822, .5, 16); red.position.set(-4.5, 3.4, -5); S.add(red);
+const floor = new T.Mesh(new T.CircleGeometry(24, 64), new T.MeshStandardMaterial({ color: 0x0d0908, roughness: .5, metalness: .35, envMapIntensity: .12 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; S.add(floor);
+
+// scales
+const tex = (fn, srgb) => { const c = document.createElement('canvas'); c.width = c.height = 256; fn(c.getContext('2d')); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; if (srgb) t.encoding = T.sRGBEncoding; return t; };
+const scales = (g, bg, stops) => {
+  g.fillStyle = bg; g.fillRect(0, 0, 256, 256);
+  for (let r = -1; r < 6; r++) for (let q = -1; q < 4; q++) {
+    const x = q * 128 + (r % 2 ? 64 : 0), y = r * 64, gr = g.createRadialGradient(x + 10, y, 4, x, y, 64);
+    stops.forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr;
+    g.beginPath(); g.moveTo(x + 62, y); g.quadraticCurveTo(x + 14, y + 58, x - 58, y); g.quadraticCurveTo(x + 14, y - 58, x + 62, y); g.fill();
+  }
+};
+const bump = tex(g => scales(g, '#000', [[0, '#fff'], [.6, '#bbb'], [1, '#222']])), col = tex(g => scales(g, '#c08a3c', [[0, '#241812'], [.55, '#38241a'], [.86, '#8f5a22'], [1, '#e0a744']]), true);
+
+// serpent: one tube, rebuilt each frame from its path
+const SEG = 460, RAD = 20, pos = new Float32Array((SEG + 1) * (RAD + 1) * 3), nor = new Float32Array(pos.length), uv = new Float32Array((SEG + 1) * (RAD + 1) * 2), idx = [];
+for (let i = 0; i <= SEG; i++) for (let j = 0; j <= RAD; j++) {
+  const k = i * (RAD + 1) + j; uv[k * 2] = i / SEG * 44; uv[k * 2 + 1] = j / RAD * 5;
+  if (i < SEG && j < RAD) idx.push(k, k + 1, k + RAD + 1, k + 1, k + RAD + 2, k + RAD + 1);
+}
+const G = new T.BufferGeometry(); G.setAttribute('position', new T.BufferAttribute(pos, 3)); G.setAttribute('normal', new T.BufferAttribute(nor, 3)); G.setAttribute('uv', new T.BufferAttribute(uv, 2)); G.setIndex(idx);
+const snake = new T.Mesh(G, new T.MeshStandardMaterial({ map: col, bumpMap: bump, bumpScale: .02, metalness: .82, roughness: .34, envMapIntensity: 2.6, side: T.DoubleSide })); snake.castShadow = snake.receiveShadow = true; snake.frustumCulled = false; S.add(snake);
+const eyeM = new T.MeshStandardMaterial({ color: 0x300004, emissive: 0xff2a1c, emissiveIntensity: 1, roughness: .15 }), eyes = [0, 1].map(() => { const m = new T.Mesh(new T.SphereGeometry(.042, 16, 12), eyeM); S.add(m); return m; });
+const tongue = new T.Group(); {
+  const m = new T.MeshStandardMaterial({ color: 0xa01020, roughness: .4 }), part = (l, x, z, r) => { const o = new T.Mesh(new T.CylinderGeometry(.008, .012, l, 6), m); o.rotation.set(Math.PI / 2, 0, r); o.position.set(x, 0, z); tongue.add(o); };
+  part(.34, 0, .17, 0); part(.16, .03, .41, -.4); part(.16, -.03, .41, .4); S.add(tongue);
+}
+const C = Array.from({ length: SEG + 1 }, () => new T.Vector3()), W = new Float32Array(SEG + 1), H = new Float32Array(SEG + 1), Tn = new T.Vector3(), B = new T.Vector3(), N = new T.Vector3(), UP = new T.Vector3(0, 1, 0), F = .84;
+const HEAD = [[0, .16, .16], [.45, .31, .21], [.62, .32, .19], [.88, .19, .13], [.97, .12, .08], [1, .01, .01]];
+function shape(L, t) { // L: looseness of each of the four turns
+  let y = .22, len = 0;
+  for (let i = 0; i <= SEG; i++) {
+    const s = i / SEG, turn = Math.min(4, s / F * 4), v = clamp((s - F) / (1 - F)), a = clamp(turn - .5, 0, 3), i0 = Math.floor(a), l = mix(L[i0], L[Math.min(3, i0 + 1)], ease(a - i0));
+    if (s < F) y += .64 * 4 / (SEG * F) * (1 - l);
+    const th = (s - 1) / F * 8 * Math.PI * .985 + .1, r = mix(1.24, 3.55 - turn * .5, l) + v * v * .55 + l * .07 * Math.sin(th * 3 + t * .8);
+    C[i].set(Math.cos(th) * r, y + ease(v) * 1.02 + Math.sin(t * .9 + v * 2) * .05 * v, Math.sin(th) * r);
+    let w = mix(Math.pow(clamp(s / .3), .7) * .225 + .012, .16, seg(v, 0, .7)), h = w;
+    if (v > .78) [w, h] = K.keys(HEAD, (v - .78) / .22);
+    W[i] = w; H[i] = h;
+  }
+  const eye = Math.round(SEG * (F + (1 - F) * .925));
+  for (let i = 0; i <= SEG; i++) {
+    if (i) len += C[i].distanceTo(C[i - 1]); const ul = len * 2.3;
+    Tn.subVectors(C[Math.min(SEG, i + 1)], C[Math.max(0, i - 1)]).normalize(); B.crossVectors(Tn, UP).normalize(); N.crossVectors(B, Tn);
+    for (let j = 0; j <= RAD; j++) {
+      const a = j / RAD * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), k = (i * (RAD + 1) + j) * 3, w = W[i], h = H[i];
+      pos[k] = C[i].x + B.x * c * w + N.x * s * h; pos[k + 1] = C[i].y + B.y * c * w + N.y * s * h; pos[k + 2] = C[i].z + B.z * c * w + N.z * s * h;
+      const nx = B.x * c * h + N.x * s * w, ny = B.y * c * h + N.y * s * w, nz = B.z * c * h + N.z * s * w, m = Math.hypot(nx, ny, nz) || 1;
+      nor[k] = nx / m; nor[k + 1] = ny / m; nor[k + 2] = nz / m; uv[(i * (RAD + 1) + j) * 2] = ul;
+    }
+    if (i === eye) eyes.forEach((e, n) => e.position.copy(C[i]).addScaledVector(B, (n ? 1 : -1) * W[i] * .78).addScaledVector(N, H[i] * .62));
+    if (i === SEG - 1) { tongue.position.copy(C[i]); tongue.lookAt(C[i].x + Tn.x, C[i].y + Tn.y, C[i].z + Tn.z); tongue.scale.set(1, 1, .02 + Math.max(0, Math.sin(t * 2.1) * 1.6 - .7) * (.8 + .2 * Math.sin(t * 40))); }
+  }
+  G.attributes.position.needsUpdate = G.attributes.uv.needsUpdate = G.attributes.normal.needsUpdate = true;
+}
+
+// gold: 480 coins in a pillar, a quarter leaves at each step, then all of it is split in ten
+const NC = 480, coins = new T.InstancedMesh(new T.CylinderGeometry(.225, .225, .055, 28), new T.MeshStandardMaterial({ color: 0xffc04a, metalness: 1, roughness: .27, envMapIntensity: 4.2 }), NC); coins.castShadow = coins.receiveShadow = true; coins.frustumCulled = false; S.add(coins);
+const O = new T.Object3D(), CO = Array.from({ length: NC }, (_, i) => {
+  const lay = Math.floor(i / 12), n = i % 12, a = n / 12 * 6.283 + rnd(i) * .4 + lay * .5, r = n < 3 ? rnd(i + 9) * .25 : .42 + rnd(i + 5) * .36, pa = rnd(i + 50) * 6.283, pr = Math.sqrt(rnd(i + 60)) * 1.05, ten = i % 10 / 10 * 6.283 + .3;
+  return { q: 3 - Math.floor(lay / 10), d: rnd(i + 90),
+    a: [Math.cos(a) * r, .03 + lay * .064, Math.sin(a) * r, (rnd(i + 1) - .5) * .25, (rnd(i + 2) - .5) * .25],
+    b: [4.15 + Math.cos(pa) * pr, .03 + (1.05 - pr) * rnd(i + 70) * .95, 2 + Math.sin(pa) * pr, (rnd(i + 3) - .5) * 1.1, (rnd(i + 4) - .5) * 1.1],
+    c: [Math.cos(ten) * 4.6 + (rnd(i + 80) - .5) * .5, .03 + rnd(i + 81) * .5, Math.sin(ten) * 4.6 + (rnd(i + 82) - .5) * .5, (rnd(i + 5) - .5) * .8, (rnd(i + 6) - .5) * .8] };
+});
+function gold(st, share) {
+  CO.forEach((c, i) => {
+    const t1 = ease(clamp(clamp(st - c.q) * 1.5 - c.d * .5)), t2 = ease(clamp(share * 1.5 - c.d * .5)), m = c.a.map((v, n) => mix(mix(v, c.b[n], t1), c.c[n], t2));
+    O.position.set(m[0], m[1] + Math.sin(t1 * Math.PI) * 1.9 * (1 - t2) + Math.sin(t2 * Math.PI) * 2.2, m[2]); O.rotation.set(m[3] + t1 * (1 - t2) * 6.283, 0, m[4] + t2 * 6.283); O.scale.setScalar(1); O.updateMatrix(); coins.setMatrixAt(i, O.matrix);
+  });
+  coins.instanceMatrix.needsUpdate = true;
+}
+// 72 wax ballots
+const NB = 72, bal = new T.InstancedMesh(new T.CylinderGeometry(.17, .19, .06, 24), new T.MeshStandardMaterial({ color: 0xa3121f, roughness: .28, metalness: .05, envMapIntensity: .8, emissive: 0x3a0308 }), NB); bal.frustumCulled = false; bal.castShadow = true; S.add(bal);
+const verdict = new T.Mesh(new T.CylinderGeometry(.62, .66, .12, 48), new T.MeshStandardMaterial({ color: 0xffc75a, metalness: 1, roughness: .22, envMapIntensity: 3.4, emissive: 0x3a1c00 })); S.add(verdict);
+function ballots(on, join, t) {
+  for (let i = 0; i < NB; i++) {
+    const lane = i % 3, a = i / NB * 18.85 + t * .1 * (lane - 1 || .6), k = ease(clamp(on * 1.8 - rnd(i) * .8)), j = ease(clamp(join * 1.5 - rnd(i + 7) * .5)), r = mix(9, 3.1 + lane * .5, k) * (1 - j);
+    O.position.set(Math.cos(a) * r, mix(1.2 + lane * .85, 2.7, j) + Math.sin(t + i) * .06, Math.sin(a) * r + j * 1.6); O.rotation.set(Math.PI / 2 + Math.sin(t * .6 + i) * .5, 0, a); O.scale.setScalar(k * (1 - seg(j, .85, 1)) + 1e-4); O.updateMatrix(); bal.setMatrixAt(i, O.matrix);
+  }
+  bal.instanceMatrix.needsUpdate = true;
+}
+const DN = 500, dp = new Float32Array(DN * 3); for (let i = 0; i < DN; i++) { dp[i * 3] = (rnd(i) - .5) * 14; dp[i * 3 + 1] = rnd(i + 1000) * 7; dp[i * 3 + 2] = (rnd(i + 2000) - .5) * 12; }
+const dg = new T.BufferGeometry(); dg.setAttribute('position', new T.BufferAttribute(dp, 3)); const dust = new T.Points(dg, new T.PointsMaterial({ color: 0xffd9a0, size: .022, transparent: true, opacity: .5, depthWrite: false })); S.add(dust);
+
+//            p   angle radius height lookY fov
+const CAM = [[0, .3, 5.4, 3.5, 2.75, 34], [.12, .5, 6, 3.6, 2.4, 34], [.24, 1.45, 8.2, 3.2, 1.75, 36], [.36, 1.7, 9.2, 3.6, 1.55, 36], [.56, 1.15, 9.6, 4.8, .9, 36], [.68, 1.9, 9.4, 3.4, 1.5, 38], [.8, 1.57, 7.6, 2.8, 2.2, 36], [.9, 1.57, 10, 6, .8, 38], [1, 1.2, 10.6, 7.4, .4, 38]];
+let vw = 0, vh = 0;
+K.stage((p, t) => {
+  const w = cv.clientWidth, h = cv.clientHeight; if (vw !== w || vh !== h) { vw = w; vh = h; R.setPixelRatio(Math.min(devicePixelRatio, 1.6)); R.setSize(w, h, false); cam.aspect = w / h; }
+  const st = K.steps(p); shape([0, 1, 2, 3].map(i => clamp(st - i)), t); gold(st, seg(p, .87, .97)); ballots(seg(p, .56, .68), seg(p, .74, .81), t);
+  const v = seg(p, .785, .82) * (1 - seg(p, .865, .9)); verdict.scale.setScalar(v + 1e-4); verdict.position.set(0, 2.7, 1.6); verdict.rotation.set(Math.PI / 2, (1 - v) * 4, 0);
+  red.intensity = .5 + seg(p, .56, .66) * 1.6 * (1 - seg(p, .75, .8)); key.intensity = 2 - seg(p, .56, .66) * .5 + seg(p, .78, .84) * .7;
+  const [a, r, y, ly, fov] = K.keys(CAM, p), tall = w < h, rr = r * (tall ? 1.35 : 1), aa = a + Math.sin(t * .15) * .03, sh = seg(p, .1, .2);
+  cam.position.set(Math.cos(aa) * rr, y, Math.sin(aa) * rr); cam.lookAt(0, ly, 0); cam.fov = fov;
+  cam.setViewOffset(w, h, tall ? 0 : -w * .2 * sh, tall ? h * .16 * sh : 0, w, h); cam.updateProjectionMatrix(); dust.rotation.y = t * .015; R.render(S, cam);
+});
+}
+</script></body></html>

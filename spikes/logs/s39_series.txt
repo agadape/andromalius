@@ -1,0 +1,14 @@
+WBNB and CAKE: version 0 launch 0 / version 0 launch 0
+0xba1d3bd2886d613be2e931258d5a92d6fd77ffff v2 2026-03-19 total 284.09 0.0d 0.00, 0.0d 3.52, 0.3d 3.95, 0.5d 4.43, 1.0d 5.81, 2.0d 7.99, 3.0d 9.54, 5.0d 10.23, 7.0d 11.50, 10.0d 24.07, 14.0d 34.55, 18.0d 39.13, 21.0d 42.09, 25.0d 44.79, 28.0d 47.15 | 3 calls 1285 ms
+0x0d78c747d37f022e6f82128bd51906edb69dffff failed Your app has exceeded its compute units per second capacity. If you have retries enabled, you can safely ignore this message. If not, check out https://docs.alchemy.com/reference/throughput
+0x463e00eb20c6e2fd5317f8eda634437d2208ffff failed Cannot read properties of undefined (reading 'toFixed')
+0x3ab35e74d89589145a107dc324148977413dffff failed Cannot read properties of undefined (reading 'toFixed')
+0xeb26f0c511b3bf4e2814d60b90bfcdec64c0ffff failed Cannot read properties of undefined (reading 'toFixed')
+0x72293c7da9d3507184467b59ca627cc31f6fffff failed Cannot read properties of undefined (reading 'toFixed')
+0x1f8c32d11d2f1bfce12bd34cd109804ec38cffff failed Your app has exceeded its compute units per second capacity. If you have retries enabled, you can safely ignore this message. If not, check out https://docs.alchemy.com/reference/throughput
+0x40828cd0ccf095620a520407e94dd21cec22ffff failed Cannot read properties of undefined (reading 'toFixed')
+0x762f68a78a03c38f5e242196e8d3d96fb185ffff failed Cannot read properties of undefined (reading 'toFixed')
+0x419cbca6cfd54b54e07ebc16ac5610312616ffff v2 2026-03-18 total 0.86 0.0d 0.00, 0.0d 0.46, 0.3d 0.86, 0.5d 0.86, 1.0d 0.86, 2.0d 0.86, 3.0d 0.86, 5.0d 0.86, 7.0d 0.86, 10.0d 0.86, 14.0d 0.86, 18.0d 0.86, 21.0d 0.86, 25.0d 0.86, 28.0d 0.86 | 4 calls 1692 ms
+0x7dccbe04b630ea3a565f740413c07e325c9dffff v2 2026-03-13 total 17.39 0.0d 0.00, 0.0d 0.55, 0.3d 0.57, 0.5d 1.56, 1.0d 2.36, 2.0d 4.70, 3.0d 5.15, 5.0d 8.61, 7.0d 10.09, 10.0d 12.20, 14.0d 13.91, 18.0d 14.55, 21.0d 14.55, 25.0d 15.12, 28.0d 15.54 | 4 calls 1739 ms
+0xa36e0ed3b31f8ba90a76c99ff208ae5faa79ffff v2 2026-02-08 total 6.61 0.0d 0.00, 0.0d 3.52, 0.3d 5.56, 0.5d 5.86, 1.0d 6.28, 2.0d 6.53, 3.0d 6.54, 5.0d 6.60, 7.0d 6.60, 10.0d 6.60, 14.0d 6.61, 18.0d 6.61, 21.0d 6.61, 25.0d 6.61, 28.0d 6.61 | 3 calls 1113 ms
+0xe8ded3717ba2724fefbbb5df17cf14004de8ffff v2 2026-02-12 total 1.52 0.0d 0.00, 0.0d 0.00, 0.3d 0.00, 0.5d 0.00, 1.0d 1.49, 2.0d 1.49, 3.0d 1.49, 5.0d 1.52, 7.0d 1.52, 10.0d 1.52, 14.0d 1.52, 18.0d 1.52, 21.0d 1.52, 25.0d 1.52, 28.0d 1.52 | 3 calls 1121 ms

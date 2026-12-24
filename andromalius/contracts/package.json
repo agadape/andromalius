@@ -1,0 +1,16 @@
+{
+  "name": "andromalius-contracts",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "build": "forge build", "test": "forge test" },
+  "dependencies": {
+    "@fhevm/solidity": "0.14.9",
+    "@openzeppelin/contracts": "4.9.6",
+    "@openzeppelin/contracts-upgradeable": "4.9.6",
+    "encrypted-types": "0.0.4"
+  },
+  "devDependencies": {
+    "oz5": "npm:@openzeppelin/contracts@5.1.0",
+    "oz5-upgradeable": "npm:@openzeppelin/contracts-upgradeable@5.1.0"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  ok: true,
+  coil: '0xCECe74C14B65F21Fb2b2Ae07D49cf872162572A0',
+  supply: 10000000000n,
+  holderShare: 10,
+  token: '0x16283b625F3B7110F182F1BA146080F68eB81c59',
+  name: 'Brass Serpent',
+  symbol: 'BRASS'
+}
+transfer 0x9b3e034b56A405571ef75a9989dcd69C7501706d success 0x5d4e235259fec51c195d4b51a27f7f8d1d9eea102a1322e5f569550dbead8453
+transfer 0x1d2D7ddF59EfbAe6a0E2936825D61ea0681C034C success 0xa523ec6e5e5c2bb0e8fe2e205718f4522e3732c74e765bc76c9cf7a92247fd99
+0x7Bb432c270C003aEC5028676d24Ba158Af3e75c3 5000000000n
+0x9b3e034b56A405571ef75a9989dcd69C7501706d 1500000000n
+0x1d2D7ddF59EfbAe6a0E2936825D61ea0681C034C 1500000000n
+{
+  creator: '0x7Bb432c270C003aEC5028676d24Ba158Af3e75c3',
+  balance: '424958382821275',
+  paid: '0',
+  unlocked: '0',
+  pending: '0',
+  roundId: '0',
+  delays: 0,
+  dripsLeft: 10,
+  abandoned: false,
+  start: 1797993008,
+  stepTime: 604800,
+  voteTime: 3600,
+  absentAfter: 1803177008,
+  nextRequestAt: 0,
+  nextDripAt: 0,
+  now: 1797993067,
+  at: 1797993067500,
+  round: null,
+  mine: {
+    tokens: 5000000000n,
+    claimable: 0n,
+    locked: 0n,
+    voted: false,
+    creator: true
+  }
+}
+start 2026-12-23T02:30:08.000Z
+absentAfter 2027-02-21T02:30:08.000Z
+step 1 2026-12-30T02:30:08.000Z
+step 2 2027-01-06T02:30:08.000Z
+step 3 2027-01-13T02:30:08.000Z
+step 4 2027-01-20T02:30:08.000Z
+tBNB left 0.1424413603100859

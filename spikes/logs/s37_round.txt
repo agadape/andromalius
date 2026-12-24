@@ -1,0 +1,21 @@
+{"time":"14:31:10","held":"0","paid":"0.002084600002","unlocked":"0","pending":"0","round":"5","state":"released","secondsLeft":null,"delays":0,"abandoned":false,"absentIn":1798090814,"startAgo":33250,"step":120,"window":60,"nextRequestIn":-31810,"voters":5,"counted":"500000000","quorum":"500000000","waitingRemovals":"0"}
+creator is ours true our balance 0.07458532639172473
+royalty 0xe507411b1363905920a8b92e9e8e3e5d6bb4b6d93c427f4761c1841db67956bc success
+request 0xc5ea679beae011945067832c8778bafd8f019294e00acc805850bed16a6e722c success
+{"time":"14:31:23","held":"0.001","paid":"0.002084600002","unlocked":"0.001","pending":"0.001","round":"6","state":"open","secondsLeft":55,"delays":0,"abandoned":false,"absentIn":1798122678,"startAgo":33263,"step":120,"window":60,"nextRequestIn":97,"voters":5,"counted":"500000000","quorum":"500000000","waitingRemovals":"0"}
+{"time":"14:31:29","held":"0.001","paid":"0.002084600002","unlocked":"0.001","pending":"0.001","round":"6","state":"open","secondsLeft":49,"delays":0,"abandoned":false,"absentIn":1798122678,"startAgo":33269,"step":120,"window":60,"nextRequestIn":91,"voters":5,"counted":"500000000","quorum":"500000000","waitingRemovals":"0"}
+creator is ours true our balance 0.07357159429172473
+14:31:30 open pending 0.001 held 0.001 paid 0.002084600002 delays 0
+14:32:39 counting pending 0.001 held 0.001 paid 0.002084600002 delays 0
+14:32:57 released pending 0.001 held 0.001 paid 0.002084600002 delays 0
+14:33:11 released pending 0 held 0 paid 0.003084600002 delays 0
+{"time":"14:33:13","held":"0","paid":"0.003084600002","unlocked":"0","pending":"0","round":"6","state":"released","secondsLeft":null,"delays":0,"abandoned":false,"absentIn":1798122678,"startAgo":33373,"step":120,"window":60,"nextRequestIn":-13,"voters":5,"counted":"500000000","quorum":"500000000","waitingRemovals":"0"}
+150168154 0xe507411b1363905920a8b92e9e8e3e5d6bb4b6d93c427f4761c1841db67956bc from 0x7bb432c270c003aec5028676d24ba158af3e75c3 success gas 25148 fee 0.0000025148 call 0x
+150168168 0xc5ea679beae011945067832c8778bafd8f019294e00acc805850bed16a6e722c from 0x7bb432c270c003aec5028676d24ba158af3e75c3 success gas 112173 fee 0.0000112173 call 0x338cdca1
+150168343 0x7aa105c9cb7197b67648b1ebe4ef517b8e809f5e7e1e559a61a24e9ff26170d5 from 0x316785a570d64c3d01edc11ff3100b2f5b4e67db success gas 178512 fee 0.000178512 call 0x43d726d6
+150168386 0x1aef899f56fd81aa63eec61d2fde0f4029a9fc39e90ea8d3bac688cc7a4a8319 from 0x316785a570d64c3d01edc11ff3100b2f5b4e67db success gas 375308 fee 0.000375308 call 0x1134b83a
+150168417 0x437d7fe829e7337c32be0760606f509603184f4857ce6a319e13386d89aaf700 from 0x316785a570d64c3d01edc11ff3100b2f5b4e67db success gas 57225 fee 0.000057225 call 0x11da60b4
+14:33:11 released pending 0 held 0 paid 0.003084600002 delays 0
+{"time":"14:33:13","held":"0","paid":"0.003084600002","unlocked":"0","pending":"0","round":"6","state":"released","secondsLeft":null,"delays":0,"abandoned":false,"absentIn":1798122678,"startAgo":33373,"step":120,"window":60,"nextRequestIn":-13,"voters":5,"counted":"500000000","quorum":"500000000","waitingRemovals":"0"}
+
+[exited with code 0]

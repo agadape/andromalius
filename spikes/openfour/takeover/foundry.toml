@@ -1,0 +1,9 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["node_modules"]
+solc = "0.8.24"
+evm_version = "paris"
+optimizer = true
+allow_paths = ["../src"]
+remappings = ["@openzeppelin/=node_modules/@openzeppelin/", "openfour/=../src/contracts/"]

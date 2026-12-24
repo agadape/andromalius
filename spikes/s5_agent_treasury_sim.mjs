@@ -1,0 +1,17 @@
+import fs from 'fs'; process.loadEnvFile('.env');
+import { createPublicClient, createWalletClient, http, encodeFunctionData as enc, encodeDeployData, getContractAddress, parseEther, toHex, parseAbi } from 'viem';
+import { privateKeyToAccount } from 'viem/accounts'; import { bscTestnet } from 'viem/chains';
+import { ZamaSDK } from '@zama-fhe/sdk'; import { node } from '@zama-fhe/sdk/node'; import { createConfig } from '@zama-fhe/sdk/viem'; import { bscTestnet as z } from '@zama-fhe/sdk/chains';
+setTimeout(() => { console.log('HARD STOP 85s'); process.exit(2); }, 85000);
+const rpc = 'https://bsc-testnet-rpc.publicnode.com', a = privateKeyToAccount(process.env.TEST_PRIVATE_KEY), me = a.address;
+const pc = createPublicClient({ chain: bscTestnet, transport: http(rpc, { timeout: 20000 }) }), chain = { ...z, network: rpc };
+const sdk = new ZamaSDK(createConfig({ chains: [chain], publicClient: pc, walletClient: createWalletClient({ account: a, chain: bscTestnet, transport: http(rpc) }), relayers: { [chain.id]: node() } }));
+const USDC = '0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC', C = '0xbD875FBC6048461f703691793049Da082CeF9e78', { abi, bytecode } = JSON.parse(fs.readFileSync('AgentTreasury.json'));
+const T = getContractAddress({ from: me, nonce: BigInt(await pc.getTransactionCount({ address: me })) }), erc = parseAbi(['function mint(address,uint256)', 'function approve(address,uint256) returns (bool)', 'function wrap(address,uint256)']);
+const e64 = (...v) => sdk.encrypt({ values: v.map(value => ({ type: 'euint64', value })), contractAddress: T, userAddress: me });
+const pol = await e64(500_000000n, 100_000000n), ok = await e64(40_000000n), over = await e64(250_000000n);
+const pay = p => enc({ abi, functionName: 'pay', args: ['0x000000000000000000000000000000000000dEaD', p.encryptedValues[0], p.inputProof] });
+const calls = [['deploy', undefined, encodeDeployData({ abi, bytecode, args: [C] })], ['mint USDC', USDC, enc({ abi: erc, functionName: 'mint', args: [me, 1000_000000n] })], ['approve', USDC, enc({ abi: erc, functionName: 'approve', args: [C, 1000_000000n] })], ['wrap to treasury', C, enc({ abi: erc, functionName: 'wrap', args: [T, 1000_000000n] })], ['setPolicy', T, enc({ abi, functionName: 'setPolicy', args: [me, pol.encryptedValues[0], pol.encryptedValues[1], pol.inputProof] })], ['pay 40 (in policy)', T, pay(ok)], ['pay 250 (over cap)', T, pay(over)]];
+const [b] = await pc.request({ method: 'eth_simulateV1', params: [{ blockStateCalls: [{ stateOverrides: { [me]: { balance: toHex(parseEther('1')) } }, calls: calls.map(([, to, data]) => ({ from: me, to, data })) }] }, 'latest'] });
+b.calls.forEach((c, i) => console.log('SIM', calls[i][0].padEnd(20), c.status === '0x1' ? 'success' : 'REVERT', 'gas', parseInt(c.gasUsed), c.error?.message ?? '', c.status === '0x1' ? '' : c.returnData?.slice(0, 74)));
+process.exit(0);

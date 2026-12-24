@@ -1,0 +1,8 @@
+our two real testnet rounds (1.5B, 1.5B) | objection passed | exposed to everyone: 2 of 2 | helpers needed, largest voter: 0
+our two real testnet rounds (1.5B, 1.5B) | objection failed | exposed to everyone: 0 of 2 | helpers needed, largest voter: 1
+one large holder (65,20,15) | objection passed | exposed to everyone: 1 of 3 | helpers needed, largest voter: 0
+one large holder (65,20,15) | objection failed | exposed to everyone: 1 of 3 | helpers needed, largest voter: 0
+one 45% holder and five small (45,11x5) | objection passed | exposed to everyone: 1 of 6 | helpers needed, largest voter: 0
+one 45% holder and five small (45,11x5) | objection failed | exposed to everyone: 0 of 6 | helpers needed, largest voter: 2
+no voter above a tenth (10 x 10) | objection passed | exposed to everyone: 0 of 10 | helpers needed, largest voter: 4
+no voter above a tenth (10 x 10) | objection failed | exposed to everyone: 0 of 10 | helpers needed, largest voter: 5

@@ -1,0 +1,13 @@
+// Lists graduated Four.meme tax tokens and reads their creator share from BNB Chain. Read only.
+import fs from 'fs'; import { createPublicClient, http, parseAbi, formatEther } from 'viem'; import { bsc } from 'viem/chains';
+setTimeout(() => { console.log('HARD STOP'); process.exit(2); }, 110000);
+const post = async (p, b) => { for (let i = 0; i < 3; i++) try { const r = await fetch('https://four.meme/meme-api/v1/public/token/' + p, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(b), signal: AbortSignal.timeout(15000) }); const j = await r.json(); if (j.code === 0) return j.data?.list ?? j.data ?? []; } catch {} return null; };
+const m = new Map(), cov = {}; const add = (k, l) => { cov[k] = (cov[k] ?? 0) + (l?.length ?? 0); if (!l) cov[k + ' FAILED'] = (cov[k + ' FAILED'] ?? 0) + 1; for (const t of l ?? []) if (+t.version === 9) m.set(t.tokenAddress, { ...m.get(t.tokenAddress), ...t }); };
+const jobs = []; for (const type of ['CAP', 'VOL_DAY_1', 'DEX', 'HOT', 'VOL']) jobs.push(() => post('ranking', { type, version: 'V9', pageSize: 100 }).then(l => add('rank ' + type, l)));
+for (const type of ['CAP', 'VOL', 'DEX', 'NEW', 'LAST']) for (let pageIndex = 1; pageIndex <= 10; pageIndex++) jobs.push(() => post('search', { type, listType: 'NOR_DEX', status: 'TRADE', sort: 'DESC', version: 'V9', pageIndex, pageSize: 100 }).then(l => add('search ' + type, l)));
+const run = async (js, n) => { let i = 0; await Promise.all([...Array(n)].map(async () => { while (i < js.length) await js[i++](); })); }; await run(jobs, 5);
+const all = [...m.values()], grad = all.filter(t => t.status === 'TRADE'); console.log(JSON.stringify(cov)); console.log('tax tokens', all.length, 'graduated', grad.length);
+const c = createPublicClient({ chain: bsc, transport: http('https://bsc-rpc.publicnode.com', { timeout: 20000 }) });
+const fn = ['founder', 'rateFounder', 'feeRate', 'quote', 'feeDispatched', 'feeAccumulated', 'quoteFounder', 'totalTaxCollected']; const abi = parseAbi(fn.map(f => `function ${f}() view returns (${f === 'founder' || f === 'quote' ? 'address' : 'uint256'})`));
+for (let i = 0; i < grad.length; i += 60) { const g = grad.slice(i, i + 60); const r = await c.multicall({ contracts: g.flatMap(t => fn.map(functionName => ({ address: t.tokenAddress, abi, functionName }))) }); g.forEach((t, k) => fn.forEach((f, q) => { const x = r[k * fn.length + q]; t[f] = x.status === 'success' ? String(x.result) : null; })); }
+fs.writeFileSync('logs/d1_tokens.json', JSON.stringify(grad)); const s = grad.find(t => +t.rateFounder > 0); console.log('sample', JSON.stringify(s)); for (const f of fn) console.log(f, 'readable on', grad.filter(t => t[f] !== null).length); process.exit(0);

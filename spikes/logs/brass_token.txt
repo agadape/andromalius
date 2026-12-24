@@ -1,0 +1,44 @@
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from ..\.env // tip: ◈ secrets for agents [www.dotenvx.com]
+{
+  "fork": "C:\\BNB Privacy\\spikes\\logs\\testnet_fork.json",
+  "core": "0xb9a687325b36675c9ed7c4a717458d488b7d0b28",
+  "presets": [
+    "bondingTaxV1"
+  ],
+  "raiseAmount": "0.05",
+  "buyBudget": "0.065",
+  "doSell": true,
+  "skipBuy": false,
+  "forwardVault": true,
+  "taxVaultTemplate": "0x590b236A547AE644FEe7152425134F1267F6a206"
+}
+{
+  "preset": "bondingTaxV1",
+  "presetId": "1778027615723",
+  "token": "0x16283b625F3B7110F182F1BA146080F68eB81c59",
+  "quote": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+  "raiseAmount": "0.05",
+  "createTx": "0x1e5c5f7c3efd9912b4c73619e2b7f054ab427e3e51bf55c45708b7a6689c853b",
+  "vault": "0xbe356a32ce6c25e3539299A5df67B6c462112A7C",
+  "forwardVault": {
+    "enabled": true,
+    "template": "0x590b236A547AE644FEe7152425134F1267F6a206",
+    "taxVaultTypeId": "0x31305495a6a67b3607bd1db8a49c23bbd2dc1d0fc23df7f46f7c94da62d6c99a"
+  },
+  "partialBuyTx": "0xaa1218b901e838ecc02bc533587bc738d8a1811fcc24e9e93047b06269d05b34",
+  "sellTx": "0x8a9f757617849ad86707789c92026cd2790488d5238ab1173e267d2f37115b33",
+  "buyTx": "0x1a07ae03634ad5059e84a4642f48a898a8f8d96ec13c2caff399223da0e1ca0c",
+  "buyRounds": 1,
+  "vaultState": {
+    "soldOut": true,
+    "phase": "Migrated",
+    "totalRaised": "0.049999999999999997",
+    "remainingForSale": "0"
+  },
+  "migrate": {
+    "auto": true,
+    "note": "sold-out buy already migrated (do not call migrate again)"
+  }
+}
+wrote C:\BNB Privacy\spikes\openfour\src\developer\fork-deploy\out\create-test-preset-result.json

@@ -1,0 +1,27 @@
+PASS launch with a 1 second vote is refused 
+
+# A real vote
+PASS token graduated with our vault vault holds 0.000004591936500067 BNB
+PASS vault uses our vote contract 
+PASS creator asks on day 0 rejected: nothing unlocked
+PASS stranger asks rejected: not creator
+PASS author share arrived 
+PASS one quarter is pending 0.000001147984125016
+PASS settle during the vote rejected: vote running
+PASS 500 real OpenFour tokens locked with a sealed ballot 
+PASS too few voters, creator is paid 
+PASS voter has every token back 
+
+# B mock vote
+PASS token graduated with our vault vault holds 0.000004591936500067 BNB
+PASS vault uses our vote contract 
+PASS creator asks on day 0 rejected: nothing unlocked
+PASS stranger asks rejected: not creator
+PASS objection 1 delays, nothing paid 
+PASS objection 2 delays, nothing paid 
+PASS third request pays without a vote 
+PASS asks again in the same step rejected: nothing unlocked
+PASS after the last step the vault is empty 
+PASS empty vault refuses 
+
+ALL CHECKS PASSED

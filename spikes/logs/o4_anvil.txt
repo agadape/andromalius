@@ -1,0 +1,3872 @@
+
+
+                             _   _
+                            (_) | |
+      __ _   _ __   __   __  _  | |
+     / _` | | '_ \  \ \ / / | | | |
+    | (_| | | | | |  \ V /  | | | |
+     \__,_| |_| |_|   \_/   |_| |_|
+
+    1.8.3 (cae51ad458 2026-09-15T10:30:41.249604900Z)
+    https://github.com/foundry-rs/foundry
+
+Available Accounts
+==================
+
+(0) 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 (10000.000000000000000000 ETH)
+(1) 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 (10000.000000000000000000 ETH)
+(2) 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC (10000.000000000000000000 ETH)
+(3) 0x90F79bf6EB2c4f870365E785982E1f101E93b906 (10000.000000000000000000 ETH)
+(4) 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65 (10000.000000000000000000 ETH)
+(5) 0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc (10000.000000000000000000 ETH)
+(6) 0x976EA74026E726554dB657fA54763abd0C3a0aa9 (10000.000000000000000000 ETH)
+(7) 0x14dC79964da2C08b23698B3D3cc7Ca32193d9955 (10000.000000000000000000 ETH)
+(8) 0x23618e81E3f5cdF7f54C3d65f7FBc0aBf5B21E8f (10000.000000000000000000 ETH)
+(9) 0xa0Ee7A142d267C1f36714E4a8F75612F20a79720 (10000.000000000000000000 ETH)
+
+Private Keys
+==================
+
+(0) [anvil key]
+(1) [anvil key]
+(2) [anvil key]
+(3) [anvil key]
+(4) [anvil key]
+(5) [anvil key]
+(6) [anvil key]
+(7) [anvil key]
+(8) [anvil key]
+(9) [anvil key]
+
+Wallet
+==================
+Mnemonic:          test test test test test test test test test test test junk
+Derivation path:   m/44'/60'/0'/0/
+
+
+Fork
+==================
+Endpoint:       https://bsc-testnet-rpc.publicnode.com/
+Block number:   149955183
+Block hash:     [anvil key]
+Chain ID:       97
+
+Base Fee
+==================
+
+0
+
+Gas Limit
+==================
+
+99999237
+
+Genesis Timestamp
+==================
+
+1797940269
+
+Genesis Number
+==================
+
+0
+
+Listening on 127.0.0.1:8599
+eth_chainId
+eth_getBlockByNumber
+eth_chainId
+eth_chainId
+eth_getTransactionByHash
+eth_getStorageAt
+eth_chainId
+
+    Block Number: 149955184
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:08 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955185
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:09 +0000"
+
+eth_getStorageAt
+eth_chainId
+eth_getCode
+eth_chainId
+
+    Block Number: 149955186
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:10 +0000"
+
+eth_getStorageAt
+eth_chainId
+eth_getCode
+eth_chainId
+eth_getStorageAt
+eth_chainId
+
+    Block Number: 149955187
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:11 +0000"
+
+eth_getCode
+eth_chainId
+eth_getStorageAt
+eth_chainId
+eth_getCode
+eth_chainId
+
+    Block Number: 149955188
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:12 +0000"
+
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+
+    Block Number: 149955189
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:15 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955190
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:15 +0000"
+
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+
+    Block Number: 149955191
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:17 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955192
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:18 +0000"
+
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+
+    Block Number: 149955193
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:20 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955194
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:21 +0000"
+
+eth_call
+eth_chainId
+
+    Block Number: 149955195
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:22 +0000"
+
+eth_call
+eth_chainId
+
+    Block Number: 149955196
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:23 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955197
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:24 +0000"
+
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+
+    Block Number: 149955198
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:26 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955199
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:27 +0000"
+
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+
+    Block Number: 149955200
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:29 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955201
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:30 +0000"
+
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+
+    Block Number: 149955202
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:33 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955203
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:34 +0000"
+
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+
+    Block Number: 149955204
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:36 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955205
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:36 +0000"
+
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+
+    Block Number: 149955206
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:39 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955207
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:40 +0000"
+
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+
+    Block Number: 149955208
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:42 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955209
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:43 +0000"
+
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+
+    Block Number: 149955210
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:46 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955211
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:46 +0000"
+
+eth_call
+eth_chainId
+
+    Block Number: 149955212
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:47 +0000"
+
+eth_call
+eth_chainId
+
+    Block Number: 149955213
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:51 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955214
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:51 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955215
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:53 +0000"
+
+eth_call
+eth_chainId
+
+    Block Number: 149955216
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:53 +0000"
+
+eth_call
+eth_chainId
+
+    Block Number: 149955217
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:54 +0000"
+
+eth_call
+eth_chainId
+
+    Block Number: 149955218
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:58 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955219
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:51:59 +0000"
+
+eth_getCode
+eth_chainId
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+
+    Block Number: 149955220
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:00 +0000"
+
+eth_call
+eth_chainId
+
+    Block Number: 149955221
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:04 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955222
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:05 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955223
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:05 +0000"
+
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_getCode
+eth_chainId
+
+    Block Number: 149955224
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:06 +0000"
+
+eth_call
+eth_chainId
+eth_getCode
+eth_chainId
+
+    Block Number: 149955225
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:08 +0000"
+
+eth_call
+eth_chainId
+
+    Block Number: 149955226
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:09 +0000"
+
+eth_call
+eth_chainId
+
+    Block Number: 149955227
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:11 +0000"
+
+eth_getCode
+eth_chainId
+
+    Block Number: 149955228
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:11 +0000"
+
+eth_getTransactionCount
+eth_chainId
+
+    Block Number: 149955229
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:12 +0000"
+
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Contract created: 0x58eaa5F9A961C7d98b2EA5D6A7d69C4d15994Fb0
+    Gas used: 310139
+
+    Block Number: 149955230
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:13 +0000"
+
+eth_chainId
+eth_blockNumber
+
+    Block Number: 149955231
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:14 +0000"
+
+
+    Block Number: 149955232
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:15 +0000"
+
+
+    Block Number: 149955233
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:16 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+
+    Block Number: 149955234
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:17 +0000"
+
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Contract created: 0x6D4B674131bF30DE8018A320fE2AD171A1C09653
+    Gas used: 377440
+
+    Block Number: 149955235
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:18 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Contract created: 0x08B16b78495E012D165f77388f3BFc4e17799205
+    Gas used: 332919
+
+    Block Number: 149955236
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:19 +0000"
+
+
+    Block Number: 149955237
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:20 +0000"
+
+
+    Block Number: 149955238
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:21 +0000"
+
+
+    Block Number: 149955239
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:22 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955240
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:23 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Contract created: 0x1692bCBb76c7826D2B386cae5d36EcE92EABB53e
+    Gas used: 401440
+
+    Block Number: 149955241
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:24 +0000"
+
+
+    Block Number: 149955242
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:25 +0000"
+
+
+    Block Number: 149955243
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:26 +0000"
+
+
+    Block Number: 149955244
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:27 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955245
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:28 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Contract created: 0xa9B13A6A737d24dcc6398530cc3f4cbec6ab91CB
+    Gas used: 332830
+
+    Block Number: 149955246
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:29 +0000"
+
+
+    Block Number: 149955247
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:30 +0000"
+
+
+    Block Number: 149955248
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:31 +0000"
+
+
+    Block Number: 149955249
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:32 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955250
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:33 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 53175
+
+    Block Number: 149955251
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:34 +0000"
+
+
+    Block Number: 149955252
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:35 +0000"
+
+
+    Block Number: 149955253
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:36 +0000"
+
+
+    Block Number: 149955254
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:37 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 53285
+
+    Block Number: 149955255
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:38 +0000"
+
+
+    Block Number: 149955256
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:39 +0000"
+
+
+    Block Number: 149955257
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:40 +0000"
+
+
+    Block Number: 149955258
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:41 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955259
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:42 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 53527
+
+    Block Number: 149955260
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:43 +0000"
+
+
+    Block Number: 149955261
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:44 +0000"
+
+
+    Block Number: 149955262
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:45 +0000"
+
+
+    Block Number: 149955263
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:46 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Gas used: 53017
+
+    Block Number: 149955264
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:47 +0000"
+
+eth_chainId
+eth_blockNumber
+
+    Block Number: 149955265
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:48 +0000"
+
+
+    Block Number: 149955266
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:49 +0000"
+
+
+    Block Number: 149955267
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:50 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+
+    Block Number: 149955268
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:51 +0000"
+
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 52711
+
+    Block Number: 149955269
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:52 +0000"
+
+
+    Block Number: 149955270
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:53 +0000"
+
+
+    Block Number: 149955271
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:54 +0000"
+
+
+    Block Number: 149955272
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:55 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getBalance
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955273
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:56 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+eth_getTransactionCount
+eth_chainId
+eth_chainId
+eth_getTransactionByHash
+eth_chainId
+eth_getBlockByNumber
+eth_chainId
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Gas used: 25896
+
+    Block Number: 149955274
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:57 +0000"
+
+
+    Block Number: 149955275
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:58 +0000"
+
+
+    Block Number: 149955276
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:52:59 +0000"
+
+
+    Block Number: 149955277
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:00 +0000"
+
+eth_blockNumber
+eth_getTransactionCount
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionByHash
+eth_getTransactionCount
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Gas used: 52371
+
+    Block Number: 149955278
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:01 +0000"
+
+eth_chainId
+eth_blockNumber
+
+    Block Number: 149955279
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:02 +0000"
+
+
+    Block Number: 149955280
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:03 +0000"
+
+
+    Block Number: 149955281
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:04 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+
+    Block Number: 149955282
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:05 +0000"
+
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 53103
+
+    Block Number: 149955283
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:06 +0000"
+
+
+    Block Number: 149955284
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:07 +0000"
+
+
+    Block Number: 149955285
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:08 +0000"
+
+
+    Block Number: 149955286
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:09 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955287
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:11 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 110247
+
+    Block Number: 149955288
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:11 +0000"
+
+
+    Block Number: 149955289
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:12 +0000"
+
+
+    Block Number: 149955290
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:13 +0000"
+
+
+    Block Number: 149955291
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:14 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955292
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:15 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 110504
+
+    Block Number: 149955293
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:16 +0000"
+
+
+    Block Number: 149955294
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:17 +0000"
+
+
+    Block Number: 149955295
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:18 +0000"
+
+
+    Block Number: 149955296
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:19 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955297
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:20 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 110604
+
+    Block Number: 149955298
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:21 +0000"
+
+
+    Block Number: 149955299
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:22 +0000"
+
+
+    Block Number: 149955300
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:23 +0000"
+
+
+    Block Number: 149955301
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:24 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955302
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:25 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 464838
+
+    Block Number: 149955303
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:26 +0000"
+
+
+    Block Number: 149955304
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:27 +0000"
+
+
+    Block Number: 149955305
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:28 +0000"
+
+
+    Block Number: 149955306
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:29 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955307
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:31 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 464892
+
+    Block Number: 149955308
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:31 +0000"
+
+
+    Block Number: 149955309
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:32 +0000"
+
+
+    Block Number: 149955310
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:33 +0000"
+
+
+    Block Number: 149955311
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:34 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955312
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:36 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 464982
+
+    Block Number: 149955313
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:36 +0000"
+
+
+    Block Number: 149955314
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:37 +0000"
+
+
+    Block Number: 149955315
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:38 +0000"
+
+
+    Block Number: 149955316
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:39 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955317
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:41 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+
+    Transaction: [anvil key]
+    Gas used: 464882
+
+    Block Number: 149955318
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:41 +0000"
+
+
+    Block Number: 149955319
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:42 +0000"
+
+
+    Block Number: 149955320
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:43 +0000"
+
+
+    Block Number: 149955321
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:44 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955322
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:46 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 464950
+
+    Block Number: 149955323
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:46 +0000"
+
+
+    Block Number: 149955324
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:47 +0000"
+
+
+    Block Number: 149955325
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:48 +0000"
+
+
+    Block Number: 149955326
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:49 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+
+    Block Number: 149955327
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:50 +0000"
+
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955328
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:52 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 487266
+
+    Block Number: 149955329
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:52 +0000"
+
+
+    Block Number: 149955330
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:54 +0000"
+
+
+    Block Number: 149955331
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:55 +0000"
+
+
+    Block Number: 149955332
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:56 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955333
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:57 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 509739
+
+    Block Number: 149955334
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:58 +0000"
+
+
+    Block Number: 149955335
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:53:59 +0000"
+
+
+    Block Number: 149955336
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:00 +0000"
+
+
+    Block Number: 149955337
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:01 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955338
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:02 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 465008
+
+    Block Number: 149955339
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:03 +0000"
+
+
+    Block Number: 149955340
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:04 +0000"
+
+
+    Block Number: 149955341
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:05 +0000"
+
+
+    Block Number: 149955342
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:06 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955343
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:07 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 487162
+
+    Block Number: 149955344
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:08 +0000"
+
+
+    Block Number: 149955345
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:09 +0000"
+
+
+    Block Number: 149955346
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:10 +0000"
+
+
+    Block Number: 149955347
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:11 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955348
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:12 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 509814
+
+    Block Number: 149955349
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:13 +0000"
+
+
+    Block Number: 149955350
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:14 +0000"
+
+
+    Block Number: 149955351
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:15 +0000"
+
+
+    Block Number: 149955352
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:16 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955353
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:17 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 510016
+
+    Block Number: 149955354
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:18 +0000"
+
+
+    Block Number: 149955355
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:19 +0000"
+
+
+    Block Number: 149955356
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:20 +0000"
+
+
+    Block Number: 149955357
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:21 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+
+    Block Number: 149955358
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:22 +0000"
+
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 484852
+
+    Block Number: 149955359
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:23 +0000"
+
+
+    Block Number: 149955360
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:24 +0000"
+
+
+    Block Number: 149955361
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:25 +0000"
+
+
+    Block Number: 149955362
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:26 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955363
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:27 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 501610
+
+    Block Number: 149955364
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:28 +0000"
+
+
+    Block Number: 149955365
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:29 +0000"
+
+
+    Block Number: 149955366
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:30 +0000"
+
+
+    Block Number: 149955367
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:31 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Gas used: 526590
+
+    Block Number: 149955368
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:32 +0000"
+
+eth_chainId
+eth_blockNumber
+
+    Block Number: 149955369
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:33 +0000"
+
+
+    Block Number: 149955370
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:34 +0000"
+
+
+    Block Number: 149955371
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:35 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+
+    Block Number: 149955372
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:36 +0000"
+
+eth_estimateGas
+
+    Block Number: 149955373
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:37 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Contract created: 0xFDAF887E7F2371C606dDf91d2e4700c336c709Bf
+    Gas used: 5408898
+
+    Block Number: 149955374
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:38 +0000"
+
+
+    Block Number: 149955375
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:39 +0000"
+
+
+    Block Number: 149955376
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:40 +0000"
+
+
+    Block Number: 149955377
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:41 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Contract created: 0xe8A76579462e0FDd14Dcba0E87fe817fa3D42aC2
+    Gas used: 210465
+
+    Block Number: 149955378
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:42 +0000"
+
+eth_chainId
+eth_blockNumber
+
+    Block Number: 149955379
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:43 +0000"
+
+
+    Block Number: 149955380
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:44 +0000"
+
+
+    Block Number: 149955381
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:45 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+
+    Block Number: 149955382
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:46 +0000"
+
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Contract created: 0x9C3C01Eb673093ad5a2f2B949F12B2f25F1305f2
+    Gas used: 4271537
+
+    Block Number: 149955383
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:47 +0000"
+
+eth_chainId
+eth_blockNumber
+
+    Block Number: 149955384
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:48 +0000"
+
+
+    Block Number: 149955385
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:49 +0000"
+
+
+    Block Number: 149955386
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:50 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+
+    Block Number: 149955387
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:51 +0000"
+
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Contract created: 0xF6B7D47503e96f034a377b81c51a3be683b4226e
+    Gas used: 978842
+
+    Block Number: 149955388
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:52 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+
+    Transaction: [anvil key]
+    Gas used: 34249
+
+    Block Number: 149955389
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:53 +0000"
+
+
+    Block Number: 149955390
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:54 +0000"
+
+
+    Block Number: 149955391
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:55 +0000"
+
+
+    Block Number: 149955392
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:56 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955393
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:57 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 41494
+
+    Block Number: 149955394
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:58 +0000"
+
+
+    Block Number: 149955395
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:54:59 +0000"
+
+
+    Block Number: 149955396
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:00 +0000"
+
+
+    Block Number: 149955397
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:01 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+
+    Transaction: [anvil key]
+    Contract created: 0x94528dba4C7d1e4D7Cd7D804c26d03632da74B06
+    Gas used: 5104793
+
+    Block Number: 149955398
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:02 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+
+    Transaction: [anvil key]
+    Contract created: 0x01F93C32Df3f22D4FEe976BCddB290b89A7e07a6
+    Gas used: 235293
+
+    Block Number: 149955399
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:03 +0000"
+
+
+    Block Number: 149955400
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:04 +0000"
+
+
+    Block Number: 149955401
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:05 +0000"
+
+
+    Block Number: 149955402
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:06 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+
+    Block Number: 149955403
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:07 +0000"
+
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 118476
+
+    Block Number: 149955404
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:08 +0000"
+
+
+    Block Number: 149955405
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:09 +0000"
+
+
+    Block Number: 149955406
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:10 +0000"
+
+
+    Block Number: 149955407
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:11 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955408
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:12 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 118476
+
+    Block Number: 149955409
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:13 +0000"
+
+
+    Block Number: 149955410
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:14 +0000"
+
+
+    Block Number: 149955411
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:15 +0000"
+
+
+    Block Number: 149955412
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:16 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Gas used: 118476
+
+    Block Number: 149955413
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:17 +0000"
+
+eth_chainId
+eth_blockNumber
+
+    Block Number: 149955414
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:18 +0000"
+
+
+    Block Number: 149955415
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:19 +0000"
+
+
+    Block Number: 149955416
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:20 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+
+    Block Number: 149955417
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:21 +0000"
+
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 61893
+
+    Block Number: 149955418
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:22 +0000"
+
+
+    Block Number: 149955419
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:23 +0000"
+
+
+    Block Number: 149955420
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:24 +0000"
+
+
+    Block Number: 149955421
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:25 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955422
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:26 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 47666
+
+    Block Number: 149955423
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:27 +0000"
+
+
+    Block Number: 149955424
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:28 +0000"
+
+
+    Block Number: 149955425
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:29 +0000"
+
+
+    Block Number: 149955426
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:30 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Gas used: 94560
+
+    Block Number: 149955427
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:31 +0000"
+
+eth_chainId
+eth_blockNumber
+
+    Block Number: 149955428
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:32 +0000"
+
+
+    Block Number: 149955429
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:33 +0000"
+
+
+    Block Number: 149955430
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:34 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+
+    Block Number: 149955431
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:35 +0000"
+
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Contract created: 0x95657687EFD13d45B187F595445D0cA51139Bbd3
+    Gas used: 2588391
+
+    Block Number: 149955432
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:36 +0000"
+
+eth_chainId
+eth_blockNumber
+
+    Block Number: 149955433
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:37 +0000"
+
+
+    Block Number: 149955434
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:38 +0000"
+
+
+    Block Number: 149955435
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:39 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+
+    Block Number: 149955436
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:40 +0000"
+
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Contract created: 0xB1cBCaF6631cdB0033907D7Ac0aD30a6cB9bd8EF
+    Gas used: 235081
+
+    Block Number: 149955437
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:41 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 52702
+
+    Block Number: 149955438
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:42 +0000"
+
+
+    Block Number: 149955439
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:43 +0000"
+
+
+    Block Number: 149955440
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:44 +0000"
+
+
+    Block Number: 149955441
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:45 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955442
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:46 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 99346
+
+    Block Number: 149955443
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:47 +0000"
+
+
+    Block Number: 149955444
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:48 +0000"
+
+
+    Block Number: 149955445
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:49 +0000"
+
+
+    Block Number: 149955446
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:50 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+
+    Block Number: 149955447
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:51 +0000"
+
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Contract created: 0x0A41A111662767c6BC6E679178a1D2d5aaB7c9E5
+    Gas used: 4430413
+
+    Block Number: 149955448
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:52 +0000"
+
+
+    Block Number: 149955449
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:53 +0000"
+
+
+    Block Number: 149955450
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:54 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_getTransactionCount
+eth_chainId
+
+    Block Number: 149955451
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:55 +0000"
+
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 73769
+
+    Block Number: 149955452
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:56 +0000"
+
+
+    Block Number: 149955453
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:57 +0000"
+
+
+    Block Number: 149955454
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:58 +0000"
+
+
+    Block Number: 149955455
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:55:59 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+
+    Block Number: 149955456
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:00 +0000"
+
+eth_chainId
+eth_getTransactionCount
+eth_feeHistory
+eth_getBlockByNumber
+eth_estimateGas
+
+    Block Number: 149955457
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:01 +0000"
+
+eth_sendRawTransaction
+eth_getTransactionReceipt
+eth_blockNumber
+eth_getBlockByNumber
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_blockNumber
+eth_getTransactionReceipt
+eth_blockNumber
+eth_getTransactionReceipt
+eth_blockNumber
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Contract created: 0xC1b0E7e2b424151a33dd068299B2C481bB44c8fB
+    Gas used: 1279453
+
+    Block Number: 149955458
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:02 +0000"
+
+eth_getTransactionReceipt
+eth_chainId
+eth_chainId
+eth_call
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+
+    Block Number: 149955459
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:09 +0000"
+
+eth_estimateGas
+
+    Block Number: 149955460
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:10 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 3557227
+
+    Block Number: 149955461
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:11 +0000"
+
+
+    Block Number: 149955462
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:12 +0000"
+
+
+    Block Number: 149955463
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:13 +0000"
+
+
+    Block Number: 149955464
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:14 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+
+    Block Number: 149955465
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:15 +0000"
+
+eth_estimateGas
+
+RPC request failed:
+    Request: EthEstimateGas(WithOtherFields { inner: TransactionRequest { from: Some(0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266), to: Some(Call(0xae13d989dac2f0debff460ac112a837c89baa7cd)), gas_price: Some(100000000), max_fee_per_gas: None, max_priority_fee_per_gas: None, max_fee_per_blob_gas: None, gas: None, value: Some(600000000000000000), input: TransactionInput { input: None, data: Some(0xd0e30db0) }, nonce: Some(20818), chain_id: None, access_list: None, transaction_type: None, blob_versioned_hashes: None, sidecar: None, authorization_list: None }, other: OtherFields {} }, None, None, None)
+    Error: Transaction rejected: Insufficient funds for gas * price + value
+
+
+    Block Number: 149955466
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:16 +0000"
+
+
+    Block Number: 149955467
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:17 +0000"
+
+
+    Block Number: 149955468
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:18 +0000"
+
+
+    Block Number: 149955469
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:19 +0000"
+
+
+    Block Number: 149955470
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:20 +0000"
+
+
+    Block Number: 149955471
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:21 +0000"
+
+
+    Block Number: 149955472
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:22 +0000"
+
+
+    Block Number: 149955473
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:23 +0000"
+
+
+    Block Number: 149955474
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:24 +0000"
+
+eth_getCode
+
+    Block Number: 149955475
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:25 +0000"
+
+eth_getBalance
+anvil_setCode
+anvil_setBalance
+eth_getCode
+eth_getBalance
+eth_chainId
+eth_chainId
+eth_call
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+
+    Block Number: 149955476
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:28 +0000"
+
+eth_estimateGas
+
+    Block Number: 149955477
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:29 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 3545287
+
+    Block Number: 149955478
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:30 +0000"
+
+
+    Block Number: 149955479
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:31 +0000"
+
+
+    Block Number: 149955480
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:32 +0000"
+
+
+    Block Number: 149955481
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:33 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+
+    Block Number: 149955482
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:34 +0000"
+
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 45038
+
+    Block Number: 149955483
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:35 +0000"
+
+
+    Block Number: 149955484
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:36 +0000"
+
+
+    Block Number: 149955485
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:37 +0000"
+
+
+    Block Number: 149955486
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:38 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Gas used: 46364
+
+    Block Number: 149955487
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:39 +0000"
+
+eth_chainId
+eth_blockNumber
+
+    Block Number: 149955488
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:40 +0000"
+
+
+    Block Number: 149955489
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:41 +0000"
+
+
+    Block Number: 149955490
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:42 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+
+    Block Number: 149955491
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:43 +0000"
+
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955492
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:45 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+
+    Block Number: 149955493
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:45 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 787786
+
+    Block Number: 149955494
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:46 +0000"
+
+
+    Block Number: 149955495
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:47 +0000"
+
+
+    Block Number: 149955496
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:48 +0000"
+
+
+    Block Number: 149955497
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:49 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Gas used: 49064
+
+    Block Number: 149955498
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:50 +0000"
+
+eth_chainId
+
+    Block Number: 149955499
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:51 +0000"
+
+
+    Block Number: 149955500
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:52 +0000"
+
+
+    Block Number: 149955501
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:53 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+
+    Block Number: 149955502
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:54 +0000"
+
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955503
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:56 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+
+    Block Number: 149955504
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:56 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 574464
+
+    Block Number: 149955505
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:57 +0000"
+
+
+    Block Number: 149955506
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:58 +0000"
+
+
+    Block Number: 149955507
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:56:59 +0000"
+
+
+    Block Number: 149955508
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:00 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955509
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:02 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+
+    Block Number: 149955510
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:02 +0000"
+
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 2948800
+
+    Block Number: 149955511
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:03 +0000"
+
+
+    Block Number: 149955512
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:04 +0000"
+
+
+    Block Number: 149955513
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:05 +0000"
+
+
+    Block Number: 149955514
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:06 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_chainId
+eth_chainId
+eth_call
+
+    Block Number: 149955515
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:07 +0000"
+
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+
+    Block Number: 149955516
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:11 +0000"
+
+eth_estimateGas
+
+    Block Number: 149955517
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:11 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 4212813
+
+    Block Number: 149955518
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:12 +0000"
+
+
+    Block Number: 149955519
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:14 +0000"
+
+
+    Block Number: 149955520
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:15 +0000"
+
+
+    Block Number: 149955521
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:16 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955522
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:17 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 27938
+
+    Block Number: 149955523
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:18 +0000"
+
+
+    Block Number: 149955524
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:19 +0000"
+
+
+    Block Number: 149955525
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:20 +0000"
+
+
+    Block Number: 149955526
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:21 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955527
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:22 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 636927
+
+    Block Number: 149955528
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:23 +0000"
+
+
+    Block Number: 149955529
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:24 +0000"
+
+
+    Block Number: 149955530
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:25 +0000"
+
+
+    Block Number: 149955531
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:26 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955532
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:27 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 49064
+
+    Block Number: 149955533
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:28 +0000"
+
+
+    Block Number: 149955534
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:29 +0000"
+
+
+    Block Number: 149955535
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:30 +0000"
+
+
+    Block Number: 149955536
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:31 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955537
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:32 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 622271
+
+    Block Number: 149955538
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:33 +0000"
+
+
+    Block Number: 149955539
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:34 +0000"
+
+
+    Block Number: 149955540
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:35 +0000"
+
+
+    Block Number: 149955541
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:36 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_getTransactionCount
+eth_chainId
+eth_estimateGas
+
+    Block Number: 149955542
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:37 +0000"
+
+eth_chainId
+eth_chainId
+eth_getBlockByNumber
+eth_gasPrice
+eth_maxPriorityFeePerGas
+eth_blockNumber
+eth_sendRawTransaction
+eth_chainId
+eth_chainId
+eth_getTransactionReceipt
+eth_chainId
+eth_getTransactionReceipt
+eth_blockNumber
+
+    Transaction: [anvil key]
+    Gas used: 2998258
+
+    Block Number: 149955543
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:38 +0000"
+
+
+    Block Number: 149955544
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:39 +0000"
+
+
+    Block Number: 149955545
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:40 +0000"
+
+
+    Block Number: 149955546
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:41 +0000"
+
+eth_blockNumber
+eth_chainId
+eth_getTransactionReceipt
+eth_call
+eth_chainId
+
+    Block Number: 149955547
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:42 +0000"
+
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+eth_call
+eth_chainId
+
+    Block Number: 149955548
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:43 +0000"
+
+
+    Block Number: 149955549
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:44 +0000"
+
+
+    Block Number: 149955550
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:45 +0000"
+
+
+    Block Number: 149955551
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:46 +0000"
+
+
+    Block Number: 149955552
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:47 +0000"
+
+
+    Block Number: 149955553
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:48 +0000"
+
+
+    Block Number: 149955554
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:49 +0000"
+
+
+    Block Number: 149955555
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:50 +0000"
+
+
+    Block Number: 149955556
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:51 +0000"
+
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_call
+
+    Block Number: 149955557
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:52 +0000"
+
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_call
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_call
+eth_getBalance
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_call
+eth_getBalance
+eth_getBalance
+
+    Block Number: 149955558
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:53 +0000"
+
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_call
+
+RPC request failed:
+    Request: EthCall(WithOtherFields { inner: TransactionRequest { from: Some(0x000000000000000000000000000000000000a11c), to: Some(Call(0x00e2994eec2fec80c3bbd0c885f4bb80c0887ebc)), gas_price: None, max_fee_per_gas: None, max_priority_fee_per_gas: None, max_fee_per_blob_gas: None, gas: None, value: None, input: TransactionInput { input: Some(0x3bbed4a0000000000000000000000000000000000000000000000000000000000000b0b5), data: Some(0x3bbed4a0000000000000000000000000000000000000000000000000000000000000b0b5) }, nonce: None, chain_id: Some(97), access_list: None, transaction_type: None, blob_versioned_hashes: None, sidecar: None, authorization_list: None }, other: OtherFields {} }, Some(latest), None, None)
+    Error: Execution error: execution reverted: not controller
+
+eth_chainId
+eth_chainId
+eth_getTransactionCount
+eth_feeHistory
+eth_getBlockByNumber
+eth_estimateGas
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Gas used: 33131
+
+    Block Number: 149955559
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:54 +0000"
+
+eth_getTransactionReceipt
+eth_getTransactionReceipt
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_call
+eth_chainId
+eth_chainId
+eth_getTransactionCount
+eth_feeHistory
+eth_getBlockByNumber
+eth_estimateGas
+eth_sendRawTransaction
+eth_getTransactionReceipt
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Gas used: 69783
+
+    Block Number: 149955560
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:55 +0000"
+
+eth_blockNumber
+eth_getBlockByNumber
+eth_getTransactionReceipt
+eth_getBlockByNumber
+eth_getBalance
+eth_getBalance
+eth_getBalance
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_call
+eth_chainId
+eth_chainId
+eth_getTransactionCount
+eth_feeHistory
+eth_getBlockByNumber
+eth_estimateGas
+eth_sendRawTransaction
+eth_getTransactionReceipt
+
+    Transaction: [anvil key]
+    Gas used: 214843
+
+    Block Number: 149955561
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:56 +0000"
+
+eth_getTransactionReceipt
+eth_getTransactionReceipt
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_call
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_call
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_chainId
+anvil_nodeInfo
+anvil_metadata
+eth_call
+
+RPC request failed:
+    Request: EthCall(WithOtherFields { inner: TransactionRequest { from: None, to: Some(Call(0x83f360d1fbf83cd1101f5677a2c0bc47d43d2adc)), gas_price: None, max_fee_per_gas: None, max_priority_fee_per_gas: None, max_fee_per_blob_gas: None, gas: None, value: None, input: TransactionInput { input: Some(0x3a46b1a8000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb922660000000000000000000000000000000000000000000000000000000000000001), data: Some(0x3a46b1a8000000000000000000000000f39fd6e51aad88f6f4ce6ab8827279cfffb922660000000000000000000000000000000000000000000000000000000000000001) }, nonce: None, chain_id: Some(97), access_list: None, transaction_type: None, blob_versioned_hashes: None, sidecar: None, authorization_list: None }, other: OtherFields {} }, Some(latest), None, None)
+    Error: Execution error: execution reverted
+
+
+    Block Number: 149955562
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:57 +0000"
+
+
+    Block Number: 149955563
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:58 +0000"
+
+
+    Block Number: 149955564
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:57:59 +0000"
+
+
+    Block Number: 149955565
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:00 +0000"
+
+
+    Block Number: 149955566
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:01 +0000"
+
+
+    Block Number: 149955567
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:02 +0000"
+
+
+    Block Number: 149955568
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:03 +0000"
+
+
+    Block Number: 149955569
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:04 +0000"
+
+
+    Block Number: 149955570
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:05 +0000"
+
+
+    Block Number: 149955571
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:06 +0000"
+
+
+    Block Number: 149955572
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:07 +0000"
+
+
+    Block Number: 149955573
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:08 +0000"
+
+
+    Block Number: 149955574
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:09 +0000"
+
+
+    Block Number: 149955575
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:10 +0000"
+
+
+    Block Number: 149955576
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:11 +0000"
+
+
+    Block Number: 149955577
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:12 +0000"
+
+
+    Block Number: 149955578
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:13 +0000"
+
+
+    Block Number: 149955579
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:14 +0000"
+
+
+    Block Number: 149955580
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:15 +0000"
+
+
+    Block Number: 149955581
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:16 +0000"
+
+
+    Block Number: 149955582
+    Block Hash: [anvil key]
+    Block Time: "Tue, 22 Dec 2026 11:58:17 +0000"
+

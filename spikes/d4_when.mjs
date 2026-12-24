@@ -1,0 +1,13 @@
+// When does the trading volume that pays creators happen? Random sample, daily candles from GeckoTerminal. Read only.
+import fs from 'fs'; setTimeout(() => { out(); process.exit(0); }, 200000);
+const T = JSON.parse(fs.readFileSync('logs/d2_tokens.json')), f = x => Math.round(x * 100) / 100, q = (a, p) => { const s = [...a].sort((x, y) => x - y); return f(s[Math.floor(p * (s.length - 1))]); };
+const A = T.filter(t => t.bnb && +t.rateFounder > 0 && t.quoteFounder !== null).map(t => ({ ...t, got: t.quoteFounder / 1e18 })); const got = A.map(t => t.got);
+console.log(`creators paid in WBNB, readable: ${A.length}; lifetime pay BNB p25 ${q(got, .25)} median ${q(got, .5)} p75 ${q(got, .75)} max ${q(got, 1)}; total ${f(got.reduce((a, b) => a + b, 0))}`);
+const old = T.filter(t => +t.rateFounder > 0 && t.age >= 30); console.log(`age>=30d: ${old.length}, zero volume in 24h: ${old.filter(t => !t.vol).length}, over $1k: ${old.filter(t => t.vol > 1000).length}`);
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647; const pool = A.filter(t => t.age > 60).map(t => [rnd(), t]).sort((a, b) => a[0] - b[0]).map(x => x[1]); const res = []; let fail = 0;
+const out = () => { fs.writeFileSync('logs/d4_when.json', JSON.stringify(res)); console.log('sampled', res.length, 'failed', fail); for (const d of ['d1', 'd3', 'd7', 'd30']) console.log(`share of all DEX volume by ${d}: p25 ${q(res.map(r => r[d]), .25)} median ${q(res.map(r => r[d]), .5)}`); };
+const g = async u => { for (let i = 0; i < 3; i++) { const r = await fetch(u, { signal: AbortSignal.timeout(12000) }).catch(() => null); if (r?.ok) return r.json(); await new Promise(r => setTimeout(r, 9000)); } return null; };
+for (const t of pool.slice(0, 32)) { const b = 'https://api.geckoterminal.com/api/v2/networks/bsc/'; const p = await g(b + `tokens/${t.tokenAddress}/pools`); await new Promise(r => setTimeout(r, 2300)); const id = p?.data?.[0]?.attributes?.address; if (!id) { fail++; continue; }
+  const o = await g(b + `pools/${id}/ohlcv/day?limit=1000`); await new Promise(r => setTimeout(r, 2300)); const c = o?.data?.attributes?.ohlcv_list?.sort((a, b) => a[0] - b[0]); if (!c?.length) { fail++; continue; }
+  const tot = c.reduce((a, x) => a + x[5], 0), t0 = c[0][0], s = n => tot ? c.filter(x => x[0] < t0 + n * 86400).reduce((a, x) => a + x[5], 0) / tot : NaN; if (tot) res.push({ a: t.tokenAddress, tot, late: (t0 - t.createDate / 1000) / 86400, d1: s(1), d3: s(3), d7: s(7), d30: s(30) }); else fail++; }
+out(); console.log('first candle days after creation: median', q(res.map(r => r.late), .5), 'max', q(res.map(r => r.late), 1)); process.exit(0);

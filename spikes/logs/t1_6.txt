@@ -1,0 +1,3 @@
+pedieth/darkstop | Hunt-proof encrypted stop-loss / take-profit on BNB Chain with Zama FHE
+karimbabasf/ion | iPhone app for trading perpetual futures on Hyperliquid with hidden stops: stop, take-profit and entry levels stay encrypted in Arcium's network.
+gyfps/ripcord | Stop-losses bots can't see. Encrypted stop-loss, take-profit and trailing-stop orders for BNB Chain memecoins, built on Zama FHE.

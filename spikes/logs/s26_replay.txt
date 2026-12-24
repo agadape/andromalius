@@ -1,0 +1,12 @@
+replayed 13 failed 0 gecko CORS header * seconds 283
+day when 95% of volume was done: p25 1 median 2 p75 14
+ended before the first 7-day step: 9 of 13
+creators received 412.9 BNB; approx still held at that day 79.7 BNB
+0xba1d3bd2886d613be2e931258d5a92d6fd77ffff 五爷 282.57 BNB, 95% by day 129 day1 0.00
+0x72293c7da9d3507184467b59ca627cc31f6fffff alienmusk 45.20 BNB, 95% by day 1 day1 1.00
+0x762f68a78a03c38f5e242196e8d3d96fb185ffff BapBook 25.08 BNB, 95% by day 165 day1 0.00
+0x7dccbe04b630ea3a565f740413c07e325c9dffff MTV 17.39 BNB, 95% by day 108 day1 0.09
+0xeb26f0c511b3bf4e2814d60b90bfcdec64c0ffff 咕咕嘎嘎 14.17 BNB, 95% by day 4 day1 0.76
+0x40828cd0ccf095620a520407e94dd21cec22ffff 水莲花 8.01 BNB, 95% by day 14 day1 0.26
+0xa36e0ed3b31f8ba90a76c99ff208ae5faa79ffff MSQUARE 6.61 BNB, 95% by day 2 day1 0.86
+0x463e00eb20c6e2fd5317f8eda634437d2208ffff 币间道 4.48 BNB, 95% by day 1 day1 0.98

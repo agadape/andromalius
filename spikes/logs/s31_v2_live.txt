@@ -1,0 +1,50 @@
+token 0xC0d18e4D811bd4cbd2AADBb1e3e9CA00BF590450 coil 0x6d74Add17f827011D4350482E2a05eCFF9F589e6 seal 0x033608162cb02dDCa00B8e750e0C4eC1547b2218 held 0
+CHECK ok   the seal belongs to this vault
+OK   tokens for a wallet 0x5ae2ca036af9d3e1c8bb1221ac4924b46166698361668c905175963eb81b1951 gas 496468n
+OK   tokens for a wallet 0x0fe4cbfaf8b35ef21bcaa279924f51ea1936aa4ad0366cc2a9fcd2994023e565 gas 253466n
+OK   gas for a wallet 0x40d900d5aa82d6a32503c704a2d52c0f125f50e671517aa6024296a8e15826b0 gas 21000n
+OK   tokens for a wallet 0x6e6b293894072531b30d402ba844ba883f0bf11ed67655b532da9261d824674c gas 253466n
+OK   gas for a wallet 0x515185aefe0973a8fd4adfd2992c441d8c406cb8a057c6ad03c678dcf9c8c0c0 gas 21000n
+OK   tokens for a wallet 0x5d37c597a3eb360bafc3b99891042dfd118591d8768c201cdfce963d3a55813a gas 253466n
+OK   approve 4 0x737f76310526b3db4738ce01214059f2762dd62c80611dadfef9a36cff9ece47 gas 48776n
+OK   approve 3 0x625bb8c45404ebe70a9f73918960e1b1fc5c62f24fadffcfa3d69e6fe39520df gas 48776n
+OK   approve 1 0x41b2dd86cc7bc490beebf75abb27622639a131c5a0aca52207510f805a2e35e6 gas 48776n
+OK   approve 2 0x74d9e10ff255d2407cac3a1358b639ff9ca8d48e89c77326599490c804259453 gas 48776n
+OK   approve 5 0xd19a1ea98201f58b01d4abed11621e254d2c2b8c0752de9d631bd2714e4b2c98 gas 48776n
+OK   join 4 0x642dc616b76d7b345682c640b1f24b605f134d90c81c77c40c1223f1e2fb76c6 gas 600337n
+OK   join 3 0x696040ac2af4e8663d74123d1509d85fa3da273efc6dbae44e609a7d9aebd857 gas 600337n
+OK   join 2 0x07868f37fd172c9c72269ebf6b6cc6bdcb2e013e3d782ae44317083dfb3cd4e4 gas 646981n
+OK   join 1 0xc4317863565eaafc1fb25e3d9cbfc910137bf8332a762679108a30bf0186b966 gas 795881n
+OK   join 5 0xbcabb376b8f87a4f772b3aadaedf10926eda912028fc8075621c99e552f5ae47 gas 600313n
+CHECK ok   each wallet counts for one percent at most
+OK   release 1: creator asks 0xf18e625ef59e1adf42a0c55dc8188c3eea2eadab2ccfdeb5d2ca6bb612291129 gas 146368n
+leaving now: WindowRunning
+OK   release 1: count 0x8ee8596997f3affcd4555429b554b58d95305f05af896ea524f559f99aea1ceb gas 178512n
+OK   release 1: signed answer 0x201384f50b28ea0329b5f0a1a804208ff162648a64703165fcdb8b350cf57ad2 gas 375322n
+OK   release 1: settle 0x6f2223a7ac3c6c72383f0fbc65b1fe58296867bbbbe5d8b005c2a14ad253e478 gas 46654n
+CHECK ok   release 1: objection passed, nothing paid, one delay
+OK   seal again 2 0x2bf4b839fdeba7f18b1dc9e628b62376f53b0ee7b98ce7df06113faf26281b11 gas 402483n
+OK   seal again 1 0x1c050cd4558e7ad7bcf2505dbe4c941598d42877c07055ce492f7254f7fae9bc gas 402479n
+CHECK FAIL changed and unchanged ballot cost the same gas
+OK   reward for all holders 0x0c8d79a016dddbad15122889a67b3b998abe55848354ca1de1c6cf4def3960aa gas 86988n
+OK   release 2: creator asks 0x3e9b27136f492e80eeb6d3f8c749bc9c1e58845904a00fdc7b291c9f83caa4ae gas 112168n
+leaving now: WindowRunning
+OK   release 2: count 0x5d11e69ad224162f6864da67d095b33b9bd6545bb1c85c3f63a5b5930b48c9ff gas 178512n
+OK   release 2: signed answer 0x7518ee3d5e5f7209d249de760545b8fa632326a3e2817f40edb1f896ddb5b174 gas 375296n
+OK   release 2: settle 0xed01226c03233087a02c37311c9f9183c7d354660ae228485b93f43173cee802 gas 77125n
+CHECK ok   release 2: no new votes, creator paid
+paid 0.0000423 still held 0.0000423
+OK   dust into the vault 0xf364a4cecfe4dc023b34a9cc4a95d504b472f726e8fb8f73b1347ae13380986c gas 25148n
+asking again at once: ACCEPTED
+CHECK FAIL a second question in the same step is refused
+CHECK ok   total and single ballot cannot be opened
+OK   leave 3 0x16ad32b854c6edcfdb19cf163249821daf464b87f738e85334b36150f5c9b587 gas 389354n
+OK   leave 1 0x907ab1a85ecf51b9e4e8297ad8cf0ef63801400d4f34addd173b2e406c0d06e3 gas 343448n
+OK   leave 2 0xddbc24603c12badb214005ebe013af51991ee5faf49ee8463b1599af6f81312d gas 467029n
+OK   leave 4 0x6330f151bbdbffee774d42af2409a4dcefc0e4a86af452372ee3bd336f306092 gas 389358n
+OK   leave 5 0x7e3560c185f0bdf7f3ff864b7d93380894217e33f768df6c4d0bbd70cd39a260 gas 360573n
+CHECK ok   all tokens back
+reward each 0.00001875 0.00001875 0.00001875 0.00001875 0.00001875
+CHECK ok   rewards for locked tokens reached all five
+CHECK ok   nobody left in the count
+FAIL 10 checks 358s, wallet 1 has 0.136527442309085899

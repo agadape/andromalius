@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Lima wajah Andromalius</title>
+<meta name="claude:search" content="Galeri lima arah desain website untuk Andromalius. Pilih satu untuk membukanya sebagai halaman hidup yang bergerak saat digulir, atau putar otomatis seperti trailer. Tampil sebagai lima panel tinggi berdampingan: 3D, cukil kayu, wayang, segel lilin dan layar LCD.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#111;color:#fff;font:16px/1.45 "Schibsted Grotesk",sans-serif;overflow:hidden}
+h1,h2,p{margin:0}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid #fff;outline-offset:-5px}[hidden]{display:none!important}
+#all{height:100%;display:flex;flex-direction:column}
+#all header{padding:18px 22px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}
+h1{font-weight:800;font-size:clamp(1.5rem,2.6vw,2.3rem);line-height:1.05}
+#wall{flex:1;display:flex;min-height:0}
+.p{flex:1;position:relative;overflow:hidden;text-align:left;padding:0;transition:flex .55s cubic-bezier(.2,.8,.2,1)}
+.p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--f,70%) 50%;transition:transform .8s}
+.p:hover,.p:focus-visible{flex:2.9}
+.p div{position:absolute;inset:auto 0 0 0;padding:20px 18px 20px;background:var(--c);color:var(--t);min-height:210px}
+.p h2{font-size:clamp(1.25rem,1.9vw,1.9rem);font-weight:800;line-height:1.05;margin-bottom:8px}.p p{max-width:23rem}
+#one{height:100%;display:flex;flex-direction:column}iframe{flex:1;width:100%;border:0;display:block;background:#111}
+#bar{display:flex;align-items:stretch;background:#111}#bar nav{display:flex;flex:1;overflow-x:auto}
+#bar button{padding:0 18px;white-space:nowrap;flex:none;min-height:54px}#bar nav button[aria-current=true]{background:#fff;color:#111;font-weight:600}
+#play{background:#333;font-weight:600}
+@media(max-width:760px){.p img{height:auto;aspect-ratio:5/4;object-position:100% 50%}body{overflow:auto}#all{height:auto}#wall{flex-direction:column}.p{flex:none!important;height:auto;aspect-ratio:1/1.05}.p div{min-height:0}#one{height:100dvh}#bar button{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){.p,.p img{transition:none}}
+</style></head><body>
+<main id="all"><header><h1>Lima wajah Andromalius</h1><p>Cerita dan teksnya sama. Dunianya beda. Pilih satu untuk masuk.</p></header><div id="wall"></div></main>
+<section id="one" hidden><iframe id="f" title="Contoh desain"></iframe><div id="bar"><button id="back">Semua</button><nav aria-label="Arah desain"></nav><button id="play">Putar trailer</button></div></section>
+<script>{
+const D = [
+  ['coil', 'The Coil', 'Ular perunggu 3D melilit pilar koin. Satu lilitan lepas tiap pencairan.', '#0b0807', '#f0e2c6', '76%'],
+  ['print', 'Red Print', 'Cukil kayu tiga warna. Badan ularnya jadi jalan halaman, kepalanya ikut scroll.', '#c81208', '#fff', '86%'],
+  ['shadow', 'Shadow Play', 'Lakon wayang di kain bercahaya. Lampunya padam saat voting dihitung.', '#f29a3a', '#2a0710', '78%'],
+  ['wax', 'Wax', 'Studio putih, satu segel lilin raksasa. Emasnya kelihatan saat segelnya pecah.', '#f3f1ee', '#17110f', '72%'],
+  ['snake72', 'Snake 72', 'Layar HP jadul. Ularnya bisa dimainkan, targetnya skor 72.', '#a9bd1e', '#1c2605', '78%'],
+];
+const $ = i => document.getElementById(i), nav = document.querySelector('#bar nav'); let playing = false;
+$('wall').innerHTML = D.map(([k, n, d, c, t, f]) => `<button class="p" data-k="${k}" style="--c:${c};--t:${t};--f:${f}"><img src="thumbs/${k}.jpg" alt=""><div><h2>${n}</h2><p>${d}</p></div></button>`).join('');
+nav.innerHTML = D.map(([k, n]) => `<button data-k="${k}">${n}</button>`).join('');
+const send = m => $('f').contentWindow.postMessage({ andromalius: m }, '*'), label = () => { $('play').textContent = playing ? 'Berhenti' : 'Putar trailer'; };
+const show = k => { const d = D.find(x => x[0] === k); $('all').hidden = !!d; $('one').hidden = !d; playing = false; label(); if (!d) { $('f').removeAttribute('src'); return; } if ($('f').getAttribute('src') !== k + '.html') $('f').src = k + '.html'; for (const b of nav.children) { const on = b.dataset.k === k; b.setAttribute('aria-current', on); if (on) b.scrollIntoView({ inline: 'center', block: 'nearest' }); } };
+const go = k => { location.hash = k; show(k); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) go(b.dataset.k); });
+$('back').onclick = () => go(''); $('play').onclick = () => { playing = !playing; send(playing ? 'play' : 'stop'); label(); };
+addEventListener('message', e => { if (e.source === $('f').contentWindow && e.data?.andromalius === 'stopped') { playing = false; label(); } });
+addEventListener('hashchange', () => show(location.hash.slice(1))); show(location.hash.slice(1));
+}</script></body></html>

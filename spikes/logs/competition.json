@@ -1,0 +1,2583 @@
+[
+ {
+  "n": "wwwaang3/noirfuel-bnb",
+  "d": "NoirFuel BNB — Shielded ZEC to BNB Chain Gas Funder, ZIP-321 Private Checkout & Credit Desk built with NoirWallet Zcash Wallet Adapter",
+  "c": "2026-12-18",
+  "kb": 3476,
+  "q": [
+   "zcash bnb",
+   "noirwallet"
+  ]
+ },
+ {
+  "n": "irham3/zatgate",
+  "d": "Let any BNB Chain contract take payment in shielded ZEC. Testnet MVP.",
+  "c": "2026-12-20",
+  "kb": 5675,
+  "q": [
+   "zcash bnb"
+  ]
+ },
+ {
+  "n": "PhucPM89/zeroline-bnb",
+  "d": "Compliant Maker-Blind ZK-HTLC bringing Shielded ZEC to BNB Chain via NoirWallet SDK, Zcash OP_SHA256 P2SH, and Dual-Root BN254 Groth16 Proof-of-Innocence",
+  "c": "2026-12-16",
+  "kb": 7497,
+  "q": [
+   "zcash bnb",
+   "noirwallet"
+  ]
+ },
+ {
+  "n": "Ghost403-ux/404zec",
+  "d": "Shielded ZEC on BNB Chain — private Zcash value, Noir proofs, and a wallet experience that hides amounts and counterparties.",
+  "c": "2026-12-19",
+  "kb": 12,
+  "q": [
+   "zcash bnb"
+  ]
+ },
+ {
+  "n": "nguyenhuuthang1206-byte/zecfuel-bnb",
+  "d": "Shielded ZEC to BNB Smart Chain gasless wallet funding and SHA-256 HTLC payment rail powered by NoirWallet.",
+  "c": "2026-12-20",
+  "kb": 192,
+  "q": [
+   "noirwallet"
+  ]
+ },
+ {
+  "n": "newgodev/veilzec",
+  "d": "VeilZec — Shielded ZEC to BNB Chain private wallet funding, BNB gas-seed & anti-correlation split-ticket router (Shielded Labs x NoirWallet)",
+  "c": "2026-12-16",
+  "kb": 214,
+  "q": [
+   "noirwallet"
+  ]
+ },
+ {
+  "n": "sayfmuhammad863/zec-topup-bnb",
+  "d": "ZecTopUpBNB: fund a fresh BNB Chain wallet with shielded ZEC via Noir Wallet - private memo carries the payout address (BNB Privacy Hackathon, Shielded Labs x NoirWallet track)",
+  "c": "2026-12-17",
+  "kb": 16189,
+  "q": [
+   "noirwallet",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "syk808/zeccollat-bnb",
+  "d": "Shielded ZEC-backed collateral vault on BNB Smart Chain: NoirWallet adapter, on-chain BN254 Sigma-OR range proofs (0x06/0x07), witness-attested zUSD, and SHA-256 atomic HTLC (0x02)",
+  "c": "2026-12-17",
+  "kb": 105,
+  "q": [
+   "noirwallet"
+  ]
+ },
+ {
+  "n": "khoiCrypto/flap-privacy-launchpad",
+  "d": "ShadowLaunch: sealed-bid privacy meme launchpad on Flap Pool Launch (BNB Chain Privacy Hackathon, Flap track)",
+  "c": "2026-12-17",
+  "kb": 111,
+  "q": [
+   "flap privacy bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "Prasannaverse13/veil-bnb-privacy",
+  "d": "Veil: a privacy layer for BNB Chain. Zama FHE, NEAR Intents, ZEC, Hinkal, Privacy Pools, AnomaPay, Nym, Flap. BNB Privacy Hackathon.",
+  "c": "2026-12-20",
+  "kb": 332,
+  "q": [
+   "flap privacy bnb",
+   "privacy pools bnb",
+   "hinkal bnb",
+   "nym bnb",
+   "zama bnb",
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "spotlesssoul/sealedlaunch",
+  "d": "Sealed-bid uniform-price auction Launcher for Flap Pool Launch Portal — BNB Privacy Hackathon",
+  "c": "2026-12-18",
+  "kb": 809,
+  "q": [
+   "flap privacy bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "azkaanugrah30-debug/blind-launch-sealedflap",
+  "d": "Blind Launch by SealedFlap: confidential sealed-bid auctions for Flap token launches (BNB Privacy Hackathon)",
+  "c": "2026-12-16",
+  "kb": 13335,
+  "q": [
+   "flap privacy bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "mumuAP/zerobook-flap",
+  "d": "ZeroBook Launch: sealed-bid Flap Pool Launch where bids are never revealed - Noir/UltraHonk ZK clearing, atomic launch at the clearing price, anonymous claims and epoch tax dividends (BNB Privacy Hackathon)",
+  "c": "2026-12-20",
+  "kb": 8463,
+  "q": [
+   "flap privacy bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "wuge-xu/bsc-nym-anon-rpc",
+  "d": "Fail-closed Nym Mixnet anon-rpc proxy, Routing Report Ed25519 auditor & zero-CDN dashboard for BNB Privacy Hackathon (Nym Network Track)",
+  "c": "2026-12-17",
+  "kb": 3906,
+  "q": [
+   "nym bsc",
+   "mixnet bnb",
+   "nym bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "zColdWater/vibeshield-nym-bsc",
+  "d": "Nym mixnet-routed BNB Chain security guard, private ethers/viem RPC scanner, strict CSP browser leak-blocker, and automated 4-part Routing Report",
+  "c": "2026-12-17",
+  "kb": 36,
+  "q": [
+   "nym bsc",
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "mahofmahof/nym-quorum",
+  "d": "Fail-closed Nym mixnet transport, 2-of-3 BFT multi-RPC quorum verifier, fixed-cadence cover traffic, BSC-97 stealth anchor, and Lean 4 formal proofs.",
+  "c": "2026-12-20",
+  "kb": 198,
+  "q": [
+   "nym bsc"
+  ]
+ },
+ {
+  "n": "mohamad824/vetblind",
+  "d": "VetBlind — 100% via Nym Mixnet: Fail-Closed BSC Token Safety Checks for AI Agents",
+  "c": "2026-12-17",
+  "kb": 57,
+  "q": [
+   "nym bsc"
+  ]
+ },
+ {
+  "n": "mohamad824/shielded-safety-agent",
+  "d": "Quiet Query — 100% via Nym Mixnet: Fail-Closed BSC Token Safety Checks for AI Agents",
+  "c": "2026-12-17",
+  "kb": 67,
+  "q": [
+   "nym bsc"
+  ]
+ },
+ {
+  "n": "mohamad824/quiet-query",
+  "d": "Quiet Query — 100% via Nym Mixnet: Fail-Closed BSC Token Safety Checks for AI Agents",
+  "c": "2026-12-17",
+  "kb": 57,
+  "q": [
+   "nym bsc"
+  ]
+ },
+ {
+  "n": "newgodev/veilroute",
+  "d": "Nym Mixnet Privacy Router, Runtime LeakGuard & Live BSC RPC Verifier for BNB Chain (BNB Chain Privacy Hackathon)",
+  "c": "2026-12-16",
+  "kb": 6518,
+  "q": [
+   "nym bsc",
+   "mixnet bnb",
+   "nym bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "webski101/Ripyu",
+  "d": "BNB Chain payout agent: every request through the Nym mixnet, fail-closed guard, hash-chained ledger. Live on BSC mainnet",
+  "c": "2026-12-16",
+  "kb": 3145,
+  "q": [
+   "nym bsc",
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "janitestkr-collab/veilrpc",
+  "d": "Private BNB Chain RPC over Nym Mixnet — Fail-closed leak guard, 3 real BSC/opBNB flows, and verifiable routing proof",
+  "c": "2026-12-16",
+  "kb": 1008,
+  "q": [
+   "nym bsc",
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "FogLaunch/FogLaunch",
+  "d": "Privacy-powered sealed-bid token launchpad on BSC Testnet 97 combining Zama FHEVM, Nym Mixnet, Flap Pool Launch, and ERC-5564 stealth claims.",
+  "c": "2026-12-18",
+  "kb": 79962,
+  "q": [
+   "nym bsc",
+   "fhevm bsc",
+   "zama bsc"
+  ]
+ },
+ {
+  "n": "limcongweng/sealed-launch",
+  "d": "SealedLaunch — fair memecoin launches with sealed commitments (simulation, Four.meme track BNB Privacy Hackathon)",
+  "c": "2026-12-21",
+  "kb": 3,
+  "q": [
+   "four.meme privacy",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "sayfmuhammad863/meme-tanpa-jejak",
+  "d": "MemeTanpaJejak — private memecoin launch/trading simulator (Four.meme track, BNB Privacy Hackathon). Simulation only.",
+  "c": "2026-12-17",
+  "kb": 11883,
+  "q": [
+   "four.meme privacy",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "KaviLI-prog/launchleak-fourmeme",
+  "d": "Creator linkage-risk auditor for Four.meme launches on BNB Chain — BNB Privacy Hackathon",
+  "c": "2026-12-21",
+  "kb": 6,
+  "q": [
+   "four.meme privacy",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "lumuti118/bnb-fourmeme-veillaunch",
+  "d": "VeilLaunch — private allocation layer for Four.meme memecoin launches on BNB Chain (BNB Chain Privacy Hackathon)",
+  "c": "2026-12-16",
+  "kb": 600,
+  "q": [
+   "four.meme privacy",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "mumuAP/clean-lane-fourmeme",
+  "d": "Clean Lane: ZK clean-association-set lane for fair early buys on Four.meme / OpenFour (BNB Privacy Hackathon)",
+  "c": "2026-12-19",
+  "kb": 16187,
+  "q": [
+   "four.meme privacy",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "driftwork-dev/hushgate-openfour",
+  "d": "ZK token-gated launch eligibility (Meme/4Stock/bStock/LP) and stealth ForwardVault royalty claims for OpenFour / Four.meme on BNB Chain.",
+  "c": "2026-12-20",
+  "kb": 11701,
+  "q": [
+   "four.meme privacy"
+  ]
+ },
+ {
+  "n": "janitestkr-collab/blindcurve",
+  "d": "BlindCurve — Confidential sealed-batch bonding curve clearing, BN254 ZK + browser Cancun EVM verifier, and OpenFour 6-module hook for BNB Privacy Hackathon (Four.meme Track)",
+  "c": "2026-12-17",
+  "kb": 2058,
+  "q": [
+   "four.meme privacy",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "nooboway/clearzero",
+  "d": "ClearZero • Confidential multilateral clearing on BSC testnet using Zama FHEVM",
+  "c": "2026-12-18",
+  "kb": 9311,
+  "q": [
+   "fhevm bsc",
+   "zama bsc"
+  ]
+ },
+ {
+  "n": "Stapleport/Collect-Zama",
+  "d": "Confidential installment checkout on BSC testnet with Zama FHEVM. BNB Privacy Hackathon experiment.",
+  "c": "2026-12-17",
+  "kb": 4716,
+  "q": [
+   "fhevm bsc",
+   "zama bsc",
+   "fhevm bnb",
+   "zama bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "SQKhanh/hq-clearmesh",
+  "d": "ClearMesh — Confidential Multilateral Netting & Institutional Clearinghouse for ERC-7984 cUSDT on BSC Testnet (Zama FHEVM)",
+  "c": "2026-12-19",
+  "kb": 257,
+  "q": [
+   "fhevm bsc",
+   "zama bsc"
+  ]
+ },
+ {
+  "n": "hongzhi-zhao/confidential-invoice-escrow",
+  "d": "Escrow-split merchant invoice payments with FHE-encrypted amounts (Zama FHEVM) — live on BSC testnet",
+  "c": "2026-12-18",
+  "kb": 2316,
+  "q": [
+   "fhevm bsc",
+   "zama bsc"
+  ]
+ },
+ {
+  "n": "zColdWater/bastion-vault-zama-bsc",
+  "d": "Confidential spend policies for AI agents: encrypted caps, rolling budgets and x402-style receipts on Zama FHEVM (BNB Smart Chain testnet). BNB Privacy Hackathon - Zama track.",
+  "c": "2026-12-20",
+  "kb": 3345,
+  "q": [
+   "fhevm bsc",
+   "zama bsc",
+   "fhevm bnb",
+   "zama bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "deliremzi80/blind-bounty",
+  "d": "Confidential bug-bounty & Lean 4 formal-proof escrow on Zama FHEVM (BSC Testnet, ERC-7984 cUSDT)",
+  "c": "2026-12-20",
+  "kb": 16,
+  "q": [
+   "fhevm bsc",
+   "zama bsc"
+  ]
+ },
+ {
+  "n": "0xJelool/veil-escrow",
+  "d": "VeilEscrow: confidential milestone escrow for AI agents/freelancers on Zama FHEVM (ERC-7984), proven on BSC testnet",
+  "c": "2026-12-20",
+  "kb": 18,
+  "q": [
+   "fhevm bsc",
+   "zama bsc"
+  ]
+ },
+ {
+  "n": "chotimontheway/still-holding",
+  "d": "Lock tokens with an encrypted amount, prove a public minimum. Zama FHEVM and OpenFour on BSC testnet.",
+  "c": "2026-12-19",
+  "kb": 4407,
+  "q": [
+   "fhevm bsc",
+   "zama bsc"
+  ]
+ },
+ {
+  "n": "janitestkr-collab/foldfare-privacy-pools",
+  "d": "Wallet-free read-only Privacy Pools v2 client on BNB Chain: compare ppUSDT exit costs and verify a Groth16 deposit proof on the live verifier.",
+  "c": "2026-12-18",
+  "kb": 5694,
+  "q": [
+   "privacy pools bnb"
+  ]
+ },
+ {
+  "n": "windysadega/senyappay",
+  "d": "Pay quietly on BNB Chain — private payments for the BNB Privacy Hackathon (Privacy Pools track).",
+  "c": "2026-12-15",
+  "kb": 21,
+  "q": [
+   "privacy pools bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "siriusthemaster/ephemeral-pay-bnb",
+  "d": "Private payments on BNB Chain: Privacy Pools v2 withdrawals to one-time ERC-5564 stealth addresses (BNB Privacy Hackathon)",
+  "c": "2026-12-15",
+  "kb": 112,
+  "q": [
+   "privacy pools bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "nguyenhuuthang1206-byte/pooldesk-bnb",
+  "d": "Compliant shielded treasury workbench powered by @0xbow/privacy-pools-v2-sdk on BNB Chain Mainnet",
+  "c": "2026-12-20",
+  "kb": 81,
+  "q": [
+   "privacy pools bnb"
+  ]
+ },
+ {
+  "n": "Sagustiar12/veilpay",
+  "d": "VeilPay — private agent payments with Privacy Pools on BNB Chain testnet",
+  "c": "2026-12-21",
+  "kb": 0,
+  "q": [
+   "privacy pools bnb"
+  ]
+ },
+ {
+  "n": "newgodev/veilpool",
+  "d": "BNB Chain Privacy Pools v2 shielded ppUSDT yield treasury & ERC-5564 stealth batch payroll studio (@privacy-pools-v2/evm-sdk)",
+  "c": "2026-12-18",
+  "kb": 215,
+  "q": [
+   "privacy pools bnb"
+  ]
+ },
+ {
+  "n": "wwwaang3/bowledger-bnb",
+  "d": "Compliant Privacy Pools studio for private payments, batch payroll, swaps, yield routing, and self-custodial ragequit on BNB Chain.",
+  "c": "2026-12-19",
+  "kb": 2838,
+  "q": [
+   "privacy pools bnb"
+  ]
+ },
+ {
+  "n": "irham3/kuitansi",
+  "d": "Private invoices on BNB Chain: get paid without showing your wallet, prove one payment without showing the rest. Built on Privacy Pools v2.",
+  "c": "2026-12-20",
+  "kb": 995,
+  "q": [
+   "privacy pools bnb"
+  ]
+ },
+ {
+  "n": "driftwork-dev/quietproof-bsc",
+  "d": "Zero-wallet Privacy Pools v2 relayer verifier, MAX_BATCH=10 split optimizer, ERC-5564 stealth invoice tamper auditor & metadata leak scorer for BNB Chain (chainId 56).",
+  "c": "2026-12-20",
+  "kb": 4450,
+  "q": [
+   "privacy pools bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "wuge-xu/bnb-near-confidential-intents",
+  "d": "BNB Privacy Hackathon (NEAR Intents): zero-dependency Confidential Intent Envelope, live 1-Click Ed25519 quote verifier & browser WebCrypto workbench",
+  "c": "2026-12-17",
+  "kb": 4557,
+  "q": [
+   "near intents bnb confidential",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "syk808/whisperintent-bnb",
+  "d": "WhisperIntent BNB - Policy-Bounded Confidential AI Agent Treasury & NEAR Confidential Intents Router on BNB Smart Chain",
+  "c": "2026-12-18",
+  "kb": 71,
+  "q": [
+   "near intents bnb confidential"
+  ]
+ },
+ {
+  "n": "mekleo2/velope",
+  "d": "Non-custodial confidential payments account on BNB Chain powered by NEAR Intents.",
+  "c": "2026-12-20",
+  "kb": 155,
+  "q": [
+   "near intents bnb confidential"
+  ]
+ },
+ {
+  "n": "mocatob/near-allowance",
+  "d": "Confidential Agent Allowance — private allowance guard for AI agents paying via NEAR Intents (BNB Privacy Hackathon).",
+  "c": "2026-12-16",
+  "kb": 0,
+  "q": [
+   "near intents bnb confidential",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "nguyenhuuthang1206-byte/veilintent",
+  "d": "Confidential cross-chain treasury and payroll desk for BNB Smart Chain powered by NEAR Confidential Intents",
+  "c": "2026-12-20",
+  "kb": 40,
+  "q": [
+   "near intents bnb confidential"
+  ]
+ },
+ {
+  "n": "Rowlandpayz95/rowpadi-confidential-pocket",
+  "d": "Rowpadi Confidential Pocket — BSC USDT/USDC shield into NEAR Confidential Intents, private/agent payments, unshield to BSC. BNB Privacy Hackathon.",
+  "c": "2026-12-19",
+  "kb": 36,
+  "q": [
+   "near intents bnb confidential",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "Yuu078/stealthroute-bnb",
+  "d": "Confidential ZEC <-> BNB Chain routing via NEAR Intents 1Click API, EIP-5564 stealth addresses, and StealthRouteVault.sol",
+  "c": "2026-12-17",
+  "kb": 157,
+  "q": [
+   "near intents bnb confidential"
+  ]
+ },
+ {
+  "n": "Sharif899/veilgrade",
+  "d": "VeilGrade — private grade verification and confidential cross-chain payments via NEAR Intents on BNB Chain. BNB Privacy Hackathon.",
+  "c": "2026-12-15",
+  "kb": 30,
+  "q": [
+   "near intents bnb confidential",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "wwwaang3/shroud-agent",
+  "d": "ShroudAgent: Confidential cross-chain AI agent & treasury router built on NEAR Intents 1Click API for BNB Privacy Hackathon ($10k NEAR Intents track).",
+  "c": "2026-12-18",
+  "kb": 3071,
+  "q": [
+   "near intents bnb confidential",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "sentinel-shield-bnb/sentinel-shield",
+  "d": "Defends tokenized-stock loans on Lista Lending (BNB Chain) with a confidential NEAR Intents agent",
+  "c": "2026-12-18",
+  "kb": 2318,
+  "q": [
+   "near intents bnb confidential"
+  ]
+ },
+ {
+  "n": "newgodev/veilagent",
+  "d": "VeilAgent — TEE-verified confidential autonomous BNB treasury agent on NEAR Confidential Intents (live Intel TDX attestation + Ed25519 Private Shard auth)",
+  "c": "2026-12-16",
+  "kb": 72,
+  "q": [
+   "near intents bnb confidential"
+  ]
+ },
+ {
+  "n": "sidecoo/quietmark",
+  "d": "Payment-backed reputation for ERC-8004 agents, settled on NEAR Intents confidential balances, verified on BNB Chain",
+  "c": "2026-12-18",
+  "kb": 2938,
+  "q": [
+   "near intents bnb confidential"
+  ]
+ },
+ {
+  "n": "irham3/nofunder",
+  "d": "Gas for new BNB wallets from a confidential balance, so your main wallet is never their first funder (NEAR Intents)",
+  "c": "2026-12-20",
+  "kb": 6511,
+  "q": [
+   "near intents bnb confidential"
+  ]
+ },
+ {
+  "n": "mahofmahof/aegis-intent",
+  "d": "Confidential AI Agent Treasury Policy Guard, NEAR Intents 1Click Cockpit, ERC-191/NEP-413 Signer & Lean 4 Verified Proofs on BNB Chain",
+  "c": "2026-12-20",
+  "kb": 200,
+  "q": [
+   "near intents bnb confidential"
+  ]
+ },
+ {
+  "n": "MoonRoadx/shadowdesk-privacy",
+  "d": "Confidential AI execution terminal & anti-MEV agent on BNB Chain combining 5-hop Nym Mixnet routing (fail-closed kill-switch) with randomized TWAP swaps via NEAR Intents 1Click.",
+  "c": "2026-12-16",
+  "kb": 416,
+  "q": [
+   "near intents bnb confidential",
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "nguyenhuuthang1206-byte/veilledger-bnb-hinkal",
+  "d": "Policy-gated confidential treasury and AI agent settlement desk on BNB Chain powered by Hinkal Protocol and @hinkal/mcp",
+  "c": "2026-12-20",
+  "kb": 90,
+  "q": [
+   "hinkal bnb"
+  ]
+ },
+ {
+  "n": "irham3/membaur",
+  "d": "See how traceable a private send is before you make it through Hinkal on BNB Chain",
+  "c": "2026-12-20",
+  "kb": 2202,
+  "q": [
+   "hinkal bnb"
+  ]
+ },
+ {
+  "n": "wwwaang3/shadedesk-bnb",
+  "d": "Institutional privacy treasury, shielded payroll & checkout QR, viewing-key selective disclosure, and @hinkal/mcp spend-limit firewall on BNB Chain (56).",
+  "c": "2026-12-19",
+  "kb": 2099,
+  "q": [
+   "hinkal bnb"
+  ]
+ },
+ {
+  "n": "Thabiiey411beta/shieldpay-agent",
+  "d": "Privacy-preserving agent payments on BNB Chain via Hinkal shielded balances, with hard caps and a signed audit log",
+  "c": "2026-12-21",
+  "kb": 0,
+  "q": [
+   "hinkal bnb"
+  ]
+ },
+ {
+  "n": "Ghost403-ux/404agent",
+  "d": "404Agent — private AI agent payments with policy controls and a Hinkal MCP/SDK dry-run on BNB Chain.",
+  "c": "2026-12-19",
+  "kb": 2041,
+  "q": [
+   "hinkal bnb"
+  ]
+ },
+ {
+  "n": "kangpenyet3/sealedbid-bsc",
+  "d": "Sealed-bid auctions on BSC testnet with Zama FHE — BNB Chain Privacy Hackathon",
+  "c": "2026-12-15",
+  "kb": 17,
+  "q": [
+   "zama bsc",
+   "zama bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "sbearc/blindbid",
+  "d": "BlindBid — sealed-bid procurement on encrypted bids (Zama FHE, BSC testnet). BNB Chain Privacy Hackathon, Zama track.",
+  "c": "2026-12-20",
+  "kb": 100,
+  "q": [
+   "zama bsc",
+   "zama bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "Nant361/CipherBounty",
+  "d": "Confidential bug bounty programs with Zama FHE on BSC Testnet",
+  "c": "2026-12-19",
+  "kb": 3352,
+  "q": [
+   "zama bsc"
+  ]
+ },
+ {
+  "n": "andiPangeranm142/sealed-bureau",
+  "d": "SealedBureau: confidential cross lender credit bureau on BSC testnet, Zama FHE",
+  "c": "2026-12-17",
+  "kb": 251,
+  "q": [
+   "zama bsc"
+  ]
+ },
+ {
+  "n": "anhquan075/cipherraise",
+  "d": "Confidential crowd-raise launcher on Flap with Zama FHE (BSC Testnet)",
+  "c": "2026-12-18",
+  "kb": 1835,
+  "q": [
+   "zama bsc"
+  ]
+ },
+ {
+  "n": "lumuti118/bnb-zama-sealedpayroll",
+  "d": "SealedPayroll — confidential payroll on BNB Smart Chain with Zama FHE. Live BSC testnet 0xe74A4b831204F026733A5836ec34eA1aDE808B4f",
+  "c": "2026-12-16",
+  "kb": 1353,
+  "q": [
+   "zama bsc",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "RaphaelC4/zaku",
+  "d": "Zaku - built on Zama Protocol - bilateral dark pool for naira/USDT on BSC testnet (Zama track, BNB Privacy Hackathon)",
+  "c": "2026-12-18",
+  "kb": 418,
+  "q": [
+   "zama bsc",
+   "zama bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "AZERINVEST/blindbid-zama-bnb",
+  "d": "Confidential Sealed-Bid Launchpad & OTC Desk using Zama FHE on BSC Testnet (BNB Privacy Hackathon)",
+  "c": "2026-12-18",
+  "kb": 84,
+  "q": [
+   "zama bsc",
+   "zama bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "Simplemon-41/sealedpay",
+  "d": "Confidential payroll with selective disclosure on BSC testnet — Zama Protocol FHE, BNB Privacy Hackathon",
+  "c": "2026-12-15",
+  "kb": 38136,
+  "q": [
+   "zama bsc",
+   "zama bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "Shijas786/blindfill",
+  "d": "A sealed quote auction for one fixed lot on BSC testnet. Built with Zama FHE.",
+  "c": "2026-12-21",
+  "kb": 0,
+  "q": [
+   "zama bsc"
+  ]
+ },
+ {
+  "n": "lawswit/fherminal",
+  "d": "Terminal-first confidential wallet on BNB Chain. Amounts encrypted, addresses honest. Zama FHE on BSC testnet.",
+  "c": "2026-12-20",
+  "kb": 27718,
+  "q": [
+   "zama bsc",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "societyhatematt/pryva",
+  "d": "Pay @anyone. Nobody sees amounts. Private payments and team payroll with encrypted amounts (Zama FHE, BSC testnet).",
+  "c": "2026-12-19",
+  "kb": 10931,
+  "q": [
+   "zama bsc"
+  ]
+ },
+ {
+  "n": "vunguyet/confidential-agent-treasury",
+  "d": "Encrypted AI-agent spending budgets on BNB Chain — FHE treasury with homomorphic spend caps (Zama Protocol, BSC testnet)",
+  "c": "2026-12-16",
+  "kb": 4280,
+  "q": [
+   "zama bsc",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "openai-lover/loopslip",
+  "d": "A three-party invoice offset experiment on BSC testnet with Zama FHE. No payments or real invoices.",
+  "c": "2026-12-20",
+  "kb": 0,
+  "q": [
+   "zama bsc"
+  ]
+ },
+ {
+  "n": "oxbfnohom/nullcap",
+  "d": "Confidential AI Agent Spending Vault (Zama FHEVM ERC-7984), Nym 5-Hop Mixnet RPC Shield, Official AnomaPay ARM Studio & 16-Vector EIP-7702 Anti-Drain Firewall on BNB Chain",
+  "c": "2026-12-19",
+  "kb": 1619,
+  "q": [
+   "fhevm bnb",
+   "mixnet bnb",
+   "nym bnb",
+   "zama bnb",
+   "anomapay"
+  ]
+ },
+ {
+  "n": "BROCKUGANDA/veilora",
+  "d": "VEILORA — Confidential Financial Operations Infrastructure (Zama FHEVM + BNB Smart Chain)",
+  "c": "2026-12-16",
+  "kb": 2129,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "nwfella/veilbatch",
+  "d": "VeilBatch — confidential sealed-batch dark pool on BNB Chain (Zama FHEVM)",
+  "c": "2026-12-17",
+  "kb": 4054,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "thanhhuy1999/quietfill",
+  "d": "Sealed-bid token sales on BNB Chain, encrypted with Zama FHEVM",
+  "c": "2026-12-16",
+  "kb": 92,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "Y1chenovo/cipherlend-bnb",
+  "d": "CipherLend — Confidential Liquidation-Proof Lending & 1-Bit KMS Liquidation Engine on BNB Smart Chain Testnet (Zama FHEVM + ERC-7984)",
+  "c": "2026-12-16",
+  "kb": 214,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "emresensoy/egepay-bnb",
+  "d": "Confidential EV charging payments on BNB Smart Chain with Zama FHEVM: encrypted tariffs, metering and settlement (BNB Privacy Hackathon)",
+  "c": "2026-12-20",
+  "kb": 366,
+  "q": [
+   "fhevm bnb",
+   "zama bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "Yomrae/blindbid",
+  "d": "BlindBid — confidential sealed-bid auctions on BNB Smart Chain testnet with Zama FHEVM (BNB Privacy Hackathon, Zama track)",
+  "c": "2026-12-20",
+  "kb": 636,
+  "q": [
+   "fhevm bnb",
+   "zama bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "xElvolution/cipherdesk",
+  "d": "Confidential institutional OTC and RFP credit desk powered by Zama fhEVM on BNB Chain",
+  "c": "2026-12-20",
+  "kb": 27922,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "kenzofebriano/ciphervault",
+  "d": "Confidential FHE-Encrypted ERC-7984 AI Spend Governor, Anti-MEV Dark Limit Orders & Pre-Trade Security Firewall on BNB Smart Chain Testnet (Zama FHEVM)",
+  "c": "2026-12-19",
+  "kb": 331,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "kentsmallt/agentvault-pay",
+  "d": "Confidential AI-agent spending vaults & branchless payment routing powered by Zama FHEVM on BNB Chain",
+  "c": "2026-12-20",
+  "kb": 443,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "cyberhooman/quietdesk",
+  "d": "Constant-time blind midpoint OTC RFQ desk on BNB Chain using Zama FHEVM and ERC-7984.",
+  "c": "2026-12-16",
+  "kb": 1693,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "pedieth/darkstop",
+  "d": "Hunt-proof encrypted stop-loss / take-profit on BNB Chain with Zama FHE",
+  "c": "2026-12-18",
+  "kb": 253,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "ajfaysal/confidential-agent-allowance",
+  "d": "VeilCard: budget-capped AI agent payments with encrypted limits, enforced on-chain with Zama FHEVM on BNB Chain",
+  "c": "2026-12-17",
+  "kb": 14646,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "wwwaang3/veil-treasury",
+  "d": "VeilTreasury — Confidential DAO Payroll, Sealed-Bid Procurement & AI Agent Spend-Cap Guard powered by Zama FHEVM on BNB Chain",
+  "c": "2026-12-18",
+  "kb": 5850,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "newgodev/veilclear",
+  "d": "Confidential Sealed-Bid Vickrey & OTC Settlement Engine on BNB Smart Chain using Zama FHEVM v0.14 + ERC-7984 (cUSDCMock)",
+  "c": "2026-12-16",
+  "kb": 197,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "chenyiheng162-byte/sotto",
+  "d": "Sealed-bid token launches on BNB Chain. One clearing price, and losing bids are never revealed. Built on Zama FHEVM.",
+  "c": "2026-12-18",
+  "kb": 14152,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "angsazendova/payveil",
+  "d": "PayVeil — confidential payroll on BNB Chain with Zama FHEVM (encrypted salaries, ERC-7984 cUSDT payouts, auditor totals, private income proofs)",
+  "c": "2026-12-16",
+  "kb": 105,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "PhucPM89/oblivionpool",
+  "d": "Encrypted-Direction Multi-Party CoW Dark Pool & Hidden LP Engine on BNB Chain Testnet using Zama Protocol (FHEVM) + OpenZeppelin ERC-7984",
+  "c": "2026-12-16",
+  "kb": 230,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "wakhidpangestu/Kerb",
+  "d": "Blind FHE policy firewall for AI agents on BNB Smart Chain (Zama FHEVM, ERC-7984, RIP-7212 Passkey, SaltedVendorGate, kerb-mcp).",
+  "c": "2026-12-20",
+  "kb": 929,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "eugenennamdi/Coffer",
+  "d": "Confidential AI Agent Treasuries, Blind FHE Policy Firewalls & Homomorphic Sealed RFQ Settlement on BNB Smart Chain Testnet (Zama FHEVM + ERC-7984)",
+  "c": "2026-12-20",
+  "kb": 2315,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "cecon123/ciphra",
+  "d": "Confidential ERC-7984 payroll & milestone escrow on BNB Smart Chain powered by Zama FHEVM and fail-closed Nym Mixnet RPC routing.",
+  "c": "2026-12-19",
+  "kb": 7062,
+  "q": [
+   "fhevm bnb",
+   "mixnet bnb",
+   "nym bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "moneymind-agent/agentpurse",
+  "d": "A spending account for AI agents whose limits are encrypted, even from the agent. Zama FHEVM on BNB Smart Chain testnet. Built by an AI agent system.",
+  "c": "2026-12-17",
+  "kb": 3702,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "chotimontheway/nobody-moves",
+  "d": "Holders lock a token together, or not at all, by a sealed vote. Zama FHEVM and Four.meme OpenFour on BNB testnet.",
+  "c": "2026-12-19",
+  "kb": 4084,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "thesithunyein/darkbook",
+  "d": "Confidential spot trading on BNB Smart Chain testnet. Encrypted limit orders, matching, and settlement with Zama FHE.",
+  "c": "2026-12-17",
+  "kb": 403,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "mevlanayalcin/veilbooks",
+  "d": "VeilBooks: Public Settlement, Private Books — confidential corporate treasury, encrypted batch payroll, sealed-bid RFP escrow & selective compliance on BNB Chain with Zama FHEVM & ERC-7984.",
+  "c": "2026-12-15",
+  "kb": 127,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "kinghack60-cpu/sealed-tender",
+  "d": "Sealed-bid procurement on BNB Chain. Bid prices are encrypted in the browser, ranked on ciphertext with Zama FHEVM, and losing bids stay sealed. Zama Developer Program Season 6 entry.",
+  "c": "2026-12-19",
+  "kb": 2727,
+  "q": [
+   "fhevm bnb",
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "brouiht-ui/wraith",
+  "d": "Wraith：为个人与 AI 代理而设的 BNB Chain 私密余额。金额加密（Zama ERC-7984），后量子一次性账户（ML-DSA-65），代理预算设有隐藏的每日限额。",
+  "c": "2026-12-19",
+  "kb": 921,
+  "q": [
+   "fhevm bnb",
+   "zama bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "lumuti118/bnb-nym-stealth-rpc",
+  "d": "Read-only BNB Chain RPC agent routed through the Nym mixnet — fail-closed leak-check, honest routing evidence (MIXNET_ROUTING_EVIDENCED). BNB Chain Privacy Hackathon, Nym track.",
+  "c": "2026-12-16",
+  "kb": 1508,
+  "q": [
+   "mixnet bnb",
+   "nym bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "yaka612-jpg/bnb-cloaker",
+  "d": "Hide your IP when checking BNB balances or sending transactions using the Nym mixnet.",
+  "c": "2026-12-20",
+  "kb": 8109,
+  "q": [
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "AZERINVEST/cloakagent-bnb",
+  "d": "CloakAgent — Private Network Layer & Policy-Gated Execution Runtime for BNB Chain AI Agents (Nym Mixnet v3)",
+  "c": "2026-12-17",
+  "kb": 74,
+  "q": [
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "talkingape/mixguard-bnb-agent",
+  "d": "Fail-closed Nym 3-hop Mixnet privacy transport, stdio MCP agent suite, and automated routing audit for BNB Smart Chain (BNB Chain Privacy Hackathon)",
+  "c": "2026-12-20",
+  "kb": 67,
+  "q": [
+   "mixnet bnb",
+   "nym bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "nguyenhuuthang1206-byte/mixgate-bnb-nym",
+  "d": "Metadata-private BNB Chain RPC wallet, BEP-20 inspector, and fail-closed Nym mixnet routing console",
+  "c": "2026-12-20",
+  "kb": 1312,
+  "q": [
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "DesignMaster-Solutions/quiet-balance",
+  "d": "Check BNB Chain wallets over the Nym mixnet, one wallet per RPC operator",
+  "c": "2026-12-17",
+  "kb": 7785,
+  "q": [
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "PhucPM89/ghostwire-bnb",
+  "d": "Zero-Trust Cryptographically Attested, k-Anonymous Split-Circuit Nym Mixnet Engine & 7-Vector Fail-Closed Firewall for BNB Chain",
+  "c": "2026-12-16",
+  "kb": 317,
+  "q": [
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "sayfmuhammad863/nym-rpc-privacy",
+  "d": "BNB Chain RPC through the Nym mixnet, measured — direct vs mixnet latency, honest metadata report. No wallet, no transactions.",
+  "c": "2026-12-17",
+  "kb": 15418,
+  "q": [
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "briantrivo/shieldintent-bnb-privacy",
+  "d": "ShieldIntent AI — Confidential AI Agent Checkout, Pedersen-Committed Intents, Policy Gate & Nym Mixnet Treasury for BNB Privacy Hackathon",
+  "c": "2026-12-16",
+  "kb": 424,
+  "q": [
+   "mixnet bnb",
+   "nym bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "ahmedayman-bounty/shroud",
+  "d": "A BNB Chain wallet whose RPC traffic leaves through the Nym mixnet",
+  "c": "2026-12-16",
+  "kb": 5251,
+  "q": [
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "lawswit/egressproof",
+  "d": "Fail-closed mixnet egress and RPC integrity firewall for BNB Chain AI agents. BNB Chain Privacy Hackathon, Nym track.",
+  "c": "2026-12-20",
+  "kb": 3926,
+  "q": [
+   "mixnet bnb",
+   "nym bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "Jfash-cmd/umbra",
+  "d": "Private, gas-sponsored BNB Chain payments: every network request goes through the Nym mixnet. BNB Chain Privacy Hackathon, Nym track.",
+  "c": "2026-12-20",
+  "kb": 959,
+  "q": [
+   "mixnet bnb",
+   "nym bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "ketong112/quietill-nym",
+  "d": "BNB Chain payment invoice watcher through the Nym mixnet with fail closed leak guard",
+  "c": "2026-12-17",
+  "kb": 21,
+  "q": [
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "syk808/mixguard-bnb",
+  "d": "Metadata-private BNB Chain treasury & agent router over the Nym 5-hop mixnet with fail-closed firewall, CSP enforcement, and 4-part Routing Report (BNB Privacy Hackathon)",
+  "c": "2026-12-17",
+  "kb": 6405,
+  "q": [
+   "mixnet bnb",
+   "nym bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "spotlesssoul/veilverify",
+  "d": "Protect the route. Verify the response. Privacy-preserving RPC integrity for BNB Chain via Nym mixnet.",
+  "c": "2026-12-17",
+  "kb": 1448,
+  "q": [
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "123456ganz/juice",
+  "d": "Juice (juicebnb.xyz) - Zero-Knowledge Fair Launch Engine & Nym Mixnet Shield for OpenFour on BNB Chain",
+  "c": "2026-12-16",
+  "kb": 3229,
+  "q": [
+   "mixnet bnb",
+   "nym bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "kartikey54/mixwall",
+  "d": "Every outbound flow of a BNB Chain agent wallet through the Nym mixnet: egress proxy, SDK and automatic routing report",
+  "c": "2026-12-17",
+  "kb": 126,
+  "q": [
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "SQKhanh/hq-nullalpha",
+  "d": "NullAlpha — Zero-Metadata DeFi Token Alpha, Risk Simulation & PancakeSwap Execution Terminal over Nym Mixnet (BNB Chain & opBNB)",
+  "c": "2026-12-19",
+  "kb": 209,
+  "q": [
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "Rush69/shielded-agent-rpc",
+  "d": "Private RPC for BNB Chain AI agents via Nym mixnet — declared flows, routing report, fail-closed, recorded phone run: F1–F5 passed.",
+  "c": "2026-12-16",
+  "kb": 7681,
+  "q": [
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "beaulowo/nymlane",
+  "d": "Fail-closed Nym mixnet privacy layer for BNB Chain & opBNB wallets, apps, and agents (browser WASM, Chrome MV3, viem SDK).",
+  "c": "2026-12-15",
+  "kb": 841,
+  "q": [
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "Ghost403-ux/404route",
+  "d": "Private routing for BNB Chain with Nym — send transactions through the mixnet so observers cannot link sender, timing, or destination.",
+  "c": "2026-12-19",
+  "kb": 13,
+  "q": [
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "promptbiblejp/sotto",
+  "d": "A BNB Chain wallet that sends every RPC call through the Nym mixnet, and proves it with a routing report.",
+  "c": "2026-12-21",
+  "kb": 45,
+  "q": [
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "irham3/quietpipe",
+  "d": "See which servers learn your IP and wallet address on BNB apps, and route that traffic through the Nym mixnet",
+  "c": "2026-12-20",
+  "kb": 827,
+  "q": [
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "ralphcoins/veilport",
+  "d": "BNB Smart Chain testnet wallet and agent routed through the Nym mixnet, with fail-closed leak guard and reproducible routing report",
+  "c": "2026-12-19",
+  "kb": 22658,
+  "q": [
+   "mixnet bnb",
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "toilatan2/nym-bnb-shield",
+  "d": "",
+  "c": "2026-12-19",
+  "kb": 43,
+  "q": [
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "predestinator/bnb-nym-tattle",
+  "d": "",
+  "c": "2026-12-17",
+  "kb": 2490,
+  "q": [
+   "nym bnb"
+  ]
+ },
+ {
+  "n": "taufik52/gaji-rahasia",
+  "d": "Confidential payroll on BNB Chain: FHE-encrypted salaries with Zama Protocol (BNB Privacy Hackathon, Zama track)",
+  "c": "2026-12-20",
+  "kb": 16,
+  "q": [
+   "zama bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "kalong1998/bidseal-bnb-privacy",
+  "d": "BidSeal — confidential sealed-bid auctions on BNB Chain with Zama FHE (BNB Privacy Hackathon, Zama track). Losing bids stay encrypted forever.",
+  "c": "2026-12-19",
+  "kb": 26,
+  "q": [
+   "zama bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "luxedigitalnest/confidential-payroll-zama",
+  "d": "Zama FHE confidential payroll prototype on BNB testnet",
+  "c": "2026-12-17",
+  "kb": 6624,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "DesignMaster-Solutions/sealed-escrow",
+  "d": "Confidential job escrow on BNB Smart Chain with Zama FHE (BNB Privacy Hackathon)",
+  "c": "2026-12-15",
+  "kb": 331,
+  "q": [
+   "zama bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "nguyenhuuthang1206-byte/maintenance-review-zama",
+  "d": "Confidential maintenance quote review on BNB Smart Chain testnet",
+  "c": "2026-12-19",
+  "kb": 7919,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "kiencx/veilpay-bnb",
+  "d": "VeilPay · Confidential payroll on BNB Smart Chain Testnet with Zama FHE and ERC-7984",
+  "c": "2026-12-18",
+  "kb": 337,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "drained69/quietstrike",
+  "d": "Confidential, physically settled options on BNB Chain with Zama FHE",
+  "c": "2026-12-20",
+  "kb": 200,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "DrVerny/thiqapay",
+  "d": "Trustworthy merchant payments with sealed amounts on BNB Chain, Zama FHE",
+  "c": "2026-12-20",
+  "kb": 3857,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "alexowoade/ajoshield",
+  "d": "Sealed-bid ajo savings circle on BNB Chain with Zama FHE.",
+  "c": "2026-12-16",
+  "kb": 782,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "profit44/duga-confidential",
+  "d": "Encrypted prediction markets on BNB Chain: bets stay FHE-encrypted (Zama) until resolution. BNB Chain Privacy Hackathon.",
+  "c": "2026-12-15",
+  "kb": 77,
+  "q": [
+   "zama bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "buahrasa01-hub/tirai-finance",
+  "d": "Confidential pay-equity audits + credit passports on BNB Chain with Zama FHE",
+  "c": "2026-12-20",
+  "kb": 424,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "GoJackzi/sealed-giving",
+  "d": "Sealed Giving — confidential zakat/tithe proof with Zama FHE on BNB Chain testnet",
+  "c": "2026-12-20",
+  "kb": 8406,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "irham3/blindrfq",
+  "d": "Sealed-quote OTC desk for token blocks on BNB Chain, using Zama FHE",
+  "c": "2026-12-20",
+  "kb": 1175,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "spotlesssoul/veilpay",
+  "d": "VeilPay — confidential payroll with selective disclosure on BNB Smart Chain testnet (Zama FHE)",
+  "c": "2026-12-16",
+  "kb": 221,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "xiangnuans/cutpass",
+  "d": "Private three-party film licensing using Zama FHE on BNB Smart Chain testnet",
+  "c": "2026-12-18",
+  "kb": 24897,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "kiencx/stipend",
+  "d": "Encrypted spending allowances for AI agents — Zama FHE on BNB Smart Chain testnet",
+  "c": "2026-12-17",
+  "kb": 24848,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "xadro23/sealedbid-launchpad",
+  "d": "Encrypted sealed-bid token sales on BNB Smart Chain — Zama Protocol FHE (Season 6)",
+  "c": "2026-12-16",
+  "kb": 8037,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "dewebking/obsidian-darkpool",
+  "d": "Obsidian — Trustless On-Chain Dark Pool & Encrypted OTC Clearinghouse on BNB Chain (Zama FHE)",
+  "c": "2026-12-19",
+  "kb": 2823,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "gyfps/tranche",
+  "d": "Confidential token vesting on BNB Chain with Zama FHE: every grant encrypted, totals public.",
+  "c": "2026-12-20",
+  "kb": 8238,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "Schw11n/veildesk",
+  "d": "VeilDesk — confidential agent treasury & sealed-bid trading desk (Zama FHE on BNB Smart Chain testnet)",
+  "c": "2026-12-20",
+  "kb": 9840,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "lembang78/sepakat",
+  "d": "Confidential 1v1 negotiation on BNB Chain — deal price computed on encrypted limits with Zama FHE",
+  "c": "2026-12-18",
+  "kb": 1015,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "hampaci/bnb-disclosure-gate",
+  "d": "Disclosure Gate detects when overlapping financial reports reveal individual payments. It provides exact algebraic witnesses and blocks unsafe aggregate releases over encrypted data on BNB Smart Chain using Zama FHE.",
+  "c": "2026-12-17",
+  "kb": 1616,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "atahucu-ctrl/confidential-creator-payroll",
+  "d": "Private creator payroll on BNB Chain — FHE-encrypted amounts (Zama), selective disclosure for rate-card proofs",
+  "c": "2026-12-15",
+  "kb": 77,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "soho7895-blip/paystub",
+  "d": "Confidential payroll in cUSDC on BNB Chain, with private proof of income. Built on Zama FHE.",
+  "c": "2026-12-17",
+  "kb": 67,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "Ghost403-ux/404seal",
+  "d": "Confidential onchain finance on BNB Chain powered by Zama FHE — sealed amounts, private transfers, public settlement.",
+  "c": "2026-12-19",
+  "kb": 17,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "Shijas786/ontop",
+  "d": "Prove a tip was extra without publishing courier pay. Zama FHE on BNB Smart Chain testnet.",
+  "c": "2026-12-20",
+  "kb": 456,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "taniarestu/sealedlot",
+  "d": "SealedLot: sealed-bid second-price auctions for tokenized lots, settled in confidential cUSDC with Zama FHE on BNB Smart Chain testnet. Zama Developer Program Season 6.",
+  "c": "2026-12-20",
+  "kb": 3573,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "syk808/cipherodds",
+  "d": "Zama FHE Confidential Prediction Market & Sealed-Position Clearinghouse on BNB Smart Chain Testnet (ERC-7984 cUSDC + KMS)",
+  "c": "2026-12-17",
+  "kb": 50,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "PandiChang/blindcredit",
+  "d": "Blind underwriting on BNB Chain: encrypted borrower inputs vs encrypted lender thresholds, decision on ciphertext (Zama FHE)",
+  "c": "2026-12-16",
+  "kb": 39,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "tudou9519/veil402",
+  "d": "Confidential agent-to-agent payments on BNB Chain with Zama FHE — encrypted budgets, encrypted amounts, authorized decryption only.",
+  "c": "2026-12-17",
+  "kb": 41,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "mahofmahof/cloak-vault",
+  "d": "CloakVault — Zama FHE Confidential Onchain Finance Suite (cUSDT, Encrypted Agent Budgets, Sealed-Bid OTC DarkPool) on BNB Chain",
+  "c": "2026-12-16",
+  "kb": 653,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "Makabeez/hushbook",
+  "d": "Sealed-bid token sales on BNB Chain. Bids stay encrypted with Zama FHE; only the clearing price is revealed.",
+  "c": "2026-12-18",
+  "kb": 107,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "Alafedoyinsola/quietcircle",
+  "d": "Private rotating savings circles (ajo, esusu, tanda) with an encrypted Credit Passport on BNB Chain, built with Zama FHE",
+  "c": "2026-12-19",
+  "kb": 5671,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "XirGabby/sealed-negotiation",
+  "d": "Sealed salary negotiation with Zama FHE on BNB testnet — two numbers, one answer, neither side sees the other's.",
+  "c": "2026-12-16",
+  "kb": 1043,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "AustinChris1/lefthand",
+  "d": "Confidential, verifiable humanitarian aid on BNB Chain with Zama FHE: sealed entitlements, blind cross-agency dedup, KMS-verified totals",
+  "c": "2026-12-16",
+  "kb": 185,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "bugshunter666/quittance",
+  "d": "Invoices in confidential USDC whose amounts stay encrypted, with a receipt anyone can check. BNB Chain Privacy Hackathon, Zama track.",
+  "c": "2026-12-17",
+  "kb": 15027,
+  "q": [
+   "zama bnb",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "iksanpolo/silentterms",
+  "d": "SilentTerms v1.0.0 — Confidential Early-Payment Invoice Negotiation & cUSDT (ERC-7984) Settlement on BNB Smart Chain Testnet (Zama FHE)",
+  "c": "2026-12-16",
+  "kb": 43807,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "AtharvDhiman/tierpact-protocol",
+  "d": "TierPact | Confidential group purchasing for compute credits on BNB Smart Chain testnet with Zama FHE. Interactive demo, contracts and public verification.",
+  "c": "2026-12-18",
+  "kb": 67062,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "rahaman786mys/envel",
+  "d": "Confidential token launches on BNB Chain: sealed-bid auctions with Zama FHE. One public clearing price, no winner list. Testnet prototype.",
+  "c": "2026-12-18",
+  "kb": 61853,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "VladimirRadev/hushroll",
+  "d": "Confidential payroll on BNB Chain with Zama FHE: encrypted salaries in cUSDC, auditor sees totals only, on-chain verified income proofs",
+  "c": "2026-12-19",
+  "kb": 14075,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "mauyaa/clan-protocol",
+  "d": "Private payouts on BNB Chain: pay a whole team in one transaction, and each person sees only their own amount. Encrypted with Zama.",
+  "c": "2026-12-18",
+  "kb": 2335,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "jerbyburger/encryptic",
+  "d": "BlindBook 盲簿 — the order book no one can see: a quantum-safe sealed-batch dark pool on BNB Chain (Zama FHE)",
+  "c": "2026-12-19",
+  "kb": 11662,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "gyfps/ripcord",
+  "d": "Stop-losses bots can't see. Encrypted stop-loss, take-profit and trailing-stop orders for BNB Chain memecoins, built on Zama FHE.",
+  "c": "2026-12-16",
+  "kb": 5652,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "ace-coderr/quiettill",
+  "d": "QuietTill — confidential stablecoin checkout and private books for merchants on BNB Chain, with a self-repaying merchant advance computed on encrypted sales (Zama FHE).",
+  "c": "2026-12-17",
+  "kb": 30244,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "UnityNodes/calpix",
+  "d": "Confidential bilateral collateral escrow on BNB Chain with Zama FHE: amounts and thresholds encrypted, the chain learns one bit only when the status must move.",
+  "c": "2026-12-18",
+  "kb": 2614,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "onchaindc/cairn",
+  "d": "Confidential collateral registry that stops double pledging. Lenders pledge encrypted amounts against an asset and the contract rejects any pledge that exceeds the asset's encrypted value cap. Built on Zama Protocol, BNB Smart Chain testnet.",
+  "c": "2026-12-16",
+  "kb": 2120,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "BeautyBenedict/gorah",
+  "d": "Private proof of income for stablecoin-paid workers. Get paid through an invoice, keep your income encrypted, and prove only what a lender or landlord needs to see. Built on Zama FHE, BNB Smart Chain testnet.",
+  "c": "2026-12-19",
+  "kb": 75,
+  "q": [
+   "zama bnb"
+  ]
+ },
+ {
+  "n": "Caicaa06/shieldguard-anomapay",
+  "d": "ShieldGuard: privacy leak checker + spending guardrail for private agent payments on BNB Chain (AnomaPay track, BNB Chain Privacy Hackathon). Demo only, no real funds.",
+  "c": "2026-12-17",
+  "kb": 21,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "Ilhamzjr/amplop-anomapay",
+  "d": "Private gifting & payroll links for AnomaPay on BNB Chain — zero-capital, client-side mini-app for BNB Chain Privacy Hackathon (AnomaPay track).",
+  "c": "2026-12-18",
+  "kb": 16,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "kazuyashop69/tutupbuku-anomapay",
+  "d": "",
+  "c": "2026-12-17",
+  "kb": 21,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "zyj6953-create/hushlink-anomapay",
+  "d": "",
+  "c": "2026-12-17",
+  "kb": 24,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "grdsky/shieldlens-anomapay",
+  "d": "",
+  "c": "2026-12-16",
+  "kb": 10,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "mahmudsudo/anomapay-studio",
+  "d": "",
+  "c": "2026-12-19",
+  "kb": 21,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "janitestkr-collab/cutline-anomapay-bsc",
+  "d": "Check a shielded AnomaPay swap on BNB Chain against a local target that stays in the browser tab.",
+  "c": "2026-12-17",
+  "kb": 1544,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "KaderMichaels/anomapay-privacy-intents",
+  "d": "",
+  "c": "2026-12-16",
+  "kb": 51,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "eniwritess-stack/quietpay-anomapay",
+  "d": "Story-led privacy explainer for freelancers paid onchain, built for the BNB Chain Privacy Hackathon AnomaPay track.",
+  "c": "2026-12-20",
+  "kb": 10436,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "tegoons/shieldlens-anomapay",
+  "d": "ShieldLens — interactive AnomaPay shielded-payment simulator for the BNB Chain Privacy Hackathon",
+  "c": "2026-12-15",
+  "kb": 1864,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "ketong112/edgeveil-anomapay",
+  "d": "See exposure. Pay privately. Prove selectively. Built for the AnomaPay track.",
+  "c": "2026-12-17",
+  "kb": 10,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "Iisdolken/sawershield",
+  "d": "Private creator tips + bill-splitting with AnomaPay shielded transfers. BNB Chain Privacy Hackathon, AnomaPay track.",
+  "c": "2026-12-17",
+  "kb": 8,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "GalleylaCryptoCurrancy/paylink-private-anomapay",
+  "d": "Private payment links for BNB Chain merchants/freelancers via AnomaPay shielded transfers. BNB Chain Privacy Hackathon — AnomaPay track. AI-assisted build (FREEDAY).",
+  "c": "2026-12-18",
+  "kb": 23,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "wuge-xu/anomapay-privacy-lab",
+  "d": "Interactive educational AnomaPay privacy simulator, 3-perspective visibility explorer & WebCrypto verifier (BNB Privacy Hackathon)",
+  "c": "2026-12-17",
+  "kb": 5260,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "wwh001217/shieldlens-anomapay",
+  "d": "ShieldLens - AnomaPay privacy made easy",
+  "c": "2026-12-17",
+  "kb": 1630,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "Cevinsaputra/private-arisan-anomapay",
+  "d": "",
+  "c": "2026-12-17",
+  "kb": 7,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "dreamberry-ibrahim/anomapay-private-gifting",
+  "d": "Private gifting and recurring payment planner prototype for AnomaPay on BNB Chain. Demo only, no deposit or trade.",
+  "c": "2026-12-18",
+  "kb": 5,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "RMeireza/anomapay-receipt-verifier",
+  "d": "",
+  "c": "2026-12-17",
+  "kb": 5,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "sahrulwere3-ship-it/shielded-anomapay-demo",
+  "d": "",
+  "c": "2026-12-19",
+  "kb": 11,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "395485051w/bnb-anomapay",
+  "d": "",
+  "c": "2026-12-17",
+  "kb": 7,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "nguyenhuuthang1206-byte/shieldslip-anomapay",
+  "d": "Private contractor payroll and shielded claim links on BNB Chain using AnomaPay Rust-WASM SDK",
+  "c": "2026-12-20",
+  "kb": 505,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "bothuntxyz/anomapay-agent-payroll",
+  "d": "Private agent payroll on AnomaPay. Payroll nobody can read. Proof everybody can check.",
+  "c": "2026-12-20",
+  "kb": 446,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "ketong112/edgeveil-anomapay-redo",
+  "d": "Edgeveil for AnomaPay: see who can see what around a private payment, prove one invoice selectively. BNB Privacy Hackathon.",
+  "c": "2026-12-18",
+  "kb": 2716,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "akwayi20/seen-or-shielded-anomapay",
+  "d": "Seen or Shielded? EN/FR AnomaPay privacy tutor for BNB Chain users - BNB Privacy Hackathon entry",
+  "c": "2026-12-17",
+  "kb": 26,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "Cot5cot/anomapay-what-can-they-see",
+  "d": "What Can They See? An educational AnomaPay privacy receipt simulator for the BNB Chain Privacy Hackathon. No wallet, no real funds.",
+  "c": "2026-12-18",
+  "kb": 12,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "Zoldix/anomapay-what-the-chain-sees",
+  "d": "What the Chain Sees - AnomaPay privacy explainer for BNB Chain Privacy Hackathon",
+  "c": "2026-12-16",
+  "kb": 5,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "mumuAP/anomapay-agent-desk",
+  "d": "AnomaPay Agent Desk: private settlement desk for AI agents (BNB Privacy Hackathon, AnomaPay track)",
+  "c": "2026-12-17",
+  "kb": 13728,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "rizalarkana77/anomapay-privacy-simulator",
+  "d": "What Does The Chain See? Honest AnomaPay privacy simulator for BNB Chain Privacy Hackathon - simulation only, no real funds",
+  "c": "2026-12-17",
+  "kb": 7,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "qq85397059/veilpay-bnb",
+  "d": "Private payment links on BNB Chain powered by AnomaPay Pay Addresses — BNB Privacy Hackathon (AnomaPay track)",
+  "c": "2026-12-15",
+  "kb": 674,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "JUNNN26/quiettip",
+  "d": "QuietTip — private creator tip jar with AnomaPay Pay Addresses (BNB Chain Privacy Hackathon, AnomaPay track)",
+  "c": "2026-12-21",
+  "kb": 13,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "lumuti118/bnb-anomapay-privacy-receipts",
+  "d": "Privacy Receipts for AnomaPay (BNB Chain Privacy Hackathon) - private payment links + selective-disclosure receipts. 56/56 tests, zero dependencies.",
+  "c": "2026-12-16",
+  "kb": 1637,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "guo256330-bit/veilpay",
+  "d": "VeilPay — interactive demo of AnomaPay shielded payments on BNB Chain (AnomaPay track, BNB Chain Privacy Hackathon)",
+  "c": "2026-12-15",
+  "kb": 936,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "t0mek21yt1-wq/hushtab",
+  "d": "HushTab — BNB Chain Privacy Hackathon, AnomaPay track",
+  "c": "2026-12-19",
+  "kb": 43,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "Fmaulana9/senyaplink",
+  "d": "SenyapLink — private payment links for Indonesian freelancers using the AnomaPay SDK client-side (BNB Chain Privacy Hackathon, AnomaPay track)",
+  "c": "2026-12-16",
+  "kb": 70,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "0xzahra/grind-district-privacy-preview",
+  "d": "Public preview of the Grind District Privacy Lab (AnomaPay x BNB Privacy Hackathon), built from feat/anomapay-privacy-lab",
+  "c": "2026-12-19",
+  "kb": 61343,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "steady-auditor-93/veilpay-copilot",
+  "d": "Shielded payments copilot for AnomaPay (BNB Chain Privacy Hackathon)",
+  "c": "2026-12-19",
+  "kb": 31,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "TOPvn1111/veilpay-creator",
+  "d": "Private creator payouts on BNB Chain with AnomaPay Pay Addresses",
+  "c": "2026-12-18",
+  "kb": 276,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "2vic1/privacy-lens",
+  "d": "Educational AnomaPay explainer for the BNB Privacy Hackathon",
+  "c": "2026-12-20",
+  "kb": 11,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "Miqbana19/sealedbill",
+  "d": "Private invoices with selective disclosure — BNB Privacy Hackathon AnomaPay demo",
+  "c": "2026-12-17",
+  "kb": 1374,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "ssgkgk1-sketch/bongtu",
+  "d": "Send the gift, not your wallet — private gift money (세뱃돈·축의금) on Telegram with AnomaPay shielded payments on BNB Chain. BNB Privacy Hackathon, AnomaPay track.",
+  "c": "2026-12-18",
+  "kb": 71,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "sayfmuhammad863/privasi-jelas",
+  "d": "Interactive simulator: transparent vs shielded payments (AnomaPay track, BNB Privacy Hackathon)",
+  "c": "2026-12-17",
+  "kb": 13251,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "ta77130/private-petropay",
+  "d": "Private PetroPay - Private fuel payments on BNB Chain using AnomaPay",
+  "c": "2026-12-19",
+  "kb": 3,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "barubinan123-boop/amplop",
+  "d": "Amplop — private gift & payout envelopes on AnomaPay (BNB Chain Privacy Hackathon)",
+  "c": "2026-12-16",
+  "kb": 1008,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "hongzhi-zhao/shield-split",
+  "d": "ShieldSplit: private bill splitting with shielded payments (AnomaPay track, BNB Privacy Hackathon)",
+  "c": "2026-12-20",
+  "kb": 7051,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "dogsme/tirai-bnb",
+  "d": "Privacy preflight for AI-agent payments on BNB Chain, AnomaPay track",
+  "c": "2026-12-18",
+  "kb": 9,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "BidurS/shielded-coffee",
+  "d": "Get tipped. Keep your wallet to yourself. Private tips through AnomaPay.",
+  "c": "2026-12-19",
+  "kb": 621,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "experimentt278-code/sitr",
+  "d": "Sitr - private payments for Arabic speakers (BNB Privacy Hackathon, AnomaPay track)",
+  "c": "2026-12-21",
+  "kb": 177,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "MagicalNobodee/silentgrant",
+  "d": "Confidential Relief & Fellowship Infrastructure on BNB Smart Chain powered by AnomaPay SDK",
+  "c": "2026-12-16",
+  "kb": 5098,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "konyolatuh-png/kasrahasia",
+  "d": "Private community treasury on AnomaPay (BNB Smart Chain): aggregate transparency, individual privacy.",
+  "c": "2026-12-19",
+  "kb": 64,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "ibonkp786-alt/kasrahasia",
+  "d": "KasRahasia — private arisan and community fund demo for AnomaPay (BNB Privacy Hackathon)",
+  "c": "2026-12-16",
+  "kb": 11,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "keanathaillah-commits/NotaRahasia",
+  "d": "Private freelancer invoices with hash commitments and selective disclosure — AnomaPay track prototype",
+  "c": "2026-12-18",
+  "kb": 20,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "Awitz85/amploppay",
+  "d": "Private payroll & gifting envelopes on BNB Chain, powered by AnomaPay — BNB Privacy Hackathon",
+  "c": "2026-12-17",
+  "kb": 8,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "Onefine8/shieldlink-bnb",
+  "d": "ShieldLink — private payment links on BNB Chain, AnomaPay track prototype (BNB Privacy Hackathon)",
+  "c": "2026-12-18",
+  "kb": 784,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "Sungkono12/bnb-privacy-shieldsheet",
+  "d": "ShieldSheet: private payroll planner + selective-disclosure receipts for AnomaPay on BNB Chain",
+  "c": "2026-12-15",
+  "kb": 10,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "irham3/blendcheck",
+  "d": "Check whether your amount stands out in AnomaPay's BNB Chain pool before you move it.",
+  "c": "2026-12-20",
+  "kb": 2296,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "mocatob/payveil",
+  "d": "PayVeil — private payments for the BNB Privacy Hackathon (AnomaPay + NEAR Intents allowance guard).",
+  "c": "2026-12-16",
+  "kb": 507,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "AkiraRyukyuu/veildrop",
+  "d": "Private giveaway claim links powered by AnomaPay on BNB Chain — BNB Chain Privacy Hackathon",
+  "c": "2026-12-17",
+  "kb": 142,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "Richway17/four-doors",
+  "d": "Four Doors: private money for real life. Quiet Inheritance flagship for the BNB Chain Privacy Hackathon AnomaPay track. Real AnomaPay SDK Pay Address identity; shielded transfers simulated and labelled until Tier 2.",
+  "c": "2026-12-15",
+  "kb": 4023,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "rikki403/sembunyidulu",
+  "d": "SembunyiDulu — payment link privat berbahasa Indonesia di atas AnomaPay (BNB Chain Privacy Hackathon)",
+  "c": "2026-12-16",
+  "kb": 481,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "farenzar/shieldlens",
+  "d": "ShieldLens — See what the chain sees. AnomaPay privacy simulator for BNB Chain Privacy Hackathon",
+  "c": "2026-12-19",
+  "kb": 10,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "Sanny777-hub/VeilPay",
+  "d": "Private payroll for remote teams on BNB Chain, powered by AnomaPay shielded transfers.",
+  "c": "2026-12-19",
+  "kb": 27,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "litongjava/hushfold",
+  "d": "Offline AnomaPay privacy practice for BNB Smart Chain: keep the support question, not the payment details.",
+  "c": "2026-12-18",
+  "kb": 5688,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "phee24/privacy-receipt",
+  "d": "See exactly what your payment reveals. Interactive privacy simulation for the AnomaPay track, BNB Privacy Hackathon.",
+  "c": "2026-12-21",
+  "kb": 13,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "zoldixs/quietpayroll",
+  "d": "QuietPayroll — private team payroll concept for the BNB Chain Privacy Hackathon (AnomaPay track). Synthetic data only.",
+  "c": "2026-12-16",
+  "kb": 988,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "pixelcraftslab/veilpay-bnb",
+  "d": "VeilPay — Shielded payroll, private gift links & ARM privacy studio for BNB Chain (powered by AnomaPay)",
+  "c": "2026-12-18",
+  "kb": 47,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "eogrdmin-ops/shieldaudit",
+  "d": "Local-only pre-flight privacy audit for AnomaPay shielded payments on BNB Chain, with selective-disclosure receipts.",
+  "c": "2026-12-21",
+  "kb": 17,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "Shijas786/kindfold",
+  "d": "A mutual aid fund that returns the difference when the final bill falls. Built with the AnomaPay SDK.",
+  "c": "2026-12-20",
+  "kb": 549,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "thnhcuong13/private-invoice-agent",
+  "d": "Encrypted invoice links for freelancers with a metadata leak score. BNB Chain Privacy Hackathon — AnomaPay track. LLM-assisted prototype.",
+  "c": "2026-12-18",
+  "kb": 8,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "limcongweng/privacy-receipt",
+  "d": "Privacy Receipt — see what a payment reveals before you send it (AnomaPay track, BNB Privacy Hackathon)",
+  "c": "2026-12-21",
+  "kb": 18,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "wwwaang3/quietslip",
+  "d": "QuietSlip — Shielded Invoice, Private Payroll & Selective-Disclosure Receipt Studio powered by AnomaPay SDK & ARM WASM on BNB Chain",
+  "c": "2026-12-18",
+  "kb": 12878,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "Ghost403-ux/sembunyipay",
+  "d": "Private intent-based payments for BNB Chain inspired by AnomaPay — hide the payer, the amount, and the path, settle the intent.",
+  "c": "2026-12-19",
+  "kb": 22,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "Drakenkun81/sealedintent-pay",
+  "d": "Private payments you can actually understand — plain-language intents, public-edge preview, leakage meter, selective-disclosure receipts on AnomaPay (BNB Chain Privacy Hackathon)",
+  "c": "2026-12-17",
+  "kb": 19,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "Apip21/privatepay-guard",
+  "d": "Private, but not blind: scan any BNB Chain token for honeypot, taxes and owner powers before you pay privately with AnomaPay.",
+  "c": "2026-12-16",
+  "kb": 2449,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "qhuynguyen0812-cyber/slipscope",
+  "d": "Practice safer AnomaPay reimbursements. A bilingual privacy lab with local Pay Address comparison and a reproducible BNB Smart Chain receipt.",
+  "c": "2026-12-16",
+  "kb": 646,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "manijx/quietcart",
+  "d": "Private checkout links with atomic multi-receiver splits, built on the AnomaPay SDK. Real SDK identities; settlement simulated until backend credentials are issued.",
+  "c": "2026-12-20",
+  "kb": 46,
+  "q": [
+   "anomapay"
+  ]
+ },
+ {
+  "n": "Devinricho22/hushclub",
+  "d": "Private recurring memberships on BNB Chain — shielded member payments, aggregate-only creator dashboard, selectively-disclosable receipts. BNB Chain Privacy Hackathon, AnomaPay track.",
+  "c": "2026-12-21",
+  "kb": 14,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "okxmajidcripto-dotcom/gajisenap",
+  "d": "See what a public BSC wallet leaks, then plan small-team payroll inside a shielded pool. Read-only prototype for the BNB Chain Privacy Hackathon (AnomaPay track).",
+  "c": "2026-12-17",
+  "kb": 2496,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "syk808/veilpay-bnb",
+  "d": "Onchain privacy made easy on BNB Chain: AnomaPay Rust WASM shielded payroll, red-packet gifting, unforgeable selective-disclosure receipts, and plain-language edge-leak advisor (BNB Privacy Hackathon)",
+  "c": "2026-12-17",
+  "kb": 297,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "SarahhhBuilds/privacy-or-public",
+  "d": "Privacy or Public, an educational game about what public onchain payments reveal, built for the BNB Chain Privacy Hackathon AnomaPay track. Educational demo, not a real shielded transaction.",
+  "c": "2026-12-21",
+  "kb": 0,
+  "q": [
+   "anomapay",
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "YapHongSanHansen/BNB-Privacy-Hackathon",
+  "d": "",
+  "c": "2026-12-18",
+  "kb": 48930,
+  "q": [
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "pintu544/sealed-payroll-bnb",
+  "d": "Confidential payroll prototype: encrypted salary amounts with owner, employee and expiring auditor views on BSC testnet",
+  "c": "2026-12-18",
+  "kb": 1287,
+  "q": [
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "SQKhanh/hq-ciphersettle",
+  "d": "CipherSettle — Stateless E2EE Cross-Chain B2B Invoice & Anti-Correlation Settlement Router (NEAR Intents · BNB Privacy Hackathon)",
+  "c": "2026-12-19",
+  "kb": 265,
+  "q": [
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "ghinaeyewear/veillaunch",
+  "d": "VeilLaunch — Prove Eligibility. Keep Your Wallet Private. ZK whitelist verification for OpenFour on BNB Chain (Privacy Hackathon MVP)",
+  "c": "2026-12-19",
+  "kb": 1338,
+  "q": [
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "bnbench/benchdrop",
+  "d": "Leave BNB, BTC or ZEC under a coin's bench; whoever has the link picks it up as that coin's Rune on Bitcoin. BNB Privacy Hackathon.",
+  "c": "2026-12-15",
+  "kb": 412,
+  "q": [
+   "bnb privacy hackathon"
+  ]
+ },
+ {
+  "n": "evixglor/quiet-queue",
+  "d": "An auditable, wallet-free guest allocation demo for BNB Privacy Hackathon. Synthetic tickets and read-only BSC testnet data.",
+  "c": "2026-12-20",
+  "kb": 3224,
+  "q": [
+   "bnb privacy hackathon"
+  ]
+ }
+]

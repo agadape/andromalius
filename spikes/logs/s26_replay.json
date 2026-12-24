@@ -1,0 +1,106 @@
+[
+ {
+  "token": "0xba1d3bd2886d613be2e931258d5a92d6fd77ffff",
+  "name": "五爷",
+  "paid": 282.5660977048689,
+  "days95": 129,
+  "heldAt95": 0,
+  "day1": 0.0017334769957850112
+ },
+ {
+  "token": "0x0d78c747d37f022e6f82128bd51906edb69dffff",
+  "name": "TITAN",
+  "paid": 0.9791080505747237,
+  "days95": 1,
+  "heldAt95": 1,
+  "day1": 0.9995145398268841
+ },
+ {
+  "token": "0x463e00eb20c6e2fd5317f8eda634437d2208ffff",
+  "name": "币间道",
+  "paid": 4.479577999530344,
+  "days95": 1,
+  "heldAt95": 1,
+  "day1": 0.9762949133267074
+ },
+ {
+  "token": "0x3ab35e74d89589145a107dc324148977413dffff",
+  "name": "OPTIMUS",
+  "paid": 3.7328399976991053,
+  "days95": 5,
+  "heldAt95": 1,
+  "day1": 0.8213528760275304
+ },
+ {
+  "token": "0xeb26f0c511b3bf4e2814d60b90bfcdec64c0ffff",
+  "name": "咕咕嘎嘎",
+  "paid": 14.173430034205623,
+  "days95": 4,
+  "heldAt95": 1,
+  "day1": 0.7642787747265279
+ },
+ {
+  "token": "0x72293c7da9d3507184467b59ca627cc31f6fffff",
+  "name": "alienmusk",
+  "paid": 45.20126100003364,
+  "days95": 1,
+  "heldAt95": 1,
+  "day1": 0.9972931552380705
+ },
+ {
+  "token": "0x1f8c32d11d2f1bfce12bd34cd109804ec38cffff",
+  "name": "马上牛逼",
+  "paid": 2.3246595653318307,
+  "days95": 1,
+  "heldAt95": 1,
+  "day1": 0.9951113551511551
+ },
+ {
+  "token": "0x40828cd0ccf095620a520407e94dd21cec22ffff",
+  "name": "水莲花",
+  "paid": 8.009309028948298,
+  "days95": 14,
+  "heldAt95": 0.5,
+  "day1": 0.26277925526813467
+ },
+ {
+  "token": "0x762f68a78a03c38f5e242196e8d3d96fb185ffff",
+  "name": "BapBook",
+  "paid": 25.084269185905836,
+  "days95": 165,
+  "heldAt95": 0,
+  "day1": 0.004656312608653833
+ },
+ {
+  "token": "0x419cbca6cfd54b54e07ebc16ac5610312616ffff",
+  "name": "FRE",
+  "paid": 0.8642070573327256,
+  "days95": 1,
+  "heldAt95": 1,
+  "day1": 0.9984743060266894
+ },
+ {
+  "token": "0x7dccbe04b630ea3a565f740413c07e325c9dffff",
+  "name": "MTV",
+  "paid": 17.391649321103564,
+  "days95": 108,
+  "heldAt95": 0,
+  "day1": 0.08875506244711232
+ },
+ {
+  "token": "0xa36e0ed3b31f8ba90a76c99ff208ae5faa79ffff",
+  "name": "MSQUARE",
+  "paid": 6.61010650628538,
+  "days95": 2,
+  "heldAt95": 1,
+  "day1": 0.860857601497913
+ },
+ {
+  "token": "0xe8ded3717ba2724fefbbb5df17cf14004de8ffff",
+  "name": "马上牛逼",
+  "paid": 1.5247306551258075,
+  "days95": 1,
+  "heldAt95": 1,
+  "day1": 0.9815635537052777
+ }
+]

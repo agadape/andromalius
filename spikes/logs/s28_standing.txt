@@ -1,0 +1,31 @@
+OK   deploy 0xa56e8c6ae88b459dc726dd4055daa74a6c04f7a81d120b0ff4d34b7b37f12b2f gas 2097949n
+trial contract 0xeac2b8d97a5d2f40e28d8d689e89a543078cfc50
+token balances 5000000000 1500000000 1500000000
+OK   create bench 0x01e8cf0c3320b7137927edb88d1737916380c173244045aff814595ca1ae7751 gas 203730n
+OK   approve 1 0x1a08a9f007e039a7845b7338f1c6942eaedee12b1c03102708fb4eb49bb68e47 gas 48788n
+OK   approve 2 0x10b8a314bba2187330a8a171901f784cea6dcddbb421e0f091b42a8a1c2ae242 gas 48788n
+OK   approve 3 0x2af5228cdc830d147461eb8437fa9da9e77bf473f54dac37dbc9dd95b9f02233 gas 48788n
+OK   sit 1 0x461a839324ca012c9fc8579334fe6b39241524934d871ed961889090d5f577f7 gas 665972n
+OK   sit 2 0xd74b474c096a6f6dbf0d1e79c55b767e865ac957c8227e4d0be4538ea459e894 gas 569255n
+OK   sit 3 0x0b201c7e48f13f128c094f5b6b75aed05b9c85c389f3adb4d5b8ecf425c00e2d gas 569207n
+OK   release 1: request 0xf93b78ae6e364e3821ae2d0df4b52c36de849efe9ccfbd42803e0e1da597401a gas 171530n
+leaving during the window: refused
+OK   release 1: close 0x69d536f782e23875db62cdecb504dee97f9678687383ab6a6e45761efb8181d2 gas 177583n
+OK   release 1: answer 0x93a02dab6f50e0a4ab10c9fbfaff51545a7670abc3fd8401f0abeed7f811ea66 gas 395700n
+release 1: objected = true opened in 6314 ms
+OK   seal again 1 0x2c0bd3d7b3e440b09fa179ecfc7d05ea6603d91512f200d2d31b5ca3e26cae64 gas 396354n
+OK   seal again 2 0x0d8fd2ec2a471ee8041b722407c5a51345fa622879849c991e5272de8ccf7a1b gas 396354n
+OK   seal again 3 0x10edd0a16823354544f9a32d16f9a482c5ef02a32c3cb60fc087a4783ffbb5df gas 396354n
+OK   release 2: request 0x3ee6de947bde39a12fb117b997054e534dccb5efc36f5b1e0cd4955041979e8b gas 171530n
+leaving during the window: refused
+OK   release 2: close 0x2d5dfa3ea3c6e207102bf8e4276b8db77af636c909a2345d680dd09185315e24 gas 160483n
+OK   release 2: answer 0x2846b7fd631104d1ffdf6f45c50b58bb4563f70b90b115ebe2ac47e6ac345afa gas 378588n
+release 2: objected = false opened in 6033 ms
+opening refused: Public decryption failed
+opening refused: Public decryption failed
+OK   leave 0xe1419d9150c9119d8ce4df3ca72b7acb95de4237dada293e252ab58859ac5e14 gas 260499n
+OK   leave 0xbe4c4e78b2d2020701dd7b9afc27adb943d3fd5264476dc1c641d35f3fb6786f gas 260499n
+OK   leave 0xa31c68d6bf8904ded41d1d2a7f006aceba1195559fe5f4708cd144dcabd0500b gas 247474n
+seal again gas: same answer 396354n changed 396354n same 396354n
+tBNB spent by wallet 1 0.0004003327 left [ '0.142041027610085899', '0.001623473', '0.0015883742' ]
+PASS

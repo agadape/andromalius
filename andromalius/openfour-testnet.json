@@ -1,0 +1,16 @@
+{
+  "network": "bsctestnet",
+  "chainId": 97,
+  "note": "Our own copy of OpenFour, made with the official fork kit. Not the official Four.meme deployment. Stock4 preset unfinished.",
+  "addresses": {
+    "registry": "0x93bc87f12babc608dfb2fcb18638b325ba6cadd6",
+    "feeRouter": "0x409d5af83bdbd5b7e54b4df5e80909b6b10b16b2",
+    "createDeployer": "0xc084c096d81517b19555a8bbb8b32cf52552f8a0",
+    "core": "0xb9a687325b36675c9ed7c4a717458d488b7d0b28",
+    "tools": "0xae9c5cf76ed6bd62f32821be15756e5c5d0bf2c6",
+    "wbnb": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd"
+  },
+  "presets": {
+    "bondingTaxV1": "1778027615723"
+  }
+}

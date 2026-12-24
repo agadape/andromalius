@@ -1,0 +1,12 @@
+import { setupMixTunnel, mixFetch } from '@nymproject/mix-fetch';
+const RPC = process.argv[2] ?? 'https://bsc-testnet.drpc.org', t = () => performance.now(), out = (...a) => console.log('##', ...a);
+setTimeout(() => { out('HARD STOP 80s'); process.exit(2); }, 80000);
+const mask = s => s.replace(/(\d+)\.(\d+)\.(\d+)\.(\d+)/, '$1.x.x.$4');
+const post = { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_blockNumber', params: [] }) };
+const go = async (n, f) => { const s = t(); try { out(n, 'OK', await f(), Math.round(t() - s) + 'ms'); } catch (e) { out(n, 'FAIL', e.message ?? e, Math.round(t() - s) + 'ms'); } };
+await go('direct ip', async () => mask((await (await fetch('https://api.ipify.org?format=json')).json()).ip));
+await go('direct rpc', async () => (await fetch(RPC, post)).status);
+await go('tunnel', () => setupMixTunnel());
+for (let i = 0; i < 4; i++) await go('rpc via nym ' + i, async () => { const r = await mixFetch(RPC, post); return r.status + ' ' + (await r.text()).slice(0, 80); });
+await go('ip via nym', async () => (await (await mixFetch('https://api.ipify.org?format=json')).json()).ip);
+process.exit(0);

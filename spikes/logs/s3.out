@@ -1,0 +1,32 @@
+[smolmix] starting tunnel...
+this new storage will not use any encryption
+attempting to load cryptographic keys...
+Websocket to "wss://gateway5.petroff-staking.space:9001/" is now open!
+finished registration with gateway H9pUbzCwSK8RyTpxjgivLPVyaUMkiJmr2iqb8QPwEbbP
+attempting to load cryptographic keys...
+attempting to load cryptographic keys...
+Websocket to "wss://gateway5.petroff-staking.space:9001/" is now open!
+[smolmix] no IPR specified, auto-discovering...
+[smolmix] auto-discovered 613 IPR candidate(s); preferred v1.46.0: 9K337qkSaG2swzFeVyWj3xzn9TxPfdPKR6gxud7312w2.Ff2jYcZCvNQCruvC2XXAu7FwJF4LBhL8RcmmuiCdzpPk@C9d9qoQXefAf7osLjNxas82tq3J6BeDbFvGewAz6rEPZ
+[smolmix] connecting to IPR 9K337qkSaG2swzFeVyWj3xzn9TxPfdPKR6gxud7312w2.Ff2jYcZCvNQCruvC2XXAu7FwJF4LBhL8RcmmuiCdzpPk@C9d9qoQXefAf7osLjNxas82tq3J6BeDbFvGewAz6rEPZ...
+[ipr] sending connect handshake...
+[smolmix] IPR connected: 9K337qkSaG2swzFeVyWj3xzn9TxPfdPKR6gxud7312w2.Ff2jYcZCvNQCruvC2XXAu7FwJF4LBhL8RcmmuiCdzpPk@C9d9qoQXefAf7osLjNxas82tq3J6BeDbFvGewAz6rEPZ (in 1.441592s)
+[smolmix] tunnel ready
+tunnel ms 9505
+file:///C:/milih_hackathon/spikes/node_modules/@nymproject/mix-tunnel/dist/node/node.js:1832
+            const ret = new Error(getStringFromWasm0(arg0, arg1));
+                        ^
+
+Error: operation timed out
+    at __wbg_new_50bb5ebeecef71a8 (file:///C:/milih_hackathon/spikes/node_modules/@nymproject/mix-tunnel/dist/node/node.js:1832:25)
+    at nym_smolmix_wasm.wasm.<js_sys[456ad93fb2f9f5c5]::Error>::new::__wbg_new_50bb5ebeecef71a8 externref shim (wasm://wasm/nym_smolmix_wasm.wasm-02732196:wasm-function[16528]:0x4f2e76)
+    at nym_smolmix_wasm.wasm.<js_sys[456ad93fb2f9f5c5]::Error>::new (wasm://wasm/nym_smolmix_wasm.wasm-02732196:wasm-function[19242]:0x4fea6d)
+    at nym_smolmix_wasm.wasm.nym_wasm_utils[466c9abdfd82365f]::error::simple_js_error::<alloc[508e33bd5656020b]::string::String> (wasm://wasm/nym_smolmix_wasm.wasm-02732196:wasm-function[15914]:0x4eee23)
+    at nym_smolmix_wasm.wasm.<wasm_bindgen[b5125f07bf7bb7aa]::JsValue as core[ed718c3d60ebd546]::convert::From<nym_smolmix_wasm[35be019ec28e52f9]::error::FetchError>>::from (wasm://wasm/nym_smolmix_wasm.wasm-02732196:wasm-function[13530]:0x4d67a9)
+    at nym_smolmix_wasm.wasm.<core[ed718c3d60ebd546]::result::Result<wasm_bindgen[b5125f07bf7bb7aa]::JsValue, nym_smolmix_wasm[35be019ec28e52f9]::error::FetchError>>::map_err::<wasm_bindgen[b5125f07bf7bb7aa]::JsValue, <nym_smolmix_wasm[35be019ec28e52f9]::error::FetchError as core[ed718c3d60ebd546]::convert::Into<wasm_bindgen[b5125f07bf7bb7aa]::JsValue>>::into> (wasm://wasm/nym_smolmix_wasm.wasm-02732196:wasm-function[9069]:0x480676)
+    at nym_smolmix_wasm.wasm.js_sys[456ad93fb2f9f5c5]::futures::future_to_promise::<nym_smolmix_wasm[35be019ec28e52f9]::mixfetch::mix_fetch::{closure#0}>::{closure#0}::{closure#0} (wasm://wasm/nym_smolmix_wasm.wasm-02732196:wasm-function[261]:0xcfbc0)
+    at nym_smolmix_wasm.wasm.<js_sys[456ad93fb2f9f5c5]::futures::task::singlethread::Task>::run (wasm://wasm/nym_smolmix_wasm.wasm-02732196:wasm-function[4886]:0x3def2d)
+    at nym_smolmix_wasm.wasm.<js_sys[456ad93fb2f9f5c5]::futures::queue::QueueState>::run_all (wasm://wasm/nym_smolmix_wasm.wasm-02732196:wasm-function[4308]:0x3bd1b7)
+    at nym_smolmix_wasm.wasm.<js_sys[456ad93fb2f9f5c5]::futures::queue::Queue>::new::{closure#0} (wasm://wasm/nym_smolmix_wasm.wasm-02732196:wasm-function[15155]:0x4e8a43)
+
+Node.js v24.19.0

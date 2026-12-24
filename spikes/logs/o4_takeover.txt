@@ -1,0 +1,12 @@
+founder(ForwardVault) 0xf11CFDADc427d38e1Fcd36aAB064461E5680497A, our vault 0x00e2994Eec2Fec80C3bBD0C885f4BB80c0887EbC
+recipient 0x000000000000000000000000000000000000a11c
+in vault: native 4885038829857 wbnb 0
+old/new before: 0 / 0
+stranger setRecipient: not controller
+setRecipient "status":"0x1" -> 0x000000000000000000000000000000000000B0B5
+claim "status":"0x1"
+after claim: vault 0, old 0, new 4885038829857
+my tokens 8000000000000000000000000000 [8e27]
+lock transfer 1000: "status":"0x1" received 1000000000000000000000 [1e21]
+supply 10000000000000000000000000000 [1e28]
+getPastVotes: Error: server returned an error response: error code 3: execution reverted, data

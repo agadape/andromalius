@@ -1,0 +1,29 @@
+encrypted 2 ballots, proof bytes 230
+
+# enough holders vote
+PASS stranger asks for the money | rejected: not creator  
+PASS creator asks for step 1 | ran, gas 268495  
+PASS pending is 1 of 4 BNB | ran, gas 23380 -> 1000000000000000000 
+PASS A votes | ran, gas 425845  
+PASS A votes twice | rejected: bad vote  
+PASS someone reuses B ballot | rejected: error 0xbf18af43  
+PASS B votes | ran, gas 411071  
+PASS close too early | rejected: not ended  
+PASS withdraw too early | rejected: locked  
+PASS creator paid before the result | rejected: vote running  
+PASS close after the end | ran, gas 173845  
+PASS state is Counting | ran, gas 23760 -> 2 
+PASS creator posts a fake result | rejected: error 0xa9c7f24c  
+PASS A takes tokens back | ran, gas 38437  
+PASS A has all tokens again | ran, gas 23995 -> 6000000000000000000000000000 
+
+# too few tokens locked
+PASS creator asks for step 1 | ran, gas 268495  
+PASS A votes with just under 10% | ran, gas 425857  
+PASS close | ran, gas 36321  
+PASS state is Released | ran, gas 23760 -> 3 
+PASS settle | ran, gas 64149  
+PASS creator got 1 BNB | ran, gas 23426 -> 1000000000000000000 
+PASS creator asks twice for one step | rejected: nothing unlocked  
+
+ALL CHECKS PASSED

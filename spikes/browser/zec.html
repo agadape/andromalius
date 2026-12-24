@@ -1,0 +1,8 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Tes ZEC ke BSC</title>
+<style>body{font:16px/1.5 system-ui;max-width:640px;margin:32px auto;padding:0 16px;color:#1b1b1b;background:#fff}button,input{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid #888}button{background:#1b1b1b;color:#fff;cursor:pointer}button:disabled{opacity:.35;cursor:default}input{width:100%;box-sizing:border-box;margin:4px 0 14px}section{border-top:1px solid #ddd;padding:16px 0}pre{white-space:pre-wrap;word-break:break-all;background:#f4f4f4;padding:12px;border-radius:8px;font-size:13px}.w{background:#fff3cd;padding:12px;border-radius:8px}</style>
+<h1>Tes ZEC ke BSC</h1>
+<p class="w">Ini memakai <b>uang asli di mainnet</b>. Maksimal 0,02 ZEC per tes. Kamu yang menyetujui pengiriman di Noir Wallet.</p>
+<section><h2>1. Hubungkan wallet</h2><button id="connect">Hubungkan Noir Wallet</button><p id="wallet">Belum terhubung.</p></section>
+<section><h2>2. Minta harga</h2><label>Jumlah ZEC<input id="amount" value="0.005" inputmode="decimal"></label><label>Alamat BSC penerima, milikmu sendiri<input id="to" placeholder="0x..." autocomplete="off"></label><button id="quote" disabled>Minta harga dan alamat deposit</button><p id="q"></p></section>
+<section><h2>3. Kirim</h2><button id="send" disabled>Kirim lewat Noir Wallet</button><button id="reset">Mulai ulang</button><p>Jangan tekan dua kali. Kalau halaman tertutup, buka lagi: status akan dilanjutkan.</p></section>
+<section><h2>Hasil</h2><pre id="log"></pre></section><script type="module" src="/src/zec.js"></script></html>

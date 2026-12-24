@@ -1,0 +1,66 @@
+# Privacy and limits
+
+## Who can see what
+
+| Information | Holder | Creator | Public | Zama |
+| --- | --- | --- | --- | --- |
+| Your ballot | Yes, your own | No | No | Only if enough of its key holders work together |
+| How many tokens object, at any time | No | No | No | Same |
+| Final yes or no | Yes | Yes | Yes | Yes |
+| Your wallet, locked amount, and when you join, seal again or leave | Yes | Yes | Yes | Yes |
+
+The ballot is encrypted in the browser. The contract adds ballots without opening them and marks only the final yes or no of each release as public.
+
+## Who might attack, and what stops them
+
+| Who | Wants | What stops them | What is left |
+| --- | --- | --- | --- |
+| Creator | To know who objects | Ballots and the total stay encrypted. The answer alone never proves one ballot | Locking tokens may already look like distrust |
+| Creator | To measure the objection by asking often | One question per step, also after the last step | One yes or no per step |
+| Creator | To ask while few people are locked in | Holders can still join until the window ends | They have to notice in time |
+| Creator | To outvote holders | One wallet counts for 1% at most | Many wallets get around it |
+| Buyer of votes | Proof of a ballot | A ballot can be sealed again later, and both look the same | The buyer can sit next to the voter |
+| Borrower | To decide with borrowed tokens | No leaving during the window, no joining after it | Holding real tokens for the whole window |
+| Anyone | To post a false answer | The contract checks Zama's signatures for that exact count | |
+| Zama is down | | Leaving works without it. A stuck release counts as no objection after 3 days | Holders lose that one count |
+
+## Why one answer never proves one ballot
+
+One wallet counts for at most 1% of supply, and 5% is needed before anything is opened. So at least five wallets stand behind every answer, and none has more than a fifth of the count. A passed objection needs 60%, which the others can always reach without you. A failed one always leaves room for your objection.
+
+At the minimum size, two other wallets that share their ballots can be enough to work out yours. With ten equal wallets it takes at least four.
+
+This counts wallets, not people. One person can use many wallets, so five wallets can be fewer than five people.
+
+## What can still be guessed
+
+- **Locking tokens:** not locking already pays the creator, so people who lock are more likely to object. Ballots now stand for weeks and can change, which weakens the hint but does not remove it.
+- **Changes between two releases:** everyone sees who joined, left or sealed again. If only one wallet did, and the answer flipped, its ballot can be worked out.
+- **Behaviour:** selling right after a release says something, whatever the ballot was.
+
+## What the website sends out
+
+- **The public BSC node** (publicnode.com, or a BNB Chain node as backup) sees your IP address, the token you look at and, once connected, your wallet.
+- **Zama** sees your IP address and wallet when a ballot is sealed or a verdict is opened. Its kit also loads a public key from Amazon S3 and reads a public Sepolia node.
+- **Your choice** leaves the browser only in encrypted form. The page does not store it. While you fill in the form, the page also seals a throwaway "no" to save time. It is never sent to the chain.
+- **The host** (Vercel) sees your IP address when you load the page. It does not see which token you open, because that part of the address stays in the browser.
+- **Fonts and code** come from the site itself. There are no analytics. The site's headers block connections to any other server.
+
+## Limits
+
+- **Many wallets:** whoever holds enough tokens in enough wallets can delay a release. They gain nothing from the vault, and only two delays in a row are possible.
+- **The creator can vote too,** also from many wallets. A creator with a large share can defeat an objection.
+- **Low interest pays the creator.** If the locked tokens count for less than 5% of supply, the release goes through. Of 34 real tokens we read, 13 could have reached that if every holder took part. Among those with 100 holders or more it was 9 of 10.
+- **Locked tokens cannot be sold** until you take them out. That is possible at any time except during a release window.
+- **Holder sharing needs a holder share above zero** in the token's tax settings at launch. Without it, the royalty waits for the creator.
+- **Late buyers** can earn part of what is shared after a creator disappears. Paying out in ten parts reduces this.
+- **If Zama does not answer for 3 days,** the release counts as no objection.
+- **Only BNB pairs** are supported.
+- **No upgrades and no admin in our contracts.** A bug cannot be fixed for tokens already launched.
+- **OpenFour can upgrade its ForwardVault,** the contract that passes the royalty to The Coil. Whoever controls that upgrade could redirect royalty that has not arrived yet. The website checks which upgrade source is used, not every future version.
+- **Not audited.**
+
+## Misuse
+
+- A creator could show Andromalius as proof that a token is safe. It covers the royalty only, not their own tokens or the price.
+- A rival could organise objections to slow down an honest creator. The limit of two delays caps the damage.

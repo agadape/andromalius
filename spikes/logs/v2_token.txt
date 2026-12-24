@@ -1,0 +1,42 @@
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from ..\.env // tip: ⌘ enable debugging { debug: true }
+{
+  "fork": "C:\\BNB Privacy\\andromalius\\openfour-testnet.json",
+  "core": "0xb9a687325b36675c9ed7c4a717458d488b7d0b28",
+  "presets": [
+    "bondingTaxV1"
+  ],
+  "raiseAmount": "0.01",
+  "buyBudget": "0.03",
+  "doSell": false,
+  "skipBuy": false,
+  "forwardVault": true,
+  "taxVaultTemplate": "0xF11E5B71E01bE99A0E6535EbDd3118E49B90ff50"
+}
+{
+  "preset": "bondingTaxV1",
+  "presetId": "1778027615723",
+  "token": "0xC0d18e4D811bd4cbd2AADBb1e3e9CA00BF590450",
+  "quote": "0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd",
+  "raiseAmount": "0.01",
+  "createTx": "0xaeeb9e6df38828e186c370e615ac5eb1b123d00618f4fad103b1faa91ae89794",
+  "vault": "0xEb07993629369b5BFCd345E745E5A0380a2Fe60a",
+  "forwardVault": {
+    "enabled": true,
+    "template": "0xF11E5B71E01bE99A0E6535EbDd3118E49B90ff50",
+    "taxVaultTypeId": "0x31305495a6a67b3607bd1db8a49c23bbd2dc1d0fc23df7f46f7c94da62d6c99a"
+  },
+  "buyTx": "0x53e8dce4123e92b2270e91514c3a31eba929f7c5d3c34323b952eddad979cb71",
+  "buyRounds": 1,
+  "vaultState": {
+    "soldOut": true,
+    "phase": "Migrated",
+    "totalRaised": "0.009999999999999999",
+    "remainingForSale": "0"
+  },
+  "migrate": {
+    "auto": true,
+    "note": "sold-out buy already migrated (do not call migrate again)"
+  }
+}
+wrote C:\BNB Privacy\spikes\openfour\src\developer\fork-deploy\out\create-test-preset-result.json
