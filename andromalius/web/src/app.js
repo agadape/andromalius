@@ -357,10 +357,11 @@ $('act').addEventListener('click', e => { const k = e.target.closest('[data-play
 
 const notice = m => { if (document.body.classList.contains('live')) say(m, null, false); else { const el = document.querySelector('#check .msg'); el.textContent = m; el.scrollIntoView({ block: 'center' }); } };
 // Phones have no wallet in their browser. The wallet app has a browser of its own, and this opens the same page in there.
+const safe = u => u.replace(/[^\w\-.~:/?#=&%]/g, encodeURIComponent).replace(/&/g, '&amp;'); // `esc` shortens long text, and a link has to stay whole
 const phone = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
 function noWallet() {
   const d = $('none'), there = location.host + location.pathname + location.hash;
-  d.innerHTML = phone() ? `<h2>Open this in a wallet app</h2><p>This browser has no wallet. Wallet apps have a browser of their own, and this page works in there.</p><div><a class="button" href="https://link.metamask.io/dapp/${esc(there)}">Open in MetaMask</a><button data-copy="${esc(location.href)}">Copy the link for another wallet</button><a class="button quiet" href="#try">Try it without a wallet</a></div><p>In another wallet, open its browser and paste the link there.</p><button class="quiet" data-shut>Close</button>`
+  d.innerHTML = phone() ? `<h2>Open this in a wallet app</h2><p>This browser has no wallet. Wallet apps have a browser of their own, and this page works in there.</p><div><a class="button" href="https://link.metamask.io/dapp/${safe(there)}">Open in MetaMask</a><button data-copy="${safe(location.href)}">Copy the link for another wallet</button><a class="button quiet" href="#try">Try it without a wallet</a></div><p>In another wallet, open its browser and paste the link there.</p><button class="quiet" data-shut>Close</button>`
     : `<h2>This browser has no wallet</h2><p>Install one, for example MetaMask, then load this page again. Holding real money in it is not needed, everything here is on testnet.</p><div><a class="button" href="https://metamask.io/download" target="_blank" rel="noreferrer">Get MetaMask</a><a class="button quiet" href="#try">Try it without a wallet</a></div><button class="quiet" data-shut>Close</button>`;
   d.showModal();
 }
