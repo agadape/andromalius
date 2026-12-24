@@ -1,0 +1,11 @@
+seats 5 weights 100000000 100000000 100000000 100000000 100000000 gas money 0.074571 0.000778 0.001168 0.001264
+OK   creator wallet 2 seals object 0xb64368a3536e72abe5e99480c706280395824ebd5f693ac493e35cfac03dcf1a
+OK   creator wallet 1 seals object 0x7d2eff655e77e92ce22f4c2c8d9b2eac8939e3ed8ce542fd3a266160327abc5e
+OK   creator wallet 4 seals no 0xf64a54b2e03565370bdde55cfc19abbbe07f068d431ba82619762f1abf5ae97d
+OK   creator wallet 3 seals no 0xa5bdcb5faab700176a9f10a88ae3bcad35b55ea4300bb8001ed1622d072acaa0
+OK   royalty arrives 0x6d6cde2ab7fdf043436ef1f3c348d0f4990fafbec48a4ec251be51f56830cd23
+OK   creator asks 0xe4f12f31e387cbf5efab131018c76b02e3b7c49ca597f2e7f3ec3fda8e416a4b
+OK   count 0x46c6b8aa118d914495ea481875b96d25fce0cf8823df4481a47c9cf98fb209b7
+OK   signed answer 0xdcab605c09dd70c63cfd10b6fc08e6f9e80deeb431e55b9582f1b9c2793d2f3a
+OK   settle 0x5ccefdcd23e0ebcee7b235a52070cdce280eec8caae7c2520573dd4c939878a0
+round 7: objection did not pass. 2 creator wallets object, 3 of 5 are needed. So the fifth holder DOES NOT OBJECT.

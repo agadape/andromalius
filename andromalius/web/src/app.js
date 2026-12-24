@@ -182,7 +182,7 @@ const lock = () => { for (const b of document.querySelectorAll('#act button, #ac
 const fill = () => { const f = $('ballot'); if (!f) return; net.warmUp(token); if ($('amt') && $('amt').value !== amount) $('amt').value = amount; if (choice) f.elements.b.value = choice; hint(); };
 const typed = () => BigInt(amount.replace(/\D/g, '') || 0);
 // How well one opened answer hides this wallet, worked out from public amounts only.
-const secrecy = (all, mine) => { const s = state; if (all < s.quorum || !mine) return ''; const n = net.helpers(all, mine, s.cap); return `<p>One opened answer cannot show your choice, unless at least ${n} other wallets give their ballots away.</p>`; };
+const secrecy = (all, mine) => { const s = state; if (all < s.quorum || !mine) return ''; const n = net.helpers(all, mine, s.cap); return `<p>One opened answer cannot show your choice, unless someone knows the ballots of at least ${n} other wallets. One person can own several wallets.</p>`; };
 const most = () => state.mine.tokens < state.cap ? state.mine.tokens : state.cap;
 const hint = () => {
   const h = $('hint'); if (!h) return; const n = typed(), s = state;

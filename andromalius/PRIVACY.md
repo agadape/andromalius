@@ -16,6 +16,7 @@ The ballot is encrypted in the browser. The contract adds ballots without openin
 | Who | Wants | What stops them | What is left |
 | --- | --- | --- | --- |
 | Creator | To know who objects | Ballots and the total stay encrypted. The answer alone never proves one ballot | Locking tokens may already look like distrust |
+| Creator with many wallets | To read the ballot of one holder | At least five wallets behind every answer | **Works if the creator owns all the others.** See below |
 | Creator | To measure the objection by asking often | One question per step, also after the last step | One yes or no per step |
 | Creator | To ask while few people are locked in | Holders can still join until the window ends | They have to notice in time |
 | Creator | To outvote holders | One wallet counts for 1% at most | Many wallets get around it |
@@ -32,10 +33,38 @@ At the minimum size, two other wallets that share their ballots can be enough to
 
 This counts wallets, not people. One person can use many wallets, so five wallets can be fewer than five people.
 
+## We attacked our own vote
+
+We played a curious creator on our own test token (BSC testnet, December 2026).
+
+**What did not work**
+
+- Opening a single ballot or the total through Zama, as the public and as the creator. Refused every time.
+- Calculating with someone else's sealed ballot, or using a copy of it from another wallet. Refused. The same call from the rightful sender was accepted.
+- Reading the answer from the size, the gas or the sealing time. In 27 sealed ballots with random answers the size and the gas were identical once the cost of the random bytes is taken off. The time showed no clear difference (p = 0.40, a small sample).
+
+**What did work**
+
+- **Owning every other wallet.** With four of five wallets, the creator seals two "object" and two "do not object". Now the answer is the fifth holder's ballot. We did this on testnet and could read it from the answer.
+
+How often one answer proves the ballot of one chosen holder, calculated for equal wallets when half of the holders object at random and the creator adds four wallets or more:
+
+| Real holders in the count | Ballot proven |
+| --- | --- |
+| 1 | 100% |
+| 2 | 25% |
+| 3 | 13% |
+| 5 | 3% |
+| 10 or more | below 1% |
+
+A creator with enough wallets can also move their own ballots between releases and close in on the number of objections, one question per step. With ten real holders that takes 13 wallets and four steps, if nobody else changes. It gives the number, not the names.
+
+The contract cannot tell whether two wallets belong to one person, so this is a limit and not something we have solved. What protects a holder is real company: the more independent holders, the less an answer says. Two tests keep this limit visible (`test_limit_...`).
+
 ## What can still be guessed
 
 - **Locking tokens:** not locking already pays the creator, so people who lock are more likely to object. Ballots now stand for weeks and can change, which weakens the hint but does not remove it.
-- **Changes between two releases:** everyone sees who joined, left or sealed again. If only one wallet did, and the answer flipped, its ballot can be worked out.
+- **Changes between two releases:** everyone sees who joined, left or sealed again. If only one wallet did, and the answer flipped, its ballot can be worked out. Holders who seal again without changing anything help to hide those who do change.
 - **Behaviour:** selling right after a release says something, whatever the ballot was.
 
 ## What the website sends out

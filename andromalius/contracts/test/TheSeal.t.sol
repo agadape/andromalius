@@ -114,6 +114,28 @@ contract TheSealTest is SealBase {
         }
     }
 
+    // --- Known limits: what a curious creator can still work out. Same attack on BSC testnet: SPIKE_LOG S44 ---
+
+    /// Whoever secretly owns all other counted wallets can choose their ballots so that the answer IS the last ballot.
+    function test_limit_owningEveryOtherWalletShowsTheLastBallot() public {
+        bool[2] memory answer; uint256 snap = vm.snapshotState();
+        for (uint256 k; k < 2; k++) {
+            for (uint256 i; i < 4; i++) _join(i, CAP, i < 2); // creator: two object, two do not
+            _join(4, CAP, k == 1); // the only real holder
+            answer[k] = _ask();
+            vm.revertToState(snap);
+        }
+        assertFalse(answer[0]); assertTrue(answer[1]);
+    }
+
+    /// If one wallet alone sealed again and the answer flipped, everybody knows its new ballot.
+    function test_limit_oneChangeThatFlipsTheAnswerIsReadable() public {
+        _five(2);
+        assertFalse(_ask());
+        _again(4, true);
+        assertTrue(_ask());
+    }
+
     // --- What stays sealed ---
 
     function test_onlyTheAnswerIsOpened() public {

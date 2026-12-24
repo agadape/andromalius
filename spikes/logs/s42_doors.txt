@@ -1,0 +1,24 @@
+seats user creator voter2 voter4 voter5 | round 6
+1 allowed on ballot of user -> seal | public false
+1 allowed on ballot of creator -> seal | public false
+1 allowed on ballot of voter2 -> seal | public false
+1 allowed on ballot of voter4 -> seal | public false
+1 allowed on ballot of voter5 -> seal | public false
+1 allowed on total -> seal | public false
+1 allowed on verdict -> seal | public true
+2 open ballot of user | public: {"open":false,"why":"DecryptionFailedError: Public decryption failed"} | as creator: {"open":false,"why":"NotEntitledError: Account 0x7Bb432c270C003aEC5028676d24Ba158Af3e75c3 is not entitled to decrypt encrypted value 0xc918885ef7fc053a"}
+2 open ballot of creator | public: {"open":false,"why":"DecryptionFailedError: Public decryption failed"} | as creator: {"open":false,"why":"NotEntitledError: Account 0x7Bb432c270C003aEC5028676d24Ba158Af3e75c3 is not entitled to decrypt encrypted value 0x4b14438bfa2bcca1"}
+2 open ballot of voter2 | public: {"open":false,"why":"DecryptionFailedError: Public decryption failed"} | as creator: {"open":false,"why":"NotEntitledError: Account 0x7Bb432c270C003aEC5028676d24Ba158Af3e75c3 is not entitled to decrypt encrypted value 0x62e9e6bbd58067dd"}
+2 open ballot of voter4 | public: {"open":false,"why":"DecryptionFailedError: Public decryption failed"} | as creator: {"open":false,"why":"NotEntitledError: Account 0x7Bb432c270C003aEC5028676d24Ba158Af3e75c3 is not entitled to decrypt encrypted value 0x596f840e3628bb9b"}
+2 open ballot of voter5 | public: {"open":false,"why":"DecryptionFailedError: Public decryption failed"} | as creator: {"open":false,"why":"NotEntitledError: Account 0x7Bb432c270C003aEC5028676d24Ba158Af3e75c3 is not entitled to decrypt encrypted value 0xe8265c8f75227b1d"}
+2 open total | public: {"open":false,"why":"DecryptionFailedError: Public decryption failed"} | as creator: {"open":false,"why":"NotEntitledError: Account 0x7Bb432c270C003aEC5028676d24Ba158Af3e75c3 is not entitled to decrypt encrypted value 0x0de2551e0854d8e7"}
+2 open verdict | public: {"open":true,"value":false} | as creator: null
+3 compute on ballot of user as creator: {"open":false,"why":"CallExecutionError: Execution reverted for an unknown reason."}
+3 compute on ballot of creator as creator: {"open":false,"why":"CallExecutionError: Execution reverted for an unknown reason."}
+3 compute on ballot of voter2 as creator: {"open":false,"why":"CallExecutionError: Execution reverted for an unknown reason."}
+3 compute on ballot of voter4 as creator: {"open":false,"why":"CallExecutionError: Execution reverted for an unknown reason."}
+3 compute on ballot of voter5 as creator: {"open":false,"why":"CallExecutionError: Execution reverted for an unknown reason."}
+3 compute on total as creator: {"open":false,"why":"CallExecutionError: Execution reverted for an unknown reason."}
+3 control, the contract itself computes: {"open":true,"value":"accepted"}
+4 ballot used by its owner {"open":true,"value":"accepted"}
+4 ballot used by a thief {"open":false,"why":"CallExecutionError: Execution reverted for an unknown reason."}

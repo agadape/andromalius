@@ -1,0 +1,9 @@
+samples 27 object 13
+call size | object: 356 | not: 356
+sent to Zama | object: 37536 | not: 37536
+proof size | object: 462 | not: 462
+gas without random bytes | object: 409688 | not: 409688
+last 10 handle bytes | object: 00000000000000610000 | not: 00000000000000610000
+ms true 9409 9948 13598 13748 13789 13813 13920 13922 13937 14034 14336 14662 median 13920
+ms false 10412 10530 12390 13848 14092 14197 14223 14683 14810 14993 15411 17183 median 14223
+time difference by chance alone: p = 0.40

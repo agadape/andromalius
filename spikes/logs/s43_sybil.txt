@@ -1,0 +1,19 @@
+A. One question. Share of cases in which the ballot of one named holder is proven / best guess right (blind guess 50%, half of the holders object)
+honest holders | creator wallets 0 | 2 | 4 | 6 | 9
+  1 |   below 5, nothing opened |   below 5, nothing opened |  100% / 100% |  100% / 100% |  100% / 100%
+  2 |   below 5, nothing opened |   below 5, nothing opened |   25% /  75% |   25% /  75% |   25% /  75%
+  3 |   below 5, nothing opened |   13% /  75% |   13% /  75% |   13% /  75% |   13% /  75%
+  5 |    0% /  69% |    3% /  69% |    3% /  69% |    3% /  69% |    3% /  69%
+ 10 |    0% /  62% |    0% /  62% |    0% /  62% |    0% /  62% |    0% /  62%
+ 20 |    0% /  57% |    0% /  57% |    0% /  59% |    0% /  59% |    0% /  59%
+ 40 |    0% /  53% |    0% /  53% |    0% /  55% |    0% /  56% |    0% /  56%
+B. Many questions, one per step, nobody changes in between. Fewest creator wallets that measure the exact number of objections, and steps needed
+  4 honest | 4 creator wallets | 3 steps
+  5 honest | 5 creator wallets | 3 steps
+ 10 honest | 13 creator wallets | 4 steps
+ 20 honest | 28 creator wallets | 5 steps
+ 40 honest | 58 creator wallets | 6 steps
+C. The answer flips between two releases, and c holders sealed again in between. Chance that a watcher without any wallet proves one of their new ballots
+  5 holders | 1: proven (flips 19%) | 2: not proven (flips 28%) | 3: not proven (flips 36%) | 5: not proven (flips 50%)
+ 10 holders | 1: proven (flips 12%) | 2: not proven (flips 18%) | 3: not proven (flips 23%) | 5: not proven (flips 31%)
+ 20 holders | 1: proven (flips 7%) | 2: not proven (flips 11%) | 3: not proven (flips 14%) | 5: not proven (flips 18%)
