@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { outcomes } from '../src/past.js';
 import { calendar } from '../src/calendar.js';
+import { need, proven } from '../src/odds.js';
+import { helpers } from '../src/chain.js';
 
 const R = 3, O = 4, run = (states, now = {}) => outcomes(states.map((state, i) => ({ id: i + 1, state, closedAt: 9, end: 8 })), { last: states.length, pending: 0n, delays: 0, ...now }).map(r => r.what).reverse().join(' ');
 test('newest first', () => assert.deepEqual(outcomes([{ id: 1, state: R, closedAt: 1 }, { id: 2, state: O, closedAt: 1 }], { last: 2, delays: 1 }).map(r => r.id), [2, 1]));
@@ -17,4 +19,21 @@ test('nothing yet', () => assert.equal(run([]), ''));
 test('a token name cannot add lines to the calendar', () => {
   const f = calendar([{ id: 'x', at: 1798684982, title: 'Bad\r\nEND:VEVENT\r\nBEGIN:VEVENT; a, b\\', about: 'é'.repeat(90) }], 'https://example.org/#x', 1798100000), lines = f.split('\r\n');
   assert.equal(lines.filter(l => l === 'BEGIN:VEVENT').length, 1); assert.ok(lines.every(l => Buffer.byteLength(l) <= 75)); assert.ok(f.includes('Bad END:VEVENT BEGIN:VEVENT\\; a\\, b\\\\')); assert.ok(f.includes('DTSTART:20261231T024302Z')); assert.ok(!/[^\r]\n/.test(f));
+});
+
+test('what an answer proves: the formula against every possible vote', () => {
+  for (let n = 5; n <= 12; n++) for (let owned = 0; owned < n; owned++) {
+    const real = n - owned; let best = 0;
+    for (let x = 0; x <= owned; x++) { // the creator's own objections
+      let sure = 0;
+      for (let mask = 0; mask < 1 << real; mask++) {
+        const passed = m => x + m.toString(2).replaceAll('0', '').length >= need(n), said = passed(mask), fits = new Set();
+        for (let other = 0; other < 1 << real; other++) if (passed(other) === said) fits.add(other & 1);
+        if (fits.size === 1) sure++;
+      }
+      best = Math.max(best, sure / 2 ** real);
+    }
+    assert.equal(proven(n, owned), best, `${n} wallets, ${owned} of the creator`);
+    assert.equal(proven(n, owned) > 0, owned >= helpers(BigInt(n), 1n, 1n), 'the token page says the same');
+  }
 });

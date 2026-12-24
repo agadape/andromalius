@@ -57,6 +57,8 @@ How often one answer proves the ballot of one chosen holder, calculated for equa
 | 5 | 3% |
 | 10 or more | below 1% |
 
+Try it on the [privacy page](https://andromalius.vercel.app/#privacy): hand wallets to the creator and see when one answer gives your ballot away. The formula behind it is checked against every possible vote for 5 to 12 wallets (`npm test` in `web`).
+
 A creator with enough wallets can also move their own ballots between releases and close in on the number of objections, one question per step. With ten real holders that takes 13 wallets and four steps, if nobody else changes. It gives the number, not the names.
 
 The contract cannot tell whether two wallets belong to one person, so this is a limit and not something we have solved. What protects a holder is real company: the more independent holders, the less an answer says. Two tests keep this limit visible (`test_limit_...`).
@@ -73,6 +75,8 @@ The contract cannot tell whether two wallets belong to one person, so this is a 
 - **Zama** sees your IP address and wallet when a ballot is sealed or a verdict is opened. Its kit also loads a public key from Amazon S3 and reads a public Sepolia node.
 - **Your choice** leaves the browser only in encrypted form. The page does not store it. While you fill in the form, the page also seals a throwaway "no" to save time. It is never sent to the chain.
 - **The host** (Vercel) sees your IP address when you load the page. It does not see which token you open, because that part of the address stays in the browser.
+- **On a phone without a wallet,** the page offers a link that opens it in MetaMask. Without the app installed, that link leads to MetaMask's own server, which sees your IP address and this site's name.
+- **You can check this list.** The privacy page marks each of these servers once your browser has contacted it.
 - **Fonts and code** come from the site itself. There are no analytics. The site's headers block connections to any other server.
 
 ## Limits

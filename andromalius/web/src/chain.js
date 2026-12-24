@@ -102,6 +102,7 @@ export async function connect(provider, onChange) {
 }
 export const disconnect = () => { wallet = null; kit = null; warm = null; };
 export const onTestnet = async () => await wallet?.getChainId() === CHAIN.id;
+export const gas = me => pub.getBalance({ address: me });
 export const height = () => pub.getBlockNumber({ cacheTime: 0 });
 export async function rightChain() {
   if (await wallet.getChainId() === CHAIN.id) return;

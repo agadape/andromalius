@@ -22,8 +22,9 @@ Built for the BNB Privacy Hackathon, Four.meme track "Private Moves, Public Meme
 | --- | --- | --- |
 | 1 | [Try a sealed vote](https://andromalius.vercel.app/#try): take a seat among five holders and open the verdict. This is a rehearsal with a made-up token | No |
 | 2 | [Rewind a real Four.meme token](https://andromalius.vercel.app/#replay): see when its creator was really paid, read from BNB Chain, and what would have been released by the same day | No |
-| 3 | [Open a live testnet token](https://andromalius.vercel.app/#0x40d5A414C532ffE88B3F8Df6248EbE36a5535660): five sealed ballots are waiting in it. The page gives your wallet free test tokens, so you can seal your own | Only to take part |
-| 4 | [Launch your own token](https://andromalius.vercel.app/#launch) with two-minute steps, buy some, seal a ballot and ask for your royalty | Yes, with a little test BNB |
+| 3 | [See what an answer gives away](https://andromalius.vercel.app/#privacy): hand wallets to the creator and watch when your ballot can be read | No |
+| 4 | [Open a live testnet token](https://andromalius.vercel.app/#0x40d5A414C532ffE88B3F8Df6248EbE36a5535660): five sealed ballots are waiting in it. The page gives your wallet free test tokens, so you can seal your own | Only to take part |
+| 5 | [Launch your own token](https://andromalius.vercel.app/#launch) with two-minute steps, buy some, seal a ballot and ask for your royalty | Yes, with a little test BNB |
 
 <p align="center"><img src="docs/steps.jpg" alt="The four steps, shown as a shadow play" width="49%"> <img src="docs/token.jpg" alt="The page of a live test token" width="49%"></p>
 
