@@ -1,0 +1,22 @@
+ok: this is BSC testnet
+ok: we own the OpenFour copy
+deploy The Handout 0x87d9179caf54b211798e1ce4e9e16279963e7094504fb45c89edc2191c7c3462
+ok: deploy The Handout confirmed
+handout 0xe4d306bf32fc4da57ba1798cd97cdc751b4cfa9f
+ok: its code on chain equals our build
+fill 0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F 0x2d9c3306ca64c378aede51d42b32c79e6ba03df737900fd61bdf4ecac0029ef8
+ok: fill 0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F confirmed
+STOP: holds 3 billion of 0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F
+ok: this is BSC testnet
+ok: we own the OpenFour copy
+handout 0xe4d306bf32fc4da57ba1798cd97cdc751b4cfa9f
+ok: its code on chain equals our build
+ok: holds 3 billion of 0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F
+fill 0x40d5A414C532ffE88B3F8Df6248EbE36a5535660 0xfe5def3ba587b5475cc5c4d4c1babf4d9f4fab860d872df19ef528434714b5df
+ok: fill 0x40d5A414C532ffE88B3F8Df6248EbE36a5535660 confirmed
+ok: holds 3 billion of 0x40d5A414C532ffE88B3F8Df6248EbE36a5535660
+ok: the approver is a separate, empty wallet
+change the approver 0x53add31c31034a8c7acf6b34faca32cce6afa1ba80bcb89e5e9963b25df5bb97
+ok: change the approver confirmed
+ok: launches are approved by 0xaC46C24789653f8c74ED806CCC660435D41e9B9A
+ok: we still own the copy

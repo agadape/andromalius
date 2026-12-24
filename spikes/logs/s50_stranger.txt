@@ -1,0 +1,10 @@
+allowed: a stranger launches (quick) 0x01FC78559f4BB23226EAea21CA65B979A10Ab8AA
+allowed: a stranger launches (week) 0xadc286CE297DB584a5Be6B90f688AD5BCDc8bB93
+refused: the same launch with a signature for somebody else | The contract function "createToken" reverted with the following reason: SignatureVerifier: invalid signature
+allowed: a stranger takes SILVER 
+SILVER shares left 30n
+allowed: a stranger takes QUICK 
+QUICK shares left 30n
+refused: the public approver calls pause | The contract function "pause" reverted with the following signature: 0x2b2ff0e9
+refused: the public approver calls setSigner | The contract function "setSigner" reverted with the following signature: 0x2b2ff0e9
+refused: the public approver calls transferOwnership | The contract function "transferOwnership" reverted with the following reason: Ownable: caller is not the owner

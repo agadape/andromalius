@@ -22,7 +22,8 @@ Built for the BNB Privacy Hackathon, Four.meme track "Private Moves, Public Meme
 | --- | --- | --- |
 | 1 | [Try a sealed vote](https://andromalius.vercel.app/#try): take a seat among five holders and open the verdict. This is a rehearsal with a made-up token | No |
 | 2 | [Rewind a real Four.meme token](https://andromalius.vercel.app/#replay): see when its creator was really paid, read from BNB Chain, and what would have been released by the same day | No |
-| 3 | [Open a live testnet token](https://andromalius.vercel.app/#0x40d5A414C532ffE88B3F8Df6248EbE36a5535660): five sealed ballots are waiting in it | Only to take part |
+| 3 | [Open a live testnet token](https://andromalius.vercel.app/#0x40d5A414C532ffE88B3F8Df6248EbE36a5535660): five sealed ballots are waiting in it. The page gives your wallet free test tokens, so you can seal your own | Only to take part |
+| 4 | [Launch your own token](https://andromalius.vercel.app/#launch) with two-minute steps, buy some, seal a ballot and ask for your royalty | Yes, with a little test BNB |
 
 <p align="center"><img src="docs/steps.jpg" alt="The four steps, shown as a shadow play" width="49%"> <img src="docs/token.jpg" alt="The page of a live test token" width="49%"></p>
 
@@ -136,7 +137,7 @@ flowchart LR
 
 1. **Rewind** is the hook. Anyone can paste a real token and share what its first days looked like.
 2. **The token page** is the proof. A creator posts one link, and the page checks the contracts instead of trusting the token.
-3. **The OpenFour template** is the channel. A creator picks it at launch, next to the other settings.
+3. **The OpenFour template** is the channel. A creator picks it at launch, next to the other settings. Our [launch page](https://andromalius.vercel.app/#launch) does this on testnet today. On BNB Chain, Four.meme approves each launch.
 
 **What has to be true, and is not proven yet:** creators must want to be trusted more than they want the money on day one. We have not tested this with real creators. It is the first thing to find out after the hackathon, before anything else is built.
 
@@ -185,7 +186,7 @@ Decisions that took the most thought:
 
 ## Security
 
-**59 contract tests pass**, among them random stories checked against a plain copy of the rules. We planted 12 faults on purpose, one at a time, and the tests caught all 12. [Slither](https://github.com/crytic/slither) reported 39 entries, which we went through one by one.
+**64 contract tests pass**, five of them for the testnet handout. Among them are random stories checked against a plain copy of the rules. We planted 12 faults on purpose, one at a time, and the tests caught all 12. [Slither](https://github.com/crytic/slither) reported 39 entries, which we went through one by one.
 
 Our own line-by-line review found one real bug that the tools missed. A creator could complete the 5% with a second wallet, pull it out after the window, and be paid without a count. It is fixed and has its own test. We deployed the fixed contracts the same day and compared both on testnet, right after a window ended: the old contracts would let the creator's wallet leave, the new ones refuse.
 

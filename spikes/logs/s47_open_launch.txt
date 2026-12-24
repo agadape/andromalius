@@ -1,0 +1,7 @@
+status               1 (success)
+  "token": "0x11DB3d701cFDA1f014C62a84B81a395879702b0e",
+    "phase": "Migrated",
+creator wallet 0x83BA111CAB51a654E8ac28bF2377404595a2bEF4
+vault says creator, balance: (0x83BA111CAB51a654E8ac28bF2377404595a2bEF4, 0, 0, 0, 0, 0, 0, 10, false, 1798082028 [1.798e9], 120, 60, 1803266028 [1.803e9], 0, 0)
+the creator still has 0.975228103900000000 of 1 BNB
+end 0

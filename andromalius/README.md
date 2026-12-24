@@ -8,6 +8,7 @@ What it is, why it exists and how it earns: see the [main README](../README.md).
 
 - [`TheCoil.sol`](contracts/src/TheCoil.sol): royalty vault, used as a template by OpenFour's ForwardVault. Steps, requests, payments, and sharing after a creator disappears.
 - [`TheSeal.sol`](contracts/src/TheSeal.sol): locked tokens and standing sealed ballots on [Zama FHEVM](https://docs.zama.org). Every vault gets its own copy.
+- [`TheHandout.sol`](contracts/src/TheHandout.sol): testnet only. Gives each wallet 1% of a demo token once, so visitors can seal a ballot. No owner, and it refuses to be deployed on BNB Chain mainnet.
 - [`archive/v1`](contracts/archive/v1): the first version, used by BRASS.
 
 What a creator sets at launch, and cannot change later:
@@ -33,7 +34,7 @@ One release, call by call:
 
 ## Website
 
-It does three things: checks whether a token's royalty is really held, lets holders seal a ballot, change it or leave, and lets the creator ask for a release. There is no server and no account. The page reads a public BSC node and uses your own wallet.
+It checks whether a token's royalty is really held, lets holders seal a ballot, change it or leave, and lets the creator ask for a release. On testnet it also launches new tokens, sells them while they are on OpenFour's curve, and hands out free test tokens. There is no server and no account. The page reads a public BSC node and uses your own wallet.
 
 The check does not trust what a token says. It compares the code of the token, its ForwardVault and its Coil with the known contracts.
 
@@ -44,6 +45,19 @@ npm run dev
 ```
 
 Then open http://localhost:5220. `npm run build` writes a static site to `web/dist`. [vercel.json](web/vercel.json) holds the headers for hosting. They limit which servers the page may contact and make sealing a ballot faster. To publish, run `vercel build --prod` and then `vercel deploy --prebuilt --prod` in `web`.
+
+### Launching from the page
+
+OpenFour accepts a launch only with a signature from its approver. On BNB Chain that is Four.meme. On our testnet copy it is `0xaC46C24789653f8c74ED806CCC660435D41e9B9A`, and its key is in [config.js](web/src/config.js) **on purpose**, so that anyone can launch without a server of ours. That wallet is empty. It can approve launches on this copy and nothing else: pausing, changing the approver and taking ownership are refused.
+
+### Try everything on your own computer
+
+```bash
+cd contracts && forge build && cd ../web
+npm run test:fork
+```
+
+This runs the site against a private copy of BSC testnet. Open http://localhost:5224/?wallet=1, up to 5, for play wallets with play money.
 
 ## Run the tests
 
@@ -57,7 +71,7 @@ forge test
 
 ## Evidence
 
-- 59 contract tests, including fake results, borrowed tokens, dust questions, an encryption outage and random stories checked against a plain copy of the rules. Twelve faults put in on purpose were all caught.
+- 64 contract tests, five of them for the testnet handout, including fake results, borrowed tokens, dust questions, an encryption outage and random stories checked against a plain copy of the rules. Twelve faults put in on purpose were all caught.
 - Version 2.1 on BSC testnet, 24 December 2026, with real Zama decryption: five of our wallets sealed once. [The first release was delayed](https://testnet.bscscan.com/tx/0x8036c8c118d4c230e466e092839ca60103dff913ef531d5260535420b64153fc), and the creator's wallet could not leave before the count. Two wallets sealed again and [the next release was paid](https://testnet.bscscan.com/tx/0xc1023eda3445f8b0e6e0fa75772ea7d75b1f9d7fbafba11a56697b5b30ba4f5d).
 - Version 2 on BSC testnet with real Zama decryption: five wallets sealed once. [The first release was delayed](https://testnet.bscscan.com/tx/0x6f2223a7ac3c6c72383f0fbc65b1fe58296867bbbbe5d8b005c2a14ad253e478), one ballot changed, and [the second release was paid](https://testnet.bscscan.com/tx/0xed01226c03233087a02c37311c9f9183c7d354660ae228485b93f43173cee802) without anybody voting again. All five wallets belong to us.
 - Version 2 through the buttons of the website, on 23 December 2026 with test wallets in place of a browser extension: five wallets sealed once, [the first release was delayed](https://testnet.bscscan.com/tx/0x446d63cc6fe89917b0cf728dbe2a9af4c8551009a76b25c1badafa8d749dc112), two wallets sealed again, one of them with a new answer, and [the second release was paid](https://testnet.bscscan.com/tx/0xaee1d8a054a5c0db38baa4b700c5d852eea95c85693061bbb7a05980375af280). Collecting rewards and taking tokens back worked too.
@@ -71,6 +85,7 @@ forge test
 | --- | --- |
 | **The Seal, template (version 2.1)** | [0xF7b78D35f4E2E808F499f1A4dBFF0E8c53C7c2cA](https://testnet.bscscan.com/address/0xF7b78D35f4E2E808F499f1A4dBFF0E8c53C7c2cA) |
 | **The Coil, template (version 2.1)** | [0xFa9FE8e07E8A40F60649fC867F260b847eC10702](https://testnet.bscscan.com/address/0xFa9FE8e07E8A40F60649fC867F260b847eC10702) |
+| The Handout, free test tokens | [0xe4d306bf32fc4da57ba1798cd97cdc751b4cfa9f](https://testnet.bscscan.com/address/0xe4d306bf32fc4da57ba1798cd97cdc751b4cfa9f) |
 | **Demo token, Silver Serpent (SILVER)**, 7-day steps | [0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F](https://testnet.bscscan.com/address/0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F) |
 | The Coil of SILVER | [0x52182141685E2C6260f78f2Ae7d1E4C4C532a98B](https://testnet.bscscan.com/address/0x52182141685E2C6260f78f2Ae7d1E4C4C532a98B) |
 | The Seal of SILVER | [0xe4d24A2E48E0d7122FFd7c97ce7F7F374eD73De0](https://testnet.bscscan.com/address/0xe4d24A2E48E0d7122FFd7c97ce7F7F374eD73De0) |

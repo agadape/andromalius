@@ -1,0 +1,13 @@
+// S50: what a wallet nobody has seen before can do on public BSC testnet now. Simulated against the live chain, sends nothing.
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+const web = new URL('../andromalius/web/', import.meta.url), req = createRequire(new URL('package.json', web)), get = m => import(pathToFileURL(req.resolve(m)).href);
+const { createPublicClient, http, parseAbi, encodePacked, keccak256, parseEther } = await get('viem'), { privateKeyToAccount, generatePrivateKey } = await get('viem/accounts');
+const c = await import(new URL('src/config.js', web)), { launchArgs } = await import(new URL('src/launch.js', web));
+const pub = createPublicClient({ transport: http('https://data-seed-prebsc-1-s1.bnbchain.org:8545', { retryCount: 4 }) }), who = privateKeyToAccount(generatePrivateKey()).address, rich = [{ address: who, balance: parseEther('1') }];
+const abi = parseAbi(['function createToken(bytes, bytes) payable returns (address)', 'function take(address)', 'function left(address) view returns (uint256)', 'function pause()', 'function setSigner(address)', 'function transferOwnership(address)']);
+const run = async (what, account, address, functionName, args) => { try { const { result } = await pub.simulateContract({ account, address, abi, functionName, args, stateOverride: rich }); console.log('allowed:', what, result ?? ''); } catch (e) { console.log('refused:', what, '|', (e.shortMessage ?? e.message).replace(/\s+/g, ' ').slice(0, 150)); } };
+const now = Number((await pub.getBlock()).timestamp), approver = privateKeyToAccount(c.OPEN_APPROVER), signed = async (args, caller) => approver.signMessage({ message: { raw: keccak256(encodePacked(['string', 'uint256', 'address', 'bytes32'], ['createOpenFourToken', 97n, caller, keccak256(args)])) } });
+for (const pace of ['quick', 'week']) { const args = launchArgs({ name: 'Stranger', symbol: 'STR', pace, creator: who, now, id: BigInt(Date.now()) }); await run(`a stranger launches (${pace})`, who, c.CORE, 'createToken', [args, await signed(args, who)]); if (pace === 'week') await run('the same launch with a signature for somebody else', who, c.CORE, 'createToken', [args, await signed(args, approver.address)]); }
+for (const [n, t] of [['SILVER', c.DEMO], ['QUICK', c.QUICK]]) { await run(`a stranger takes ${n}`, who, c.HANDOUT, 'take', [t]); console.log(n, 'shares left', await pub.readContract({ address: c.HANDOUT, abi, functionName: 'left', args: [t] })); }
+for (const [f, a] of [['pause', []], ['setSigner', [who]], ['transferOwnership', [who]]]) await run(`the public approver calls ${f}`, approver.address, c.CORE, f, a);

@@ -10,7 +10,7 @@ Covered: [`TheCoil.sol`](contracts/src/TheCoil.sol) and [`TheSeal.sol`](contract
 | --- | --- |
 | Read both contracts line by line, looking for ways to be paid without a count, to keep someone's tokens, or to read a ballot | One bug, fixed (F1). Five accepted risks (R1 to R5) |
 | Slither 0.11.6, 76 detectors | 39 entries, no new problem. It did not find F1 |
-| 59 contract tests, four of them with random input, repeated 500 times with three different seeds | All pass |
+| 64 contract tests, five of them for the testnet handout and four with random input, repeated 500 times with three different seeds | All pass |
 | 12 faults planted one at a time | All 12 caught |
 | Holder rewards against the real token on a copy of BSC testnet | Pass |
 | Attacks on the privacy of ballots, live | See [PRIVACY.md](PRIVACY.md) |
@@ -33,6 +33,11 @@ We reproduced this in a test on the old code. Now a seat stays until the count i
 Tests: `test_creatorCannotBreakTheQuorumAfterTheWindow`, `testFuzz_whatStandsAtTheEndIsCounted`, `test_outageDuringACountHoldsTokensThreeDaysAtMost`.
 
 On testnet we asked both versions the same question, "may the creator's wallet leave now?", after the window had ended and before the count. Version 2 said yes. Version 2.1 said no (`WindowRunning`), the [count](https://testnet.bscscan.com/tx/0xcd77c14a601cdfa1d589bbbae93b9dbd0f7117c600a6572497ab66b975e28ac6) went ahead, the objection passed and the [release was delayed](https://testnet.bscscan.com/tx/0x8036c8c118d4c230e466e092839ca60103dff913ef531d5260535420b64153fc). Leaving was possible again after the count. We only asked version 2, we did not take the payment. Logs: [new](../spikes/logs/s46_trick_new.txt), [old](../spikes/logs/s46_trick_old.txt).
+
+## Only on testnet
+
+- **The key that approves launches is public.** It is in the website so that anyone can launch on our copy of OpenFour. It owns nothing. We tried to pause, change the approver and take ownership with it, and the contract refused. Anyone can use it to launch a token with any name, so a name on testnet proves nothing.
+- **Free test tokens reach wallets, not people.** The Handout gives each wallet 1% once. One person with several wallets can decide the vote of a demo token. Read the demo tokens as a way to try the product, not as a real vote.
 
 ## Accepted risks
 

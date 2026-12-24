@@ -12,6 +12,14 @@ export const GAP_COIL = '0xF11E5B71E01bE99A0E6535EbDd3118E49B90ff50'; // same ca
 export const FIRST_COIL = '0x590b236A547AE644FEe7152425134F1267F6a206'; // version 1, other voting rules
 // Our own copy of OpenFour, see openfour-testnet.json
 export const TOKEN_TEMPLATES = ['0x2e2ffb402ecc90a83392e345eb004affdc5e755c'];
+export const CORE = '0xb9a687325b36675c9ed7c4a717458d488b7d0b28';
+export const TOOLS = '0xae9c5cf76ed6bd62f32821be15756e5c5d0bf2c6';
+export const PRESET = 1778027615723n; // the tax token with a bonding curve
+export const WBNB = '0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd';
+// OpenFour only accepts a launch that its approver has signed. On BNB Chain that is Four.meme. On our testnet copy it is this key (0xaC46C24789653f8c74ED806CCC660435D41e9B9A).
+// It is public on purpose, so that anybody can launch without a server of ours. It owns nothing and can do nothing else.
+export const OPEN_APPROVER = '0x27d193235c90fcf3a35dfc8d6016bfaa7507d9cb080238d1398d129655581861';
+export const HANDOUT = '0xe4d306bf32fc4da57ba1798cd97cdc751b4cfa9f'; // The Handout, free test tokens. Empty: the page does not offer them.
 export const FORWARD_CODE = '0xccdb294b118791ee2af12a75f5bda560ab96f51a3320878bc3ef7fa133266686';
 export const FORWARD_BEACON = '0xba624567366c686573d933b3c129733f9f1fe2c1';
 // Only for rewinding real tokens. A public BNB Chain mainnet node that keeps old state and answers browsers.

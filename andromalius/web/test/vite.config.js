@@ -5,4 +5,4 @@ import base from '../vite.config.js';
 import wallet from './wallet-plugin.js';
 
 const hosted = Object.fromEntries(JSON.parse(fs.readFileSync('vercel.json', 'utf8')).headers[0].headers.map(h => [h.key, h.key === 'Content-Security-Policy' ? h.value.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'") : h.value])); // the test wallet is an inline script
-export default ({ mode }) => ({ ...base, server: mode === 'bare' ? {} : base.server, preview: { headers: mode === 'bare' ? {} : hosted }, build: { ...base.build, outDir: 'dist-test', emptyOutDir: true }, plugins: [wallet] });
+export default ({ mode }) => ({ ...base, server: mode === 'bare' ? {} : base.server, preview: { headers: mode === 'bare' ? {} : hosted }, build: { ...base.build, outDir: 'dist-test', emptyOutDir: true }, plugins: [wallet()] });
