@@ -1,8 +1,8 @@
 // Reads and writes. No keys, no server: the page talks to a public BSC node and to the visitor's own wallet.
-import { createPublicClient, createWalletClient, custom, fallback, http, parseAbi, keccak256, getAddress, isAddress, BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from 'viem';
-import { CHAIN, RPC, COIL_TEMPLATE, GAP_COIL, FIRST_COIL, TOKEN_TEMPLATES, CORE, TOOLS, HANDOUT, FORWARD_CODE, FORWARD_BEACON } from './config.js';
+import { createPublicClient, createWalletClient, custom, fallback, http, parseAbi, keccak256, getAddress, getContractAddress, isAddress, zeroHash, BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from 'viem';
+import { CHAIN, RPC, COIL_TEMPLATE, GAP_COIL, FIRST_COIL, TOKEN_TEMPLATES, VAULTS, CORE, TOOLS, HANDOUT, FORWARD_CODE, FORWARD_BEACON } from './config.js';
 
-export const pub = createPublicClient({ chain: CHAIN, transport: fallback(RPC.map(u => http(u, { timeout: 12000, retryCount: 2 }))), pollingInterval: 1500, batch: { multicall: true } });
+export const pub = createPublicClient({ chain: CHAIN, transport: fallback(RPC.map(u => http(u, { timeout: 12000, retryCount: 2 }))), pollingInterval: 1500, batch: { multicall: { batchSize: 4096 } } });
 const UNIT = 10n ** 18n, BEACON_SLOT = '0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50';
 
 const TOKEN = parseAbi(['function name() view returns (string)', 'function symbol() view returns (string)', 'function totalSupply() view returns (uint256)', 'function founder() view returns (address)', 'function rateHolder() view returns (uint256)',
@@ -47,19 +47,39 @@ export async function inspect(input) {
   return { ok: true, gap, royalty, least, sale: deal[17] ? { vault: deal[10], goal: deal[8] } : null, coil, seal, supply: supply / UNIT, holderShare: Number(holderShare), ...base };
 }
 
+// ---------------------------------------------------------------- every held token
+// One contract of OpenFour makes all royalty vaults, so their addresses follow from its counter. That needs no server, no list of ours and no old logs, which public nodes throw away.
+const checked = new Map(), many = async (addresses, abi, functionName) => {
+  const out = []; for (let i = 0; i < addresses.length; i += 400) { const r = await pub.multicall({ contracts: addresses.slice(i, i + 400).map(address => ({ address, abi, functionName })), batchSize: 0 }); if (r.every(x => x.error)) throw new Error('incomplete answer'); out.push(...r.map(x => x.result)); } return out; };
+/** Every token held by The Coil, newest first. A vault says which token it serves, and each one still has to pass `inspect`. `missed` counts those that could not be read. */
+export async function held() {
+  const made = await pub.getTransactionCount({ address: VAULTS }), vaults = Array.from({ length: made - 1 }, (_, i) => getContractAddress({ from: VAULTS, nonce: BigInt(made - 1 - i) }));
+  const coils = (await many(vaults, FORWARD, 'clonedVault')).filter(Boolean), [seals, bound] = await Promise.all([many(coils, COIL, 'seal'), many(coils, COIL, 'taxVaultToken')]), found = bound.filter((t, i) => t && seals[i]); let missed = 0;
+  for (let i = 0; i < found.length; i += 6) await Promise.all(found.slice(i, i + 6).map(async a => { if (!checked.has(a)) try { checked.set(a, await inspect(a)); } catch { missed++; } }));
+  return { tokens: found.map(a => checked.get(a)).filter(t => t?.ok), missed };
+}
+/** The state of many tokens at one moment. */
+export async function glance(tokens, me) {
+  const [block, gas] = await Promise.all([pub.getBlock(), me ? pub.getBalance({ address: me }) : 0n]);
+  return Promise.all(tokens.map(async t => ({ t, s: await load(t, me, { block, gas }) })));
+}
+
 /** Current state of the vault, its sealed ballots, the latest release and, when a wallet is connected, that wallet's part in it. */
-export async function load(t, me) {
-  const seal = (f, args) => read(t.seal, SEALABI, f, args), [block, s, tax, owed, counted, voters, cap, quorum] = await Promise.all([pub.getBlock(), read(t.coil, COIL, 'status'), ...['feeAccumulated', 'feeToFounder'].map(f => read(t.token, TOKEN, f)), ...['counted', 'voters', 'cap', 'quorum'].map(f => seal(f))]);
+export async function load(t, me, shared) {
+  const seal = (f, args) => read(t.seal, SEALABI, f, args), [block, s, tax, owed, counted, voters, cap, quorum] = await Promise.all([shared?.block ?? pub.getBlock(), read(t.coil, COIL, 'status'), ...['feeAccumulated', 'feeToFounder'].map(f => read(t.token, TOKEN, f)), ...['counted', 'voters', 'cap', 'quorum'].map(f => seal(f))]);
   const coming = ((tax >= t.least ? tax * t.royalty / 100n : 0n) + owed) * 94n / 100n; // OpenFour keeps 6% apart for the makers of the vault
-  const [r, mine, sale, free] = await Promise.all([s.roundId ? seal('round', [s.roundId]) : null, me ? part() : null, t.sale && market(), HANDOUT ? read(HANDOUT, FREE, 'left', [t.token]) : 0n]);
+  // a round that is over never changes, so only new ones are asked for
+  const past = t.past ??= new Map(), last = Number(s.roundId), first = Math.max(1, last - 199), over = r => r.state > ROUND.Counting;
+  const rounds = async () => { await Promise.all(Array.from({ length: last - first + 1 }, (_, i) => first + i).filter(i => !past.has(i)).map(async i => { const r = await seal('round', [BigInt(i)]); if (over(r)) past.set(i, { ...r, id: i, end: Number(r.end), closedAt: Number(r.closedAt), blank: r.verdict === zeroHash }); })); return [...past.values()].sort((a, b) => a.id - b.id); };
+  const [r, mine, sale, free, history] = await Promise.all([s.roundId ? seal('round', [s.roundId]) : null, me ? part() : null, t.sale && market(), HANDOUT ? read(HANDOUT, FREE, 'left', [t.token]) : 0n, shared ? [] : rounds()]);
   async function market() { const [phase, raised] = await Promise.all(['phase', 'totalRaised'].map(f => read(t.sale.vault, MARKET, f))); return phase === TRADING ? { raised, goal: t.sale.goal } : null; }
   async function part() {
-    const [gas, had, tokens, claimable, seat, known, total, unclaimed] = await Promise.all([pub.getBalance({ address: me }), HANDOUT ? read(HANDOUT, FREE, 'taken', [t.token, me]) : true, read(t.token, TOKEN, 'balanceOf', [me]), read(t.token, TOKEN, 'claimableFee', [me]), seal('seatOf', [me]), seal('rewardOf', [me]), seal('totalLocked'), read(t.token, TOKEN, 'claimableFee', [t.seal])]);
+    const [gas, had, tokens, claimable, seat, known, total, unclaimed] = await Promise.all([shared ? shared.gas : pub.getBalance({ address: me }), HANDOUT ? read(HANDOUT, FREE, 'taken', [t.token, me]) : true, read(t.token, TOKEN, 'balanceOf', [me]), read(t.token, TOKEN, 'claimableFee', [me]), seal('seatOf', [me]), seal('rewardOf', [me]), seal('totalLocked'), read(t.token, TOKEN, 'claimableFee', [t.seal])]);
     return { gas, had, tokens: tokens / UNIT, claimable, locked: seat.locked, counted: seat.counted, ballot: seat.objects, reward: known + (total ? unclaimed * seat.locked / total : 0n), creator: me.toLowerCase() === s.creator.toLowerCase() };
   }
   const n = Number; // the values below are unix times or small counts
   // the contract fixes both limits when the first holder joins
-  return { ...s, now: n(block.timestamp), at: Date.now(), start: n(s.start), stepTime: n(s.stepTime), voteTime: n(s.voteTime), absentAfter: n(s.absentAfter), nextRequestAt: n(s.nextRequestAt), nextDripAt: n(s.nextDripAt), counted, voters, cap: cap || t.supply / 100n, quorum: quorum || t.supply / 100n * 5n, round: r && { ...r, id: s.roundId, end: n(r.end), closedAt: n(r.closedAt) }, mine, sale, free, coming };
+  return { ...s, now: n(block.timestamp), at: Date.now(), start: n(s.start), stepTime: n(s.stepTime), voteTime: n(s.voteTime), absentAfter: n(s.absentAfter), nextRequestAt: n(s.nextRequestAt), nextDripAt: n(s.nextDripAt), counted, voters, cap: cap || t.supply / 100n, quorum: quorum || t.supply / 100n * 5n, round: r && { ...r, id: s.roundId, end: n(r.end), closedAt: n(r.closedAt) }, mine, sale, free, coming, history, cut: first > 1 };
 }
 
 /** Fewest other wallets that would have to give away their ballots before one opened answer shows yours. Same rule as The Seal: 60% of what is counted. */

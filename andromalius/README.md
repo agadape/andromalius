@@ -50,6 +50,10 @@ Then open http://localhost:5220. `npm run build` writes a static site to `web/di
 
 OpenFour accepts a launch only with a signature from its approver. On BNB Chain that is Four.meme. On our testnet copy it is `0xaC46C24789653f8c74ED806CCC660435D41e9B9A`, and its key is in [config.js](web/src/config.js) **on purpose**, so that anyone can launch without a server of ours. That wallet is empty. It can approve launches on this copy and nothing else: pausing, changing the approver and taking ownership are refused.
 
+### Finding every held token
+
+The page keeps no list and asks no server. One OpenFour contract makes every royalty vault, one after another, so the page works out all their addresses from its counter, asks each vault which token it serves, and checks the code of what it finds. The same list tells a connected wallet where its ballots are. What was decided before comes from the rounds stored in the contract.
+
 ### Try everything on your own computer
 
 ```bash
@@ -57,7 +61,7 @@ cd contracts && forge build && cd ../web
 npm run test:fork
 ```
 
-This runs the site against a private copy of BSC testnet. Open http://localhost:5224/?wallet=1, up to 5, for play wallets with play money.
+This runs the site against a private copy of BSC testnet. Open http://localhost:5224/?wallet=1, up to 5, for play wallets with play money. To stay quick, the list of held tokens looks only at the 12 newest vaults there.
 
 ## Run the tests
 
@@ -68,6 +72,8 @@ cd contracts
 bash setup.sh
 forge test
 ```
+
+The page has a few of its own, for the history and the calendar file: `npm test` in `web`.
 
 ## Evidence
 

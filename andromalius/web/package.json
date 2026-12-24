@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview --port 5222 --strictPort --host 127.0.0.1",
     "test:bundle": "vite build --config test/vite.config.js && vite preview --config test/vite.config.js --host 127.0.0.1 --port 5223 --strictPort",
-    "test:fork": "node test/fork.mjs"
+    "test:fork": "node test/fork.mjs",
+    "test": "node --test test/page.test.mjs"
   },
   "dependencies": {
     "@fontsource/grenze": "^5.3.1",

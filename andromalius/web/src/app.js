@@ -4,6 +4,8 @@ import { DEMO, QUICK, DIRECT, EXPLORER } from './config.js';
 import * as net from './chain.js';
 import { rewind } from './rewind.js';
 import { launch, PACES, TERMS } from './launch.js';
+import { calendar, save } from './calendar.js';
+import { outcomes } from './past.js';
 
 const $ = i => document.getElementById(i), { ROUND } = net;
 const esc = s => String(s ?? '').slice(0, 40).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), short = a => `${a.slice(0, 6)}…${a.slice(-4)}`, whole = n => BigInt(n).toLocaleString('en');
@@ -12,14 +14,16 @@ const span = s => { s = Math.max(0, Math.round(s)); const d = Math.floor(s / 864
 const percent = (a, b) => b ? Number(a * 10000n / b) / 100 : 0;
 
 let token = null, state = null, me = null, tab = 'holders', busy = false, turn = 0, choice = null, amount = '', again = false, verdictUntil = 0, sayTimer, pay = '0.002', news = null;
-const now = () => state.now + Math.floor((Date.now() - state.at) / 1000);
+let clock = { now: Math.floor(Date.now() / 1000), at: Date.now() }; // what the chain last said, so a wrong clock on the visitor's side does not matter
+const now = () => clock.now + Math.floor((Date.now() - clock.at) / 1000);
 // the text is filled in by the clock, so a tick does not redraw the page around it
 const left = t => `<span data-until="${t}"></span>`;
 const tick = () => { let due = false; for (const el of document.querySelectorAll('[data-until]')) { const n = +el.dataset.until - now(), text = span(n); if (el.textContent !== text) el.textContent = text; if (n <= 0) due = true; } return due; };
 const put = (id, html) => { const el = $(id); if (el.shown !== html) { el.shown = html; el.innerHTML = html; } };
 
-const phase = () => {
-  const s = state, r = s.round; if (s.abandoned) return 'abandoned';
+const few = () => /^0x0+$/.test(state.round?.verdict ?? ''); // closed without a count
+const phase = (s = state) => {
+  const r = s.round; if (s.abandoned) return 'abandoned';
   if (s.pending) return r.state === ROUND.Open ? (now() < r.end ? 'asking' : 'ended') : r.state === ROUND.Counting ? 'ended' : 'decided';
   return now() > s.absentAfter ? 'absent' : 'idle';
 };
@@ -33,12 +37,12 @@ const scene = f => {
 
 const HEAD = {
   idle: () => state.delays && now() < state.nextRequestAt ? ['The objection passed', `This release has to wait. The creator can ask again in ${left(state.nextRequestAt)}.`]
-    : Date.now() < verdictUntil ? ['No objection', 'The creator has been paid.']
+    : Date.now() < verdictUntil ? [few() ? 'Not enough ballots' : 'No objection', 'The creator has been paid.']
     : ['This royalty is held', state.balance || !state.paid ? 'The Coil keeps it and releases it in four steps. The sealed ballots of the holders decide each one.' : 'Everything so far has been released. New royalty still comes here first.'],
   absent: () => ['The creator went silent', 'Nobody checked in before the deadline. Anyone can now start sharing the royalty with all holders.'],
   asking: () => ['The creator is asking', `They want ${bnb(state.pending)}. The sealed ballots are counted in ${left(state.round.end)}.`],
   ended: () => ['The ballots are in', `The creator asked for ${bnb(state.pending)}. The verdict is still sealed.`],
-  decided: () => state.round.state === ROUND.Objected ? ['The objection passed', 'The release waits one full step once the verdict is applied.'] : ['No objection', 'The creator is paid once the verdict is applied.'],
+  decided: () => state.round.state === ROUND.Objected ? ['The objection passed', 'The release waits one full step once the verdict is applied.'] : [few() ? 'Not enough ballots' : 'No objection', 'The creator is paid once the verdict is applied.'],
   abandoned: () => ['The gold stays with holders', 'The creator was silent for too long. The held royalty is shared in ten parts.'],
 };
 const NOT = {
@@ -172,16 +176,16 @@ function draw() {
     live.bare = token.why !== 'first'; live.p = .215; return;
   }
   if (busy && phase() === 'decided') verdictUntil = Date.now() + 12000; // long enough to see it
-  const s = state, f = phase(), [a, b] = HEAD[f](), opened = Math.min(4, Math.floor((now() - s.start) / s.stepTime));
+  const s = state, f = phase(), [a, b] = HEAD[f](), open = opened(s);
   live.bare = false; live.p = scene(f); live.voters = s.voters; live.red = s.round?.state === ROUND.Objected ? 1 : 0;
   put('head', `<h2>${a}</h2><p>${b}</p>${label(token)}${token.gap ? '<p class="note">This vault runs our contracts of 23 December, which have a known bug: a creator can avoid the count. You can still use it and take your tokens back. Newer tokens are not affected.</p>' : ''}`);
   put('facts', `<dl><div class="held"><dt>Held now</dt><dd>${bnb(s.balance)}</dd></div><div><dt>${s.abandoned ? 'Parts shared' : 'Paid to the creator'}</dt><dd>${s.abandoned ? `${10 - s.dripsLeft} of 10` : bnb(s.paid)}</dd></div></dl>
-    ${s.abandoned ? `<div class="parts" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < 10 - s.dripsLeft ? ' class="gone"' : ''}></i>`).join('')}</div>` : gates(opened, i => i < opened ? 'Open' : i === opened ? `in ${left(s.start + (i + 1) * s.stepTime)}` : 'Closed')}
+    ${s.abandoned ? `<div class="parts" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < 10 - s.dripsLeft ? ' class="gone"' : ''}></i>`).join('')}</div>` : gates(open, i => i < open ? 'Open' : i === open ? `in ${left(s.start + (i + 1) * s.stepTime)}` : 'Closed')}
     ${s.coming && !s.abandoned ? `<p class="msg">${bnb(s.coming)} more is waiting inside the token. It arrives with the next trade.</p>` : ''}
     ${token.holderShare ? '' : '<p class="msg">Warning: this token has no holder share. If the creator disappears, the royalty cannot reach the holders.</p>'}`);
   $('tabs').hidden = false; for (const n of ['holders', 'creator']) $('t-' + n).setAttribute('aria-selected', n === tab); $('act').setAttribute('aria-labelledby', 't-' + tab);
-  put('act', tab === 'holders' ? holders(f) : creator(f));
-  put('rules', `<details><summary>The rules of this vault</summary><p>A step takes ${span(s.stepTime)} and the ballots are counted ${span(s.voteTime)} after a request. Neither can be changed. The creator can ask once per step.</p><p>One wallet counts for 1% of the supply at most. A count needs 5%. An objection passes with 60% of what is counted.</p><p>An objection delays the release by one step. After two in a row, the next request is paid without a count.</p><p>If the creator is silent past the deadline, the held royalty is shared with all holders in ten parts.</p><p>6% of the royalty goes to the makers of Andromalius before it reaches the vault.</p></details>`);
+  put('act', (tab === 'holders' ? holders(f) : creator(f)) + remind());
+  put('rules', `${history(s)}<details><summary>The rules of this vault</summary><p>A step takes ${span(s.stepTime)} and the ballots are counted ${span(s.voteTime)} after a request. Neither can be changed. The creator can ask once per step.</p><p>One wallet counts for 1% of the supply at most. A count needs 5%. An objection passes with 60% of what is counted.</p><p>An objection delays the release by one step. After two in a row, the next request is paid without a count.</p><p>If the creator is silent past the deadline, the held royalty is shared with all holders in ten parts.</p><p>6% of the royalty goes to the makers of Andromalius before it reaches the vault.</p></details>`);
   tick(); fill(); lock();
   if (news) { say(...news); news = null; }
 }
@@ -198,21 +202,80 @@ const hint = () => {
 };
 const say = (m, hash, wait = true) => { const el = $('say'); clearTimeout(sayTimer); if (m && hash && !wait) sayTimer = setTimeout(() => say(''), 15000); el.hidden = !m; el.replaceChildren(); if (!m) return; const s = document.createElement('span'); s.textContent = m; if (wait) s.className = 'wait'; el.append(s); if (hash) { const a = document.createElement('a'); a.href = `${EXPLORER}/tx/${hash}`; a.target = '_blank'; a.rel = 'noreferrer'; a.textContent = 'See it on BscScan'; el.append(' ', a); } };
 
-async function refresh() { if (!token?.ok) return; const mine = turn, s = await net.load(token, me); if (mine === turn) { state = s; draw(); } }
+async function refresh() { if (!token?.ok) return; const mine = turn, s = await net.load(token, me); if (mine === turn) { clock = state = s; draw(); } }
 async function open(address) {
   $('stale').hidden = true;
   const mine = ++turn; token = state = null; verdictUntil = 0; choice = null; amount = ''; again = false; say('');
   document.body.classList.add('live'); $('panel').hidden = false; $('tok2').value = address; scrollTo(0, 0); live.p ??= .215;
   put('head', '<h2 class="wait">Reading the chain</h2>'); for (const i of ['facts', 'act', 'rules']) put(i, ''); $('tabs').hidden = true;
   let t, s = null; try { t = await net.inspect(address); if (t.ok) s = await net.load(t, me); } catch (e) { console.error(e); t = { ok: false, why: 'offline' }; }
-  if (mine !== turn) return; token = t; state = s; draw(); document.title = t.name ? `${t.name.slice(0, 40)}, Andromalius` : 'Andromalius';
+  if (mine !== turn) return; token = t; state = s; if (s) clock = s; draw(); document.title = t.name ? `${t.name.slice(0, 40)}, Andromalius` : 'Andromalius';
 }
 const old = rewind({ skin, puppet, SKULL, LEAF, LEAFDOOR, live });
 function route() {
-  const h = location.hash.slice(1); making = false; if (h === 'try') return openRehearsal(); act2 = null; if (h === 'launch') return openLaunch(); document.body.classList.remove('play'); if (/^0x/i.test(h)) return open(h);
+  const h = location.hash.slice(1); making = false; page = null; if (h === 'try') return openRehearsal(); act2 = null; if (h === 'launch') return openLaunch(); if (h === 'held' || h === 'mine') return openList(h); document.body.classList.remove('play'); if (/^0x/i.test(h)) return open(h);
   turn++; token = state = null; live.p = null; document.body.classList.remove('live', 'night'); $('panel').hidden = true; document.title = 'Andromalius';
   if (['how', 'check', 'questions'].includes(h)) $(h).scrollIntoView(); else if (h.startsWith('replay')) { $('replay').scrollIntoView(); const t = h.slice(7); if (/^0x[0-9a-f]{40}$/i.test(t)) old.open(t); } else scrollTo(0, 0);
 }
+
+// ---------------------------------------------------------------- lists: every held royalty, and everything one wallet is part of
+let page = null, list = null, more = 0;
+const arches = n => `<svg class="arches" viewBox="0 0 126 44" aria-hidden="true">${[0, 1, 2, 3].map(i => `<g transform="translate(${16 + i * 31} 42) scale(.235)"${i < n ? ' class="on"' : ''}><path d="${LEAF}"/>${i < n ? '<path class="leaf" d="M0-160C-6-126-54-102-57-56-58-34-48-26-48 0L-30-8C-32-60-22-110 0-160ZM0-160C6-126 54-102 57-56 58-34 48-26 48 0L30-8C32-60 22-110 0-160Z"/>' : `<path class="seam" d="M0-156V-2"/>${gem(-17, -44, 9, 13, '#ff5a26')}${gem(17, -44, 9, 13, '#ff5a26')}`}</g>`).join('')}</svg>`;
+const opened = s => Math.max(0, Math.min(4, Math.floor((now() - s.start) / s.stepTime)));
+const doing = s => { const f = phase(s), n = opened(s); return f === 'asking' ? `The creator is asking. Counted in ${left(s.round.end)}` : f === 'ended' ? 'The ballots are in. Anyone can open the verdict' : f === 'decided' ? 'The verdict can be applied' : f === 'absent' ? 'The creator went silent' : f === 'abandoned' ? 'Being shared with all holders'
+  : s.delays && now() < s.nextRequestAt ? `An objection passed. The creator waits ${left(s.nextRequestAt)}` : n < 4 ? `Step ${n + 1} opens in ${left(s.start + (n + 1) * s.stepTime)}` : 'All four steps are open'; };
+const row = ({ t, s }, about = '') => `<li><a href="#${t.token}">${arches(opened(s))}<b>${esc(t.name)}</b><span class="sum">${bnb(s.balance)}</span><span class="what">${doing(s)}<br>${short(t.token)}${about ? `, ${about}` : ''}${t.gap ? '<br>Older contracts with a known bug' : ''}</span></a></li>`;
+const rows = (all, about) => `<ul class="toks">${all.map(x => row(x, about?.(x))).join('')}</ul>`, group = (title, all, about) => all.length ? `<h3>${title}</h3>${rows(all, about)}` : '';
+const URGENT = { asking: 0, ended: 1, decided: 1 }, urgent = x => URGENT[phase(x.s)] ?? 2;
+function openList(which) {
+  const fresh = page?.which !== which; turn++; token = state = null; page = { which }; say(''); document.body.classList.remove('night'); document.body.classList.add('live', 'play'); $('panel').hidden = false; $('stale').hidden = true; $('tabs').hidden = true; document.title = `${which === 'held' ? 'Every held royalty' : 'Your ballots'}, Andromalius`; if (fresh) scrollTo(0, 0);
+  live.bare = false; live.red = 0; live.voters = 0; live.p = which === 'held' ? .235 : .71; put('facts', ''); put('rules', ''); drawList(); find();
+}
+async function find() {
+  const mine = turn, who = me; if (page.which === 'mine' && !who) return;
+  try { const h = await net.held(), l = await net.glance(h.tokens, who); if (mine !== turn || who !== me) return; more = h.missed; list = { who, all: l }; if (l[0]) clock = l[0].s; page.off = false; drawList(); return true; }
+  catch (e) { console.error(e); if (mine === turn) { page.off = true; drawList(); } }
+}
+function drawList() {
+  const all = list?.all, wait = page.off ? `<p>${NOT.offline.join('. ')}</p>` : '<p class="wait">Reading the chain</p>';
+  if (page.which === 'held') {
+    put('head', `<h2>Every held royalty</h2><p>${all ? `The Coil holds ${bnb(all.reduce((n, x) => n + x.s.balance, 0n))} for ${all.length} tokens. ` : ''}This page finds them on the chain by itself, so no token can be left out.</p>`);
+    put('act', all ? rows([...all].sort((a, b) => urgent(a) - urgent(b)), x => `${x.s.sale ? 'still on sale, ' : ''}${x.s.voters || 'no'} sealed ${x.s.voters === 1 ? 'ballot' : 'ballots'}`) + '<a class="key" href="#launch">Launch a token</a>' : wait);
+    put('rules', `<p class="note">Anyone can launch here under any name. A name proves nothing, so compare the address too.${more ? ` ${more} could not be read just now.` : ''}</p>`);
+  } else if (!me) {
+    live.voters = 0; put('head', '<h2>Your ballots</h2><p>See where your ballots are waiting, what they are about to decide, and the tokens you launched.</p>'); put('act', '<button data-do="connect">Connect wallet</button>'); put('rules', '');
+  } else {
+    const own = list?.who === me ? all : null, seats = own?.filter(x => x.s.mine.locked) ?? [], made = own?.filter(x => x.s.mine.creator) ?? [], idle = own?.filter(x => !x.s.mine.locked && x.s.mine.tokens && ['idle', 'asking'].includes(phase(x.s))) ?? [], hot = seats.filter(x => phase(x.s) === 'asking').length;
+    live.voters = seats.length;
+    put('head', `<h2>Your ballots</h2><p>${!own ? 'Looking through every held token.' : !seats.length ? 'This wallet has no ballot in place.' : `${seats.length === 1 ? 'One ballot is' : `${seats.length} ballots are`} in place. ${hot ? `${hot === 1 ? 'One is' : `${hot} are`} about to be counted. You do not have to do anything, but until then you can still change ${hot === 1 ? 'it' : 'them'}.` : seats.length === 1 ? 'It counts by itself when the creator asks.' : 'They count by themselves when a creator asks.'}`}</p>`);
+    put('act', !own ? wait : group('In place', seats, x => `${whole(x.s.mine.locked)} tokens locked${x.s.mine.reward ? `, ${bnb(x.s.mine.reward)} of rewards to collect` : ''}`)
+      + group('Launched by you', made, x => ask(x.s)) + group('Held without a ballot', idle, x => `${whole(x.s.mine.tokens)} tokens in this wallet`)
+      + (seats.length || made.length || idle.length ? '' : '<p>Pick a held token to start. Its page gives this wallet what it needs.</p>') + '<a class="key" href="#held">See every held royalty</a>');
+    put('rules', own ? '<p class="note">This page cannot show what you chose. It keeps no copy, and the chain only has the sealed one.</p>' : '');
+  }
+  tick(); lock();
+}
+const ask = s => s.abandoned ? 'You were silent for too long' : s.pending ? `You asked for ${bnb(s.pending)}` : now() < s.nextRequestAt ? `You can ask again in ${left(s.nextRequestAt)}` : s.unlocked ? `You can ask for ${bnb(s.unlocked)} now` : 'Nothing to ask for yet';
+
+// ---------------------------------------------------------------- what was decided so far, newest first
+const PAID = '<i class="coin"></i>', KEPT = `<svg class="kept" viewBox="-70 -48 98 66">${SKULL}</svg>`;
+const TOLD = { delayed: 'Delayed. The objection passed.', passed: 'Released. The objection did not pass.', few: 'Released. Too few ballots for a count.', late: 'Released. Nobody counted the ballots within three days.', forced: 'Released without a count, after two delays in a row.' };
+const decided = s => outcomes(s.history, { last: Number(s.round?.id ?? 0), pending: s.pending, delays: s.delays }).map(r => {
+  const when = r.end ? new Date(r.end * 1000).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+  return [r.what === 'delayed', TOLD[r.what], r.closedAt && r.voters ? `${when}<br>${people(r.voters)}, ${percent(r.counted, token.supply)}% of the supply` : when];
+});
+const history = s => {
+  const li = ([no, a, b]) => `<li>${no ? KEPT : PAID}<div><b>${a}</b>${b ? `<span>${b}</span>` : ''}</div></li>`, all = decided(s); if (!all.length) return '';
+  return `<h3>What was decided</h3><ol class="past-rounds">${all.slice(0, 3).map(li).join('')}</ol>${all.length > 3 ? `<details><summary>${s.cut ? 'Earlier decisions' : `${all.length - 3} earlier`}</summary><ol class="past-rounds">${all.slice(3).map(li).join('')}</ol></details>` : ''}<p class="note">Only the answer is public. Nobody learns how close it was. <a href="${EXPLORER}/address/${token.coil}" target="_blank" rel="noreferrer">See the payments on BscScan</a></p>`;
+};
+
+// ---------------------------------------------------------------- reminders. Steps of a few minutes are not worth a calendar.
+const dates = () => { const s = state; if (s.abandoned || s.stepTime < 86400) return []; const mine = tab === 'creator' && s.mine?.creator, out = [], name = String(token.name ?? '').slice(0, 40), url = `${location.origin}/#${token.token}`;
+  for (let i = opened(s); i < 4; i++) { const at = Math.max(s.start + (i + 1) * s.stepTime, i === opened(s) ? s.nextRequestAt : 0); out.push({ id: `${token.token}-${mine ? 'ask' : 'step'}-${i + 1}`, at, title: mine ? `${name}: ask for step ${i + 1}` : `${name}: step ${i + 1} opens`, about: mine ? `You can ask for the next part of your royalty from now on. ${url}` : `From now on the creator can ask for the next part. A ballot in place counts by itself. To change it, do so before the count. ${url}` }); }
+  if (mine) out.push({ id: `${token.token}-deadline`, at: s.absentAfter, early: 3 * 86400, title: `${name}: last day to show up`, about: `Show up before this, or the royalty goes to the holders. Every request or check-in moves this date, so save the calendar again after one. ${url}` });
+  return out; };
+const remind = () => dates().length ? `<button class="quiet" data-do="remind">${tab === 'creator' && state.mine?.creator ? 'Put my dates in my calendar' : 'Put the next steps in my calendar'}</button>` : '';
+const keep = () => { save(calendar(dates(), `${location.origin}/#${token.token}`, now()), `${String(token.symbol ?? 'token').replace(/[^\w-]/g, '').slice(0, 20) || 'token'}-andromalius.ics`); say('Saved as a file. Open it to add the dates to your calendar.', null, false); };
 
 // ---------------------------------------------------------------- launching a token. The gates show when each quarter opens, so the choice of pace can be seen.
 let making = false; const draft = { name: '', symbol: '', pace: 'quick' };
@@ -261,7 +324,7 @@ async function pickWallet() {
   if (list.length === 1) return list[0].provider;
   return new Promise(ok => { const d = $('pick'); d.querySelector('div').replaceChildren(...list.map(w => { const b = document.createElement('button'); b.textContent = w.info.name; b.onclick = () => { ok(w.provider); d.close(); }; return b; })); d.querySelector('.quiet').onclick = () => d.close(); d.onclose = () => ok(null); d.showModal(); });
 }
-const account = a => { me = a; $('wallet').querySelector('.lab span').textContent = $('wallet').ariaLabel = a ? short(a) : 'Connect wallet'; $('wallet').classList.toggle('on', !!a); choice = null; amount = ''; again = false; if (state) state.mine = null; if (making) ready(); refresh().catch(() => {}); };
+const account = a => { me = a; $('wallet').querySelector('.lab span').textContent = $('wallet').ariaLabel = a ? short(a) : 'Connect wallet'; $('wallet').classList.toggle('on', !!a); choice = null; amount = ''; again = false; if (state) state.mine = null; if (making) ready(); if (page) { drawList(); find(); } refresh().catch(() => {}); };
 async function connect() { const p = await pickWallet(); if (!p) return; try { account(await net.connect(p, account)); say(''); } catch (e) { notice(net.explain(e)); } }
 
 const DONE = { request: 'Asked. The new state is on the page.', checkIn: 'Noted. The deadline moved.', leave: 'Your tokens and their rewards are back in your wallet.', reward: 'Collected.', share: 'Shared with all holders.', claim: 'Claimed.', bring: 'It is in The Coil now.', take: 'The tokens are in your wallet. Now you can seal a ballot.', buy: 'Bought. The tokens are in your wallet.', ballot: 'Sealed and sent. This page keeps no copy of your choice.' };
@@ -276,7 +339,7 @@ async function run(what, job) {
 }
 const JOBS = { request: s => net.request(token, s), checkIn: s => net.checkIn(token, s), count: s => net.count(token, state.round.id, s, refresh), leave: s => net.leave(token, s), reward: s => net.reward(token, s), share: s => net.share(token, s), claim: s => net.claim(token, s), take: s => net.take(token, s), bring: s => net.bring(token, s) };
 
-$('act').addEventListener('click', e => { const what = e.target.closest('[data-do]')?.dataset.do; if (!what) return; if (what === 'connect') connect(); else if (what === 'all') { amount = whole(most()); fill(); } else if (what === 'again' || what === 'keep') { again = what === 'again'; choice = null; draw(); } else run(what, JOBS[what]); });
+$('act').addEventListener('click', e => { const what = e.target.closest('[data-do]')?.dataset.do; if (!what) return; if (what === 'connect') connect(); else if (what === 'remind') keep(); else if (what === 'all') { amount = whole(most()); fill(); } else if (what === 'again' || what === 'keep') { again = what === 'again'; choice = null; draw(); } else run(what, JOBS[what]); });
 $('act').addEventListener('input', e => { if (e.target.name === 'b') { choice = e.target.value; } if (e.target.id === 'pay') pay = e.target.value; if (e.target.id === 'amt') { amount = e.target.value; hint(); } });
 $('act').addEventListener('submit', e => {
   e.preventDefault(); if (e.target.id === 'make') return make();
@@ -292,10 +355,10 @@ $('tabs').onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight'
 // a connected wallet opens a small purse: which account, which network, and the way out
 const purse = $('purse'), shut = () => { purse.hidden = true; };
 async function openPurse() {
-  purse.innerHTML = `<p><b>${short(me)}</b><button data-copy="${me}" aria-label="Copy your address">Copy</button></p><p class="net"><i></i><span>Checking the network</span></p><a href="${EXPLORER}/address/${me}" target="_blank" rel="noreferrer">See it on BscScan</a><button data-purse="leave" class="wide">Disconnect</button>`; purse.hidden = false; purse.querySelector('button').focus();
+  purse.innerHTML = `<p><b>${short(me)}</b><button data-copy="${me}" aria-label="Copy your address">Copy</button></p><p class="net"><i></i><span>Checking the network</span></p><a href="${EXPLORER}/address/${me}" target="_blank" rel="noreferrer">See it on BscScan</a><a href="#mine">Your ballots</a><button data-purse="leave" class="wide">Disconnect</button>`; purse.hidden = false; purse.querySelector('button').focus();
   const ok = await net.onTestnet().catch(() => false), n = purse.querySelector('.net'); if (!n) return; n.classList.toggle('off', !ok); n.querySelector('span').textContent = ok ? 'On BSC testnet' : 'On another network'; if (!ok) n.insertAdjacentHTML('beforeend', '<button data-purse="switch">Switch</button>');
 }
-purse.addEventListener('click', async e => { const what = e.target.closest('[data-purse]')?.dataset.purse; if (what === 'leave') { net.disconnect(); account(null); shut(); $('wallet').focus(); } if (what === 'switch') try { await net.rightChain(); openPurse(); } catch (x) { shut(); notice(net.explain(x)); } });
+purse.addEventListener('click', async e => { if (e.target.closest('[href="#mine"]')) shut(); const what = e.target.closest('[data-purse]')?.dataset.purse; if (what === 'leave') { net.disconnect(); account(null); shut(); $('wallet').focus(); } if (what === 'switch') try { await net.rightChain(); openPurse(); } catch (x) { shut(); notice(net.explain(x)); } });
 $('wallet').onclick = () => me ? purse.hidden ? openPurse() : shut() : connect();
 const ways = $('ways'), menu = $('menu'), fold = open => { ways.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); menu.ariaLabel = open ? 'Close menu' : 'Menu'; };
 menu.onclick = () => fold(!ways.classList.contains('open')); ways.onclick = e => { if (e.target.closest('a')) fold(false); };
@@ -328,11 +391,12 @@ for (const f of document.querySelectorAll('#ask .look, #panel .look')) f.onsubmi
   else if (m) m.textContent = NOT.address[1]; else { turn++; state = null; token = { ok: false, why: 'address' }; draw(); }
 };
 
-setInterval(() => { if (state && !document.hidden && tick()) draw(); }, 1000);
+setInterval(() => { if (!document.hidden && (state || page && list) && tick()) state ? draw() : drawList(); }, 1000);
 // When the network is down: say that the numbers are old, and ask less often.
 let missed = 0;
 (async function poll() {
   if (state && !busy && !document.hidden) try { await refresh(); missed = 0; $('stale').hidden = true; } catch { missed++; $('stale').hidden = missed < 2; }
+  else if (page && list && !busy && !document.hidden) { if (await find()) missed = 0; else missed++; }
   setTimeout(poll, 6000 * 2 ** Math.min(missed, 3));
 })();
 addEventListener('visibilitychange', () => { if (!document.hidden && state && !busy) refresh().catch(() => {}); });

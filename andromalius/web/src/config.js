@@ -14,6 +14,7 @@ export const FIRST_COIL = '0x590b236A547AE644FEe7152425134F1267F6a206'; // versi
 export const TOKEN_TEMPLATES = ['0x2e2ffb402ecc90a83392e345eb004affdc5e755c'];
 export const CORE = '0xb9a687325b36675c9ed7c4a717458d488b7d0b28';
 export const TOOLS = '0xae9c5cf76ed6bd62f32821be15756e5c5d0bf2c6';
+export const VAULTS = '0x08477C50B5831cc22c33C8efAb8FbC97f3ec5864'; // OpenFour's registry on testnet. It makes every royalty vault, one after another.
 export const PRESET = 1778027615723n; // the tax token with a bonding curve
 export const WBNB = '0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd';
 // OpenFour only accepts a launch that its approver has signed. On BNB Chain that is Four.meme. On our testnet copy it is this key (0xaC46C24789653f8c74ED806CCC660435D41e9B9A).

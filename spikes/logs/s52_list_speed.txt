@@ -1,0 +1,10 @@
+bsc-testnet-rpc.publicnode.com 256 vaults, 91 forward to another contract, 815 ms
+bsc-testnet-rpc.publicnode.com version 2.1: 2  version 2: 2  version 1: 2 1100 ms
+bsc-testnet-rpc.publicnode.com QUICK SILVER STAND COPPER 1672 ms
+data-seed-prebsc-1-s1.bnbchain.org:8545 256 vaults, 91 forward to another contract, 1768 ms
+data-seed-prebsc-1-s1.bnbchain.org:8545 version 2.1: 2  version 2: 2  version 1: 2 2172 ms
+bsc-testnet-rpc.publicnode.com old vault rounds 8n
+data-seed-prebsc-1-s1.bnbchain.org:8545 QUICK SILVER STAND COPPER 2413 ms
+data-seed-prebsc-1-s1.bnbchain.org:8545 old vault rounds 8n
+bsc-testnet-rpc.publicnode.com stopped: pruned history unavailable 3320 ms
+data-seed-prebsc-1-s1.bnbchain.org:8545 stopped: method eth_getLogs in batch triggered rate limit 3571 ms

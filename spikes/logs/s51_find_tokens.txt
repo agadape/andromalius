@@ -1,0 +1,20 @@
+bsc-testnet.public.blastapi.io no answer
+bsc-testnet.drpc.org
+  last 5000: ranges over 100 blocks are not supported on free plan
+  last 45000: ranges over 100 blocks are not supported on free plan
+  last 400000: ranges over 100 blocks are not supported on free plan
+data-seed-prebsc-1-s1.bnbchain.org:8545
+  last 5000: limit exceeded
+  last 45000: limit exceeded
+  last 400000: limit exceeded
+data-seed-prebsc-2-s1.bnbchain.org:8545
+  last 5000: limit exceeded
+  last 45000: limit exceeded
+  last 400000: limit exceeded
+bsc-testnet-rpc.publicnode.com
+  last 5000: 0 launches, 262 ms
+  last 45000: query exceeds max block range 10000
+  last 400000: exceed maximum block range: 50000
+0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F {"coil":["0x6B3a0f2B229bcb39E4A75FEEF99b755536B46Ce3",1,2]}
+0x40d5A414C532ffE88B3F8Df6248EbE36a5535660 {"coil":["0x6878fBA9b763E8c0d9602367b44ca2AD2f9350a5",1,2]}
+0x3446FBE4fB5A8D71Dd79e8A4665A117B6A155750 {}

@@ -27,9 +27,12 @@ const out = JSON.parse(fs.readFileSync('../contracts/out/TheHandout.sol/TheHando
 for (const t of [config.DEMO, config.QUICK]) await done(await as.writeContract({ account: owner, address: t, abi, functionName: 'transfer', args: [handout, 2_000_000_000n * 10n ** 18n] }));
 
 const local = { name: 'local-copy', enforce: 'pre', transform: (code, id) => id.replaceAll('\\', '/').endsWith('/src/config.js') ? code.replace(/export const RPC = .*/, `export const RPC = ['${url}'];`).replace(/export const HANDOUT = '.*?'/, `export const HANDOUT = '${handout}'`) : null };
-const server = await createServer({ ...base, configFile: false, cacheDir: 'node_modules/.vite-fork', server: { ...base.server, port: 5224, strictPort: true, host: '127.0.0.1' }, plugins: [local, walletPlugin(accounts, url, true)] });
+// The copy fetches what it does not know one by one, and all 256 vaults would take minutes. So only here the list looks at the 12 newest.
+const NEWEST = 'length: made - 1 }', newest = { name: 'newest-vaults', enforce: 'pre', transform: (code, id) => { if (!id.replaceAll('\\', '/').endsWith('/src/chain.js')) return null; if (!code.includes(NEWEST)) throw new Error('the list changed, look at test/fork.mjs'); return code.replace(NEWEST, 'length: Math.min(made - 1, 12) }'); } };
+const server = await createServer({ ...base, configFile: false, cacheDir: 'node_modules/.vite-fork', server: { ...base.server, port: 5224, strictPort: true, host: '127.0.0.1' }, plugins: [local, newest, walletPlugin(accounts, url, true)] });
 await server.listen();
 // The first launch has to fetch everything it touches from the public network, so one is tried ahead of time.
 await pub.request({ method: 'eth_blockNumber' }); { const { launchArgs } = await server.ssrLoadModule('/src/launch.js'); const { encodePacked, keccak256 } = await import('viem'), creator = accounts[4].address, args = launchArgs({ name: 'Warm up', symbol: 'WARM', pace: 'quick', creator, now: Number((await pub.getBlock()).timestamp), id: BigInt(Date.now()) }), raw = keccak256(encodePacked(['string', 'uint256', 'address', 'bytes32'], ['createOpenFourToken', 97n, creator, keccak256(args)]));
   await pub.simulateContract({ account: creator, address: config.CORE, abi: parseAbi(['function createToken(bytes, bytes) payable returns (address)']), functionName: 'createToken', args: [args, await privateKeyToAccount(config.OPEN_APPROVER).signMessage({ message: { raw } })] }).catch(e => console.error('warm-up', e.shortMessage)); }
+{ const t = Date.now(); console.log('list:', (await (await server.ssrLoadModule('/src/chain.js')).held()).tokens.length, 'held tokens in', Date.now() - t, 'ms'); }
 console.log(`ready: http://localhost:5224/?wallet=1  handout ${handout}`);
