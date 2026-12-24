@@ -2,10 +2,21 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { outcomes } from '../src/past.js';
 import { calendar } from '../src/calendar.js';
-import { need, proven } from '../src/odds.js';
+import { need, proven, guess } from '../src/odds.js';
 import { helpers } from '../src/chain.js';
 
 const R = 3, O = 4, run = (states, now = {}) => outcomes(states.map((state, i) => ({ id: i + 1, state, closedAt: 9, end: 8 })), { last: states.length, pending: 0n, delays: 0, ...now }).map(r => r.what).reverse().join(' ');
+test('how much one answer helps a guess, tried on every possible vote', () => {
+  for (let n = 5; n <= 12; n++) for (let owned = 0; owned < n; owned++) {
+    const real = n - owned; let best = 0;
+    for (let x = 0; x <= owned; x++) {
+      const seen = [[0, 0], [0, 0]]; // answer, then the ballot of the holder we look at
+      for (let mask = 0; mask < 1 << real; mask++) seen[+(x + mask.toString(2).replaceAll('0', '').length >= need(n))][mask & 1]++;
+      best = Math.max(best, seen.reduce((sum, s) => sum + Math.max(...s), 0) / 2 ** real);
+    }
+    assert.ok(Math.abs(guess(n, owned) - best) < 1e-12, `${n} wallets, ${owned} of the creator`);
+  }
+});
 test('newest first', () => assert.deepEqual(outcomes([{ id: 1, state: R, closedAt: 1 }, { id: 2, state: O, closedAt: 1 }], { last: 2, delays: 1 }).map(r => r.id), [2, 1]));
 test('one delay is followed by a normal release', () => assert.equal(run([O, R]), 'delayed passed'));
 test('two delays, the next release has no round', () => assert.equal(run([O, O], { delays: 0 }), 'delayed delayed forced'));

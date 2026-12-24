@@ -57,6 +57,8 @@ How often one answer proves the ballot of one chosen holder, calculated for equa
 | 5 | 3% |
 | 10 or more | below 1% |
 
+That table counts only certainty. An answer that proves nothing still helps a guess, because your own ballot is part of it. With five equal wallets, all of them real and undecided, a guess about one ballot is right 69% of the time after one answer, instead of 50%. With ten it is 62%. If the creator owns two or three of the five it is 75%, and with all four others it is 100%.
+
 Try it on the [privacy page](https://andromalius.vercel.app/#privacy): hand wallets to the creator and see when one answer gives your ballot away. The formula behind it is checked against every possible vote for 5 to 12 wallets (`npm test` in `web`).
 
 A creator with enough wallets can also move their own ballots between releases and close in on the number of objections, one question per step. With ten real holders that takes 13 wallets and four steps, if nobody else changes. It gives the number, not the names.

@@ -6,7 +6,7 @@ import { rewind } from './rewind.js';
 import { launch, PACES, TERMS } from './launch.js';
 import { calendar, save } from './calendar.js';
 import { outcomes } from './past.js';
-import { proven } from './odds.js';
+import { proven, guess } from './odds.js';
 
 const $ = i => document.getElementById(i), { ROUND } = net;
 const esc = s => String(s ?? '').slice(0, 40).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), short = a => `${a.slice(0, 6)}…${a.slice(-4)}`, whole = n => BigInt(n).toLocaleString('en');
@@ -38,12 +38,12 @@ const scene = f => {
 
 const HEAD = {
   idle: () => state.delays && now() < state.nextRequestAt ? ['The objection passed', `This release has to wait. The creator can ask again in ${left(state.nextRequestAt)}.`]
-    : Date.now() < verdictUntil ? [few() ? 'Not enough ballots' : 'No objection', 'The creator has been paid.']
-    : ['This royalty is held', state.balance || !state.paid ? 'The Coil keeps it and releases it in four steps. The sealed ballots of the holders decide each one.' : 'Everything so far has been released. New royalty still comes here first.'],
+    : Date.now() < verdictUntil ? [few() ? 'Not enough ballots' : 'Not enough objected', 'The creator has been paid.']
+    : ['This royalty is held', state.unlocked ? `The creator may ask for ${bnb(state.unlocked)} of it now, and has not done so yet.` : state.balance || !state.paid ? 'The Coil keeps it and releases it in four steps. The sealed ballots of the holders can delay each one, twice in a row at most.' : 'Everything so far has been released. New royalty still comes here first.'],
   absent: () => ['The creator went silent', 'Nobody checked in before the deadline. Anyone can now start sharing the royalty with all holders.'],
   asking: () => ['The creator is asking', `They want ${bnb(state.pending)}. The sealed ballots are counted in ${left(state.round.end)}.`],
   ended: () => ['The ballots are in', `The creator asked for ${bnb(state.pending)}. The verdict is still sealed.`],
-  decided: () => state.round.state === ROUND.Objected ? ['The objection passed', 'The release waits one full step once the verdict is applied.'] : [few() ? 'Not enough ballots' : 'No objection', 'The creator is paid once the verdict is applied.'],
+  decided: () => state.round.state === ROUND.Objected ? ['The objection passed', 'The release waits one full step once the verdict is applied.'] : [few() ? 'Not enough ballots' : 'Not enough objected', 'The creator is paid once the verdict is applied.'],
   abandoned: () => ['The gold stays with holders', 'The creator was silent for too long. The held royalty is shared in ten parts.'],
 };
 const NOT = {
@@ -187,7 +187,7 @@ function draw() {
     ${token.holderShare ? '' : '<p class="msg">Warning: this token has no holder share. If the creator disappears, the royalty cannot reach the holders.</p>'}`);
   $('tabs').hidden = false; for (const n of ['holders', 'creator']) $('t-' + n).setAttribute('aria-selected', n === tab); $('act').setAttribute('aria-labelledby', 't-' + tab);
   put('act', (tab === 'holders' ? holders(f) : creator(f)) + remind());
-  put('rules', `${history(s)}<details><summary>The rules of this vault</summary><p>A step takes ${span(s.stepTime)} and the ballots are counted ${span(s.voteTime)} after a request. Neither can be changed. The creator can ask once per step.</p><p>One wallet counts for 1% of the supply at most. A count needs 5%. An objection passes with 60% of what is counted.</p><p>An objection delays the release by one step. After two in a row, the next request is paid without a count.</p><p>If the creator is silent past the deadline, the held royalty is shared with all holders in ten parts.</p><p>6% of the royalty goes to the makers of Andromalius before it reaches the vault.</p></details>`);
+  put('rules', `${history(s)}<details><summary>The rules of this vault</summary><p>A step takes ${span(s.stepTime)} and the ballots are counted ${span(s.voteTime)} after a request. Neither can be changed. The creator can ask once per step.</p><p>One wallet counts for 1% of the supply at most. A count needs 5%. An objection passes with 60% of what is counted.</p><p>An objection delays the release by one step. After two in a row, the next request is paid without a count.</p><p>If the creator does not show up before ${new Date(s.absentAfter * 1000).toLocaleDateString('en-GB', { dateStyle: 'medium' })}, the held royalty is shared with all holders in ten parts.</p><p>6% of the royalty goes to the makers of Andromalius before it reaches the vault.</p></details>${s.voters ? `<p class="note">${[DEMO, QUICK].some(d => d.toLowerCase() === token.token.toLowerCase()) ? 'We launched this token as a demo, and its first ballots came from our own wallets. ' : ''}<a href="${EXPLORER}/address/${token.seal}#events" target="_blank" rel="noreferrer">See the sealed ballots on BscScan</a></p>` : ''}`);
   tick(); fill(); lock();
   if (news) { say(...news); news = null; }
 }
@@ -196,7 +196,7 @@ const lock = () => { for (const b of document.querySelectorAll('#act button, #ac
 const fill = () => { if ($('pay') && $('pay').value !== pay) $('pay').value = pay; const f = $('ballot'); if (!f) return; net.warmUp(token); if ($('amt') && $('amt').value !== amount) $('amt').value = amount; if (choice) f.elements.b.value = choice; hint(); };
 const typed = () => BigInt(amount.replace(/\D/g, '') || 0);
 // How well one opened answer hides this wallet, worked out from public amounts only.
-const secrecy = (all, mine) => { const s = state; if (all < s.quorum || !mine) return ''; const n = net.helpers(all, mine, s.cap); return `<p>One opened answer cannot show your choice, unless someone knows the ballots of at least ${n} other wallets. One person can own several wallets. <a href="#privacy">See what an answer gives away</a></p>`; };
+const secrecy = (all, mine) => { const s = state; if (all < s.quorum || !mine) return ''; const n = net.helpers(all, mine, s.cap); return `<p>One opened answer cannot prove your choice, unless someone knows the ballots of at least ${n} other wallets. One person can own several wallets. <a href="#privacy">See what an answer gives away</a></p>`; };
 const most = () => state.mine.tokens < state.cap ? state.mine.tokens : state.cap;
 const hint = () => {
   const h = $('hint'); if (!h) return; const n = typed(), s = state;
@@ -283,10 +283,10 @@ const keep = () => { save(calendar(dates(), `${location.origin}/#${token.token}`
 let making = false; const draft = { name: '', symbol: '', pace: 'quick' };
 function openLaunch() {
   turn++; token = state = null; making = true; say(''); document.body.classList.remove('night'); document.body.classList.add('live', 'play'); $('panel').hidden = false; $('stale').hidden = true; $('tabs').hidden = true; document.title = 'Launch a token, Andromalius'; scrollTo(0, 0); live.bare = true; live.voters = 0; live.red = 0; live.p = .215;
-  put('head', '<h2>Launch your token</h2><p>The Coil holds your royalty from the first trade and pays it in four quarters. Everyone can check that before they buy.</p>'); opens();
+  put('head', '<h2>Launch your token</h2><p>The Coil holds your royalty from the first trade and opens a quarter of it at each step. You ask for every quarter, and your holders can delay it.</p>'); opens();
   put('act', `<form id="make" novalidate><div><label for="mk-name">Name</label><input id="mk-name" name="name" maxlength="32" autocomplete="off" placeholder="Golden Serpent"></div><div><label for="mk-symbol">Symbol</label><input id="mk-symbol" name="symbol" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="GOLD"></div>
     <fieldset class="pick"><legend>How long is one step?</legend><label><input type="radio" name="pace" value="quick">Two minutes, to see all of it today</label><label><input type="radio" name="pace" value="week">One week, like a real launch</label></fieldset><button class="wide"></button></form><div id="poor"></div>`);
-  put('rules', `<details><summary>What is the same for every launch here</summary><p>${whole(TERMS.supply)} tokens exist. ${whole(TERMS.sold)} of them are sold until ${TERMS.goal} test BNB is raised, then the rest goes into an exchange pool.</p><p>Every trade pays a tax of 1%. The Coil gets ${TERMS.royalty}% of it as your royalty, the holders get ${TERMS.holders}%. 6% of the royalty goes to the makers of The Coil.</p><p>Only this wallet can ever ask for the royalty. If it stays silent for 60 days, the holders get it. None of this can be changed after the launch.</p></details><p class="note">This is BSC testnet, on our own copy of OpenFour. Anyone may launch here. On BNB Chain, Four.meme approves each launch.</p>`);
+  put('rules', `<details><summary>What is the same for every launch here</summary><p>Launching costs only the network fee, about 0.0005 test BNB. ${whole(TERMS.supply)} tokens exist. ${whole(TERMS.sold)} of them are sold until ${TERMS.goal} test BNB is raised, then the rest goes into an exchange pool.</p><p>Every trade pays a tax of 1%. The Coil gets ${TERMS.royalty}% of it as your royalty, the holders get ${TERMS.holders}%. 6% of the royalty goes to the makers of The Coil.</p><p>Only this wallet can ever ask for the royalty. If it stays silent for 60 days, the holders get it. None of this can be changed after the launch.</p></details><p class="note">This is BSC testnet, on our own copy of OpenFour. Anyone may launch here. On BNB Chain, Four.meme approves each launch.</p>`);
   for (const k of ['name', 'symbol', 'pace']) $('make').elements[k].value = draft[k]; ready();
 }
 const opens = () => put('facts', gates(0, i => `after ${span(PACES[draft.pace].step * (i + 1))}`));
@@ -315,22 +315,23 @@ const SERVERS = [
 ];
 function openPrivacy() {
   turn++; token = state = null; table = [false, false, false, false]; say(''); document.body.classList.remove('night'); document.body.classList.add('live', 'play'); $('panel').hidden = false; $('stale').hidden = true; $('tabs').hidden = true; document.title = 'What an answer gives away, Andromalius'; scrollTo(0, 0); live.bare = false; live.red = 0; live.p = .71;
-  put('head', '<h2>What an answer gives away</h2><p>Your ballot is never opened. The yes or no at the end is public, though, and a creator with many wallets can learn from it. Tap the envelopes beside yours to hand them to the creator.</p>'); limits(); deal();
+  put('head', '<h2>What an answer gives away</h2><p>Your ballot is never opened. The yes or no at the end is public, though, and a creator with many wallets can learn from it. Tap an envelope beside yours to pretend the creator owns that wallet too.</p>'); limits(); deal();
 }
 function deal() {
-  const n = table.length + 1, owned = table.filter(Boolean).length, p = proven(n, owned), others = n - 1 - owned; live.voters = n;
-  const [big, text] = !owned ? ['Nothing', `${n - 1} other holders stand beside you. Whatever the answer is, your ballot could be either.`]
-    : p === 1 ? ['Your whole ballot', 'Everyone beside you is the creator, so the answer is your ballot. We did this on our own test token and it worked.']
-    : p ? [`Your ballot, 1 time in ${1 / p}`, `The creator owns ${owned} of the ${n} wallets and picks those ballots to catch yours. This is the chance for one answer, if ${others === 1 ? 'the other holder answers' : 'the other holders answer'} at random.`]
-    : ['Still nothing', `The creator owns ${owned} of the ${n} wallets. That is too few to read your ballot from one answer.`];
+  const n = table.length + 1, owned = table.filter(Boolean).length, p = proven(n, owned), others = n - 1 - owned, right = Math.round(guess(n, owned) * 100); live.voters = n;
+  const chance = `Without an answer it would be 50%, a coin flip. This counts ${others === 1 ? 'the other holder' : 'the other holders'} as undecided.`;
+  const [big, text] = !owned ? [`${right}% right`, `${chance} Nothing is proven: whatever the answer is, your ballot could be either.`]
+    : p === 1 ? ['100% right', 'Everyone beside you is the creator, so the answer is your ballot. We did this on our own test token and it worked.']
+    : p ? [`${right}% right`, `${chance} 1 time in ${1 / p} the creator does not have to guess, because the answer proves your ballot.`]
+    : [`${right}% right`, `${chance} The creator owns ${owned} of the ${n} wallets, too few to prove your ballot.`];
   const at = document.activeElement?.dataset?.seat;
-  put('facts', `<div class="table"><span class="seat">${NOTE}Yours</span>${table.map((o, i) => `<button class="seat" data-seat="${i}" aria-pressed="${o}" aria-label="Holder ${i + 2}${o ? ', belongs to the creator' : ''}">${NOTE}${o ? 'Creator' : 'Holder'}</button>`).join('')}</div><div aria-live="polite"><p>One answer shows</p><p class="shown">${big}</p><p>${text}</p></div>`);
+  put('facts', `<div class="table"><span class="seat">${NOTE}Yours</span>${table.map((o, i) => `<button class="seat" data-seat="${i}" aria-pressed="${o}" aria-label="Holder ${i + 2}${o ? ', belongs to the creator' : ''}">${NOTE}${o ? 'Creator' : 'Holder'}</button>`).join('')}</div><div aria-live="polite"><p>After one answer, a guess about your ballot is</p><p class="shown">${big}</p><p>${text}</p></div>`);
   put('act', `${n < 10 ? '<button data-deal="add">Add a real holder</button>' : ''}${owned || n > 5 ? '<button class="quiet" data-deal="again">Start again</button>' : ''}`);
   if (at != null) $('facts').querySelector(`[data-seat="${at}"]`)?.focus();
 }
 $('facts').addEventListener('click', e => { const i = e.target.closest('[data-seat]')?.dataset.seat; if (i != null && table) { table[i] = !table[i]; deal(); } });
 $('act').addEventListener('click', e => { const d = e.target.closest('[data-deal]')?.dataset.deal; if (!d || !table) return; if (d === 'add') table.push(false); else table = [false, false, false, false]; deal(); });
-const limits = () => put('rules', `<h3>What protects you</h3><p>Real company. The contract always waits for at least five wallets, but it cannot tell whether five wallets are five people. Several answers in a row also say more than one.</p>
+const limits = () => put('rules', `<h3>What protects you</h3><p>Real company. With fewer than five wallets nothing is opened, and the creator is paid. The contract cannot tell whether five wallets are five people. More holders make a guess worse. Several answers in a row also say more than one.</p>
   <h3>What can still be guessed</h3><p>Everyone sees your wallet, the amount you lock, and when you join, seal again or leave. Locking may already look like doubt.</p><p>If you are the only one who changed a ballot between two releases and the answer flips, that ballot can be worked out. Sealing the same answer again helps to hide others.</p><p>Selling right after a release says something too.</p>
   <h3>Who this page talks to</h3><p>These servers and no others. The page is not allowed to reach anything else, and nobody counts your visits here.</p><ul class="servers">${SERVERS.map(([h, a, b]) => `<li class="${talked.has(h) ? 'lit' : ''}"><i></i><div><b>${a}</b><span>${b}</span><span>${talked.has(h) ? 'Contacted since you opened this page' : 'Not contacted so far'}</span></div></li>`).join('')}</ul>
   <h3>How we attacked our own vote</h3><p>Opening one ballot or the count through Zama was refused, to the public and to the creator. So was reusing the sealed ballot of someone else. In 27 sealed ballots, neither the size nor the network fee nor the time gave the choice away.</p><p>Owning every other wallet worked. That limit is not solved, and no contract can see it.</p><a class="key" href="#try">Try a sealed vote</a>`);
@@ -338,21 +339,21 @@ const limits = () => put('rules', `<h3>What protects you</h3><p>Real company. Th
 // ---------------------------------------------------------------- the rehearsal: the same play with a made-up token. Nothing here touches a wallet, Zama or the chain.
 let act2 = null;
 const SCENES = {
-  ask: () => ({ p: .71, voters: 4, head: 'The creator is asking', text: 'They want 0.25 BNB of the held royalty. You are one of five holders with the same amount. The other four have sealed their ballots. What should yours say?', keys: [['pass', 'Let it pass'], ['object', 'Object']] }),
-  sealed: () => ({ p: .71, voters: 5, head: 'Your ballot is in the crowd', text: 'Five envelopes, all alike. Nobody can tell which way yours went, and you cannot tell theirs. Even the count stays shut. Only one light will be lit.', keys: [['open', 'Open the verdict']] }),
-  verdict: () => ({ p: .85, voters: 5, head: act2.passed ? 'The objection passed' : 'No objection', text: `That is all anyone learns. It takes three of the five to object, but not who they were, nor whether it was close.`, keys: [['after', 'What happens to the gold?']] }),
-  after: () => ({ p: act2.passed ? .235 : .375, voters: 5, head: act2.passed ? 'The gold stays put' : 'One turn opens', text: act2.passed ? 'The release waits one full step. Then the creator may ask again, and your ballot is already there.' : 'A quarter of the royalty goes to the creator. Your ballot stays sealed and counts again next time.', keys: [['again', 'Play it again'], ['real', 'Open a real token']] }),
+  ask: () => ({ p: .71, voters: 4, head: 'The creator is asking', text: 'They want 0.25 BNB of the held royalty. They have said nothing for two weeks. You are one of five holders with the same amount, and the other four have sealed their ballots. What should yours say?', keys: [['pass', 'Let it pass'], ['object', 'Object']] }),
+  sealed: () => ({ p: .71, voters: 5, head: 'Your ballot is in the crowd', text: 'Five envelopes, all alike. None of them is ever opened, and the count stays shut too. Only one light will be lit.', keys: [['open', 'Open the verdict']] }),
+  verdict: () => ({ p: .85, voters: 5, head: act2.passed ? 'The objection passed' : 'Not enough objected', text: `${act2.object === act2.passed ? '' : act2.object ? 'You objected, but ' : 'You let it pass, but '}${act2.object === act2.passed ? act2.passed ? 'At' : 'Fewer' : act2.passed ? 'at' : 'fewer'} ${act2.passed ? 'least' : 'than'} three of the five objected${act2.passed ? ', so the release waits' : ', so the creator is paid'}. Who they were and how close it was stays sealed.`, keys: [['after', 'What happens to the gold?']] }),
+  after: () => ({ p: act2.passed ? .235 : .375, voters: 5, head: act2.passed ? 'The gold stays put' : 'The creator is paid', text: act2.passed ? 'The release waits one full step. Then the creator may ask again, and your ballot is already there.' : 'One quarter of the royalty is released. Your ballot stays sealed and counts again next time.', keys: [['again', 'Play it again'], ['real', 'Open a real token']] }),
 };
 function rehearse(step) {
   const s = SCENES[act2.step = step](); live.bare = false; live.voters = s.voters; live.red = act2.passed ? 1 : 0; live.p = s.p;
-  put('head', `<h2>${s.head}</h2><p>${s.text}</p>`); put('facts', step === 'ask' ? seals(4, 1) : step === 'after' ? gates(act2.passed ? 0 : 1, i => !act2.passed && !i ? 'Open' : 'Closed') : seals(5)); put('act', s.keys.map(([k, w], i) => `<button class="wide${i && step !== 'ask' ? ' quiet' : ''}" data-play="${k}">${w}</button>`).join('')); put('rules', '<p class="note">This is a rehearsal with a made-up token. Nothing is encrypted or sent. On a real token the ballot is encrypted in your browser with Zama.</p>');
+  put('head', `<h2>${s.head}</h2><p>${s.text}</p>`); put('facts', step === 'ask' ? seals(4, 1) : step === 'after' ? gates(act2.passed ? 0 : 1, i => !act2.passed && !i ? 'Open' : 'Closed') : seals(5)); put('act', s.keys.map(([k, w], i) => `<button class="wide${i && step !== 'ask' ? ' quiet' : ''}" data-play="${k}">${w}</button>`).join('')); put('rules', '<p class="note">This is a rehearsal with a made-up token. Nothing is encrypted or sent. On a real token the ballot is encrypted in your browser with Zama. <a href="#privacy">See what an answer still gives away</a></p>');
 }
 function openRehearsal() {
   turn++; token = state = null; act2 = { step: 'ask', passed: false }; say(''); document.body.classList.add('live', 'play'); $('panel').hidden = false; $('stale').hidden = true; $('tabs').hidden = true; put('facts', ''); document.title = 'Rehearsal, Andromalius'; scrollTo(0, 0); rehearse('ask');
 }
 const PLAY = { pass: () => cast(false), object: () => cast(true), open: () => rehearse('verdict'), after: () => rehearse('after'), again: () => { act2.passed = false; rehearse('ask'); }, real: () => { location.hash = 'check'; } };
 // four coin flips and your answer; three of five is the 60% The Seal asks for
-const cast = objects => { act2.passed = [0, 1, 2, 3].reduce((n) => n + (Math.random() < .5), +objects) >= 3; const red = act2.passed; rehearse('sealed'); act2.passed = red; };
+const cast = objects => { act2.object = objects; act2.passed = [0, 1, 2, 3].reduce((n) => n + (Math.random() < .5), +objects) >= 3; const red = act2.passed; rehearse('sealed'); act2.passed = red; };
 $('act').addEventListener('click', e => { const k = e.target.closest('[data-play]')?.dataset.play; if (k && act2) { PLAY[k](); $('head').querySelector('h2').focus?.(); } });
 
 const notice = m => { if (document.body.classList.contains('live')) say(m, null, false); else { const el = document.querySelector('#check .msg'); el.textContent = m; el.scrollIntoView({ block: 'center' }); } };

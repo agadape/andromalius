@@ -42,7 +42,7 @@ export function rewind({ skin, puppet, SKULL, LEAF, LEAFDOOR, live }) {
   }
   function words() {
     const { points, most, total, unit, name, token, now } = data, age = last(), fast = most < STEP, held = paidBy(points, most), end = paidBy(points, 28);
-    $('.name').textContent = name; $('.moral h3').textContent = fast ? `90% was paid within ${length(Math.max(most, 1 / 1440))}` : age < 28 ? 'This one is still young' : `90% took ${length(most)} to arrive`;
+    $('.name').textContent = name; $('.moral h3').textContent = fast ? `${Math.floor(held / total * 100)}% was paid within ${length(Math.max(most, 1 / 1440))}` : age < 28 ? 'This one is still young' : `90% took ${length(most)} to arrive`;
     $('.moral h3 + p').textContent = fast ? `The Coil would still have held all of that, ${num(held)} ${unit}. To receive it, the creator would have had to stay for four weeks.` : age < 28 ? `It is ${length(age)} old and has paid its creator ${num(total)} ${unit} so far.` : `By day 28 both sides meet at about ${num(end)} ${unit}. A creator who stays gives up only the wait, and the 6% that goes to the makers of Andromalius.`;
     const a = $('.proof'); a.href = `https://bscscan.com/address/${token}`; a.textContent = `${token.slice(0, 6)}…${token.slice(-4)} on BscScan`; $('.read').textContent = `${num(total)} ${unit} paid in total, read on ${new Date(now * 1000).toLocaleDateString('en-GB', { dateStyle: 'medium' })}.`;
     $('tbody').innerHTML = [1, 7, 14, 21, 28, 35].filter(d => d <= age + .01).map(d => `<tr><th scope="row">Day ${d}</th><td>${num(paidBy(points, d))}</td><td>${num(releasedBy(points, d))}</td></tr>`).join(''); $('caption').textContent = `In ${unit}, by the end of each day`;

@@ -2,7 +2,7 @@
 // node s40_look.mjs <outdir> <width> <height> <url> name=js ...
 import { spawn } from 'node:child_process'; import { writeFileSync } from 'node:fs';
 const [out, W, H, url, ...shots] = process.argv.slice(2), port = 9300 + Math.floor(Math.random() * 500), wait = ms => new Promise(r => setTimeout(r, ms));
-const b = spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${out}/edge${port}`, '--hide-scrollbars', '--mute-audio', '--no-first-run', '--enable-unsafe-swiftshader', 'about:blank'], { stdio: 'ignore' });
+const b = spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${out}/edge${port}`, '--hide-scrollbars', '--mute-audio', '--no-first-run', '--enable-unsafe-swiftshader', '--disable-extensions', '--disable-sync', 'about:blank'], { stdio: 'ignore' });
 try {
   let page; for (let i = 0; i < 40 && !page; i++) { await wait(250); page = await fetch(`http://127.0.0.1:${port}/json`).then(r => r.json()).then(l => l.find(x => x.type === 'page')).catch(() => null); }
   const ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise(r => { ws.onopen = r; }); let id = 0; const wants = new Map(), errors = [];
