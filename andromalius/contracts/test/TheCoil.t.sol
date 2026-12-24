@@ -13,6 +13,13 @@ contract PickyCreator {
     receive() external payable { require(accepts, "no"); }
 }
 
+/// Needs about 50,000 gas to take a payment, much more than a usual multisig.
+contract HungryCreator {
+    uint256[2] public log;
+    function ask(TheCoil c) external { c.request(); }
+    receive() external payable { log[0] = block.number; log[1] = msg.value; }
+}
+
 contract GreedyCreator {
     TheCoil public coil;
     uint256 public blocked;
@@ -94,6 +101,38 @@ contract TheCoilTest is SealBase {
         seal.close();
         coil.settle();
         assertEq(creator.balance, 1 ether);
+    }
+
+    /// Found in our own review: the creator completes the quorum with a second wallet and pulls it out after the window.
+    function test_creatorCannotBreakTheQuorumAfterTheWindow() public {
+        for (uint256 i; i < 4; i++) _join(i, CAP, true);
+        _join(4, CAP, false); // the creator's second wallet
+        _skip(7 days);
+        vm.prank(creator);
+        coil.request();
+        vm.warp(seal.round(1).end);
+        vm.prank(h[4]);
+        vm.expectRevert(TheSeal.WindowRunning.selector);
+        seal.leave();
+        assertTrue(_count(), "four of five object");
+        coil.settle();
+        assertEq(creator.balance, 0);
+        assertEq(coil.delays(), 1);
+    }
+
+    /// A stranger applies the verdict with little gas, hoping that only the payment fails.
+    function test_lowGasCannotMakeThePaymentFail() public {
+        HungryCreator hungry = new HungryCreator();
+        coil = _make(address(hungry)); _use(coil.seal()); _royalty(coil, 4 ether);
+        _skip(7 days);
+        hungry.ask(coil);
+        _count();
+        uint256 snap = vm.snapshotState(); uint256 worked;
+        for (uint256 g = 30_000; g < 400_000; g += 2_500) {
+            try coil.settle{gas: g}() { assertEq(address(hungry).balance, 1 ether); worked++; } catch {}
+            vm.revertToState(snap);
+        }
+        assertGt(worked, 0);
     }
 
     function test_objectionWaitsAFullStep() public {

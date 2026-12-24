@@ -1,6 +1,6 @@
 // Reads and writes. No keys, no server: the page talks to a public BSC node and to the visitor's own wallet.
 import { createPublicClient, createWalletClient, custom, fallback, http, parseAbi, keccak256, getAddress, isAddress, BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from 'viem';
-import { CHAIN, RPC, COIL_TEMPLATE, FIRST_COIL, TOKEN_TEMPLATES, FORWARD_CODE, FORWARD_BEACON } from './config.js';
+import { CHAIN, RPC, COIL_TEMPLATE, GAP_COIL, FIRST_COIL, TOKEN_TEMPLATES, FORWARD_CODE, FORWARD_BEACON } from './config.js';
 
 export const pub = createPublicClient({ chain: CHAIN, transport: fallback(RPC.map(u => http(u, { timeout: 12000, retryCount: 2 }))), pollingInterval: 1500, batch: { multicall: true } });
 const UNIT = 10n ** 18n, BEACON_SLOT = '0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50';
@@ -36,9 +36,10 @@ export async function inspect(input) {
   if (!coil) throw new Error('incomplete answer');
   const [ccode, bound, seal] = await Promise.all([pub.getCode({ address: coil }), maybe(read(coil, COIL, 'taxVaultToken')), maybe(read(coil, COIL, 'seal'))]);
   if (ccode?.toLowerCase() === clone(FIRST_COIL) && bound === token) return { ok: false, why: 'first', ...base };
-  if (ccode?.toLowerCase() !== clone(COIL_TEMPLATE) || bound !== token) return { ok: false, why: 'other', ...base };
+  const gap = ccode?.toLowerCase() === clone(GAP_COIL);
+  if (!gap && ccode?.toLowerCase() !== clone(COIL_TEMPLATE) || bound !== token) return { ok: false, why: 'other', ...base };
   if (!seal) throw new Error('incomplete answer');
-  return { ok: true, coil, seal, supply: supply / UNIT, holderShare: Number(holderShare), ...base };
+  return { ok: true, gap, coil, seal, supply: supply / UNIT, holderShare: Number(holderShare), ...base };
 }
 
 /** Current state of the vault, its sealed ballots, the latest release and, when a wallet is connected, that wallet's part in it. */

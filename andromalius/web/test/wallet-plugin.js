@@ -8,7 +8,7 @@ import { RPC } from '../src/config.js';
 
 const env = Object.fromEntries(fs.readFileSync('../../spikes/.env', 'utf8').split(/\r?\n/).filter(l => l.includes('=')).map(l => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).trim()]));
 const W = ['TEST_PRIVATE_KEY', 'VOTER2_KEY', 'VOTER3_KEY', 'VOTER4_KEY', 'VOTER5_KEY'].map(k => createWalletClient({ account: privateKeyToAccount(env[k]), chain: bscTestnet, transport: http(RPC[0], { retryCount: 4 }) }));
-const ALLOWED = ['0x4977f6bCfcE997a29e69738C74B61C80B9abD46b', '0xb7A1F6Ae46739B870326EcbEdEc67aA80c2ea27b', '0x085042B7110743136534F77b13C710CFEd3E9bE8', '0xC0d18e4D811bd4cbd2AADBb1e3e9CA00BF590450', '0x6d74Add17f827011D4350482E2a05eCFF9F589e6', '0x033608162cb02dDCa00B8e750e0C4eC1547b2218'] // each token with its vault and its Seal
+const ALLOWED = ['0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F', '0x52182141685E2C6260f78f2Ae7d1E4C4C532a98B', '0xe4d24A2E48E0d7122FFd7c97ce7F7F374eD73De0', '0x40d5A414C532ffE88B3F8Df6248EbE36a5535660', '0x73a74c3CdCF25FFA80B18CD2E8bA35Ed8EdF9De1', '0xE5f94938790FdCF6856bb8098737927d8754C353', '0x4977f6bCfcE997a29e69738C74B61C80B9abD46b', '0xb7A1F6Ae46739B870326EcbEdEc67aA80c2ea27b', '0x085042B7110743136534F77b13C710CFEd3E9bE8', '0xC0d18e4D811bd4cbd2AADBb1e3e9CA00BF590450', '0x6d74Add17f827011D4350482E2a05eCFF9F589e6', '0x033608162cb02dDCa00B8e750e0C4eC1547b2218'] // each token with its vault and its Seal
  .map(a => a.toLowerCase());
 const PASS = ['eth_estimateGas', 'eth_gasPrice', 'eth_getTransactionCount', 'eth_blockNumber', 'eth_call', 'eth_getBlockByNumber', 'eth_maxPriorityFeePerGas', 'eth_feeHistory'];
 

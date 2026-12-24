@@ -168,7 +168,7 @@ function draw() {
   if (busy && phase() === 'decided') verdictUntil = Date.now() + 12000; // long enough to see it
   const s = state, f = phase(), [a, b] = HEAD[f](), opened = Math.min(4, Math.floor((now() - s.start) / s.stepTime));
   live.bare = false; live.p = scene(f); live.voters = s.voters; live.red = s.round?.state === ROUND.Objected ? 1 : 0;
-  put('head', `<h2>${a}</h2><p>${b}</p>${label(token)}`);
+  put('head', `<h2>${a}</h2><p>${b}</p>${label(token)}${token.gap ? '<p class="note">This vault runs our contracts of 23 December, which have a known bug: a creator can avoid the count. You can still use it and take your tokens back. Newer tokens are not affected.</p>' : ''}`);
   put('facts', `<dl><div class="held"><dt>Held now</dt><dd>${bnb(s.balance)}</dd></div><div><dt>${s.abandoned ? 'Parts shared' : 'Paid to the creator'}</dt><dd>${s.abandoned ? `${10 - s.dripsLeft} of 10` : bnb(s.paid)}</dd></div></dl>
     ${s.abandoned ? `<div class="parts" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < 10 - s.dripsLeft ? ' class="gone"' : ''}></i>`).join('')}</div>` : gates(opened, i => i < opened ? 'Open' : i === opened ? `in ${left(s.start + (i + 1) * s.stepTime)}` : 'Closed')}
     ${token.holderShare ? '' : '<p class="msg">Warning: this token has no holder share. If the creator disappears, the royalty cannot reach the holders.</p>'}`);

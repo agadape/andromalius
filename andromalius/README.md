@@ -1,65 +1,35 @@
-# Andromalius
+# Andromalius: developer notes
 
-**The 72nd seal. Creators get paid for staying.**
+What it is, why it exists and how it earns: see the [main README](../README.md). Limits: [PRIVACY.md](PRIVACY.md). Our review: [SECURITY.md](SECURITY.md).
 
-On Four.meme, a tax token pays its creator from every trade, starting on day one. Andromalius holds that royalty from launch and releases it in four steps. Holders lock tokens once with a sealed ballot. It counts before every release, and nobody can see how much objection is waiting, not even the creator. If the creator disappears, the held royalty goes to all holders.
-
-It holds money before it can be taken. It does not recover stolen money, and it does not stop a creator from selling their own tokens.
-
-> Status: the contracts described here (version 2) run on BSC testnet. So does the website in this folder, published at [andromalius.vercel.app](https://andromalius.vercel.app) on 23 December 2026. Not audited.
-
-## Why
-
-We looked at 1,104 graduated Four.meme tax tokens on 22 December 2026. The sample favours larger tokens.
-
-- 794 of the 825 creator-paying tokens older than 30 days had no trades in the last 24 hours.
-- Among the 435 tokens whose payout could be read, the median creator had already received 4.35 BNB.
-
-Most tokens are over quickly. In a small random sample of 13, trading had practically ended within a week for 9. The royalty had already been paid out by then.
-
-## How it works
-
-1. The creator launches a tax token on OpenFour with **The Coil** as royalty receiver. It cannot be added later.
-2. Royalty collects in The Coil. A quarter unlocks after each step.
-3. Holders lock tokens in **The Seal** with an encrypted ballot: object or not. They do this once, at any time. They can seal the ballot again or leave whenever no release is being decided. Sealing again works during a release too.
-4. The creator asks for the unlocked part. That starts a window, and the ballots in place at its end are counted.
-5. Only one bit is opened: did the objection pass?
-   - Too few tokens locked, or no objection: the creator is paid.
-   - Objection passed: the release waits a full step. After two delays in a row, the next request is paid without a count.
-6. If the creator is silent for too long, anyone can share the held royalty with all holders, one tenth at a time.
-
-| Rule | Value |
-| --- | --- |
-| One wallet counts for | at most 1% of supply, it may lock more |
-| Tokens needed for a count | 5% of supply |
-| Objection passes at | 60% of the counted tokens |
-| Questions a creator can ask | one per step |
-| Steps | 4 |
-| Delays in a row | at most 2 |
-| Shares after the creator disappears | 10 parts |
-
-Holder rewards that the token pays for locked tokens go to the people who locked them.
-
-Step, window and absence times are set at launch and cannot be changed.
-
-## What is private
-
-| Public | Sealed |
-| --- | --- |
-| Wallets, locked amounts, and when someone joins, seals again or leaves | Each ballot, and whether it changed |
-| Total locked and number of holders | How many tokens object, before, during and after a release |
-| Whether the objection passed | How close the result was |
-| Every royalty payment | |
-
-Read [PRIVACY.md](PRIVACY.md) for what can still be guessed.
+> Version 2.1 was deployed on 24 December 2026. It closes a gap that let a creator be paid without a count ([SECURITY.md, F1](SECURITY.md)). Version 2, from 23 December, still has that gap.
 
 ## Contracts
 
-- [`TheCoil.sol`](contracts/src/TheCoil.sol): royalty vault, used as a template by OpenFour's ForwardVault.
-- [`TheSeal.sol`](contracts/src/TheSeal.sol): standing sealed ballots on [Zama FHEVM](https://docs.zama.org). Every vault gets its own copy.
+- [`TheCoil.sol`](contracts/src/TheCoil.sol): royalty vault, used as a template by OpenFour's ForwardVault. Steps, requests, payments, and sharing after a creator disappears.
+- [`TheSeal.sol`](contracts/src/TheSeal.sol): locked tokens and standing sealed ballots on [Zama FHEVM](https://docs.zama.org). Every vault gets its own copy.
 - [`archive/v1`](contracts/archive/v1): the first version, used by BRASS.
 
-ForwardVault sends 6% of the royalty to the template author. That is how the project earns. There is no other fee.
+What a creator sets at launch, and cannot change later:
+
+| Setting | Meaning | Limits |
+| --- | --- | --- |
+| `creator` | Receives the released royalty | Not zero |
+| `voteTime` | Seconds between a request and the count | At least the minimum of the template, at most 30 days |
+| `stepTime` | Seconds between the four steps | At least `voteTime`, at most 365 days |
+| `absentTime` | Seconds of silence before the royalty goes to all holders | At least `stepTime`, at most 365 days |
+
+The token has to be paired with BNB. Sharing with holders needs a holder share above zero in the token's tax settings.
+
+One release, call by call:
+
+| Call | Who | Effect |
+| --- | --- | --- |
+| `TheSeal.join` | Holder | Locks tokens with an encrypted ballot |
+| `TheCoil.request` | Creator | Asks for the unlocked part and opens the window |
+| `TheSeal.close` | Anyone, after the window | Compares the sealed total and marks the answer for opening |
+| `TheSeal.finalize` | Anyone | Posts the answer with Zama's signatures |
+| `TheCoil.settle` | Anyone | Pays, or waits a step |
 
 ## Website
 
@@ -87,7 +57,8 @@ forge test
 
 ## Evidence
 
-- 54 contract tests, including fake results, borrowed tokens, dust questions, an encryption outage and random stories checked against a plain copy of the rules. Seven faults put in on purpose were all caught.
+- 59 contract tests, including fake results, borrowed tokens, dust questions, an encryption outage and random stories checked against a plain copy of the rules. Twelve faults put in on purpose were all caught.
+- Version 2.1 on BSC testnet, 24 December 2026, with real Zama decryption: five of our wallets sealed once. [The first release was delayed](https://testnet.bscscan.com/tx/0x8036c8c118d4c230e466e092839ca60103dff913ef531d5260535420b64153fc), and the creator's wallet could not leave before the count. Two wallets sealed again and [the next release was paid](https://testnet.bscscan.com/tx/0xc1023eda3445f8b0e6e0fa75772ea7d75b1f9d7fbafba11a56697b5b30ba4f5d).
 - Version 2 on BSC testnet with real Zama decryption: five wallets sealed once. [The first release was delayed](https://testnet.bscscan.com/tx/0x6f2223a7ac3c6c72383f0fbc65b1fe58296867bbbbe5d8b005c2a14ad253e478), one ballot changed, and [the second release was paid](https://testnet.bscscan.com/tx/0xed01226c03233087a02c37311c9f9183c7d354660ae228485b93f43173cee802) without anybody voting again. All five wallets belong to us.
 - Version 2 through the buttons of the website, on 23 December 2026 with test wallets in place of a browser extension: five wallets sealed once, [the first release was delayed](https://testnet.bscscan.com/tx/0x446d63cc6fe89917b0cf728dbe2a9af4c8551009a76b25c1badafa8d749dc112), two wallets sealed again, one of them with a new answer, and [the second release was paid](https://testnet.bscscan.com/tx/0xaee1d8a054a5c0db38baa4b700c5d852eea95c85693061bbb7a05980375af280). Collecting rewards and taking tokens back worked too.
 - Version 1: a full round on BSC testnet with real Zama decryption: three wallets locked tokens and voted, [only the verdict was opened](https://testnet.bscscan.com/tx/0x69d2d8491d63eddcf269f75d926202951e337c0db326813e546176e5fc2f4cb3), and [the creator was paid](https://testnet.bscscan.com/tx/0x4508d1fa0266b37b90a9a29df002e49c3dcf82391e1258a54eebdda65d424ab5). All three wallets belong to us.
@@ -98,10 +69,18 @@ forge test
 
 | Contract | Address |
 | --- | --- |
+| **The Seal, template (version 2.1)** | [0xF7b78D35f4E2E808F499f1A4dBFF0E8c53C7c2cA](https://testnet.bscscan.com/address/0xF7b78D35f4E2E808F499f1A4dBFF0E8c53C7c2cA) |
+| **The Coil, template (version 2.1)** | [0xFa9FE8e07E8A40F60649fC867F260b847eC10702](https://testnet.bscscan.com/address/0xFa9FE8e07E8A40F60649fC867F260b847eC10702) |
+| **Demo token, Silver Serpent (SILVER)**, 7-day steps | [0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F](https://testnet.bscscan.com/address/0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F) |
+| The Coil of SILVER | [0x52182141685E2C6260f78f2Ae7d1E4C4C532a98B](https://testnet.bscscan.com/address/0x52182141685E2C6260f78f2Ae7d1E4C4C532a98B) |
+| The Seal of SILVER | [0xe4d24A2E48E0d7122FFd7c97ce7F7F374eD73De0](https://testnet.bscscan.com/address/0xe4d24A2E48E0d7122FFd7c97ce7F7F374eD73De0) |
+| **Test token, Quick Serpent (QUICK)**, 2-minute steps | [0x40d5A414C532ffE88B3F8Df6248EbE36a5535660](https://testnet.bscscan.com/address/0x40d5A414C532ffE88B3F8Df6248EbE36a5535660) |
+| The Coil of QUICK | [0x73a74c3CdCF25FFA80B18CD2E8bA35Ed8EdF9De1](https://testnet.bscscan.com/address/0x73a74c3CdCF25FFA80B18CD2E8bA35Ed8EdF9De1) |
+| The Seal of QUICK | [0xE5f94938790FdCF6856bb8098737927d8754C353](https://testnet.bscscan.com/address/0xE5f94938790FdCF6856bb8098737927d8754C353) |
 | The Seal, template (version 2) | [0x5957788064b0C9C70660A7674C48b7EF028c47e9](https://testnet.bscscan.com/address/0x5957788064b0C9C70660A7674C48b7EF028c47e9) |
 | The Coil, template (version 2) | [0xF11E5B71E01bE99A0E6535EbDd3118E49B90ff50](https://testnet.bscscan.com/address/0xF11E5B71E01bE99A0E6535EbDd3118E49B90ff50) |
 | Test token of version 2, 2-minute steps | [0xC0d18e4D811bd4cbd2AADBb1e3e9CA00BF590450](https://testnet.bscscan.com/address/0xC0d18e4D811bd4cbd2AADBb1e3e9CA00BF590450) |
-| Demo token, Copper Serpent (COPPER) | [0x4977f6bCfcE997a29e69738C74B61C80B9abD46b](https://testnet.bscscan.com/address/0x4977f6bCfcE997a29e69738C74B61C80B9abD46b) |
+| Earlier demo token, Copper Serpent (COPPER), version 2 | [0x4977f6bCfcE997a29e69738C74B61C80B9abD46b](https://testnet.bscscan.com/address/0x4977f6bCfcE997a29e69738C74B61C80B9abD46b) |
 | The Coil of COPPER | [0xb7A1F6Ae46739B870326EcbEdEc67aA80c2ea27b](https://testnet.bscscan.com/address/0xb7A1F6Ae46739B870326EcbEdEc67aA80c2ea27b) |
 | The Seal of COPPER | [0x085042B7110743136534F77b13C710CFEd3E9bE8](https://testnet.bscscan.com/address/0x085042B7110743136534F77b13C710CFEd3E9bE8) |
 | The Seal (version 1) | [0x5D5E8E60087c78a09e6Ffac97E07328DAb3Fe4Ef](https://testnet.bscscan.com/address/0x5D5E8E60087c78a09e6Ffac97E07328DAb3Fe4Ef) |
@@ -112,12 +91,4 @@ forge test
 | A token that pays its creator directly, for comparison | [0x3446FBE4fB5A8D71Dd79e8A4665A117B6A155750](https://testnet.bscscan.com/address/0x3446FBE4fB5A8D71Dd79e8A4665A117B6A155750) |
 | The Coil of the fast test token | [0x00e2994Eec2Fec80C3bBD0C885f4BB80c0887EbC](https://testnet.bscscan.com/address/0x00e2994Eec2Fec80C3bBD0C885f4BB80c0887EbC) |
 
-COPPER was [launched](https://testnet.bscscan.com/tx/0x99da1baa18baa220c0d6d9528754ecf302bbb69bafe49db0b5adf5678bd8cc69) on 23 December 2026 with 7-day steps, a 1-hour window and a 60-day limit for a silent creator. Its first release can be asked for on 30 December. Five of our test wallets have sealed ballots in it. BRASS was [launched](https://testnet.bscscan.com/tx/0x1e5c5f7c3efd9912b4c73619e2b7f054ab427e3e51bf55c45708b7a6689c853b) on 23 December 2026 with 7-day steps, 1-hour votes and a 60-day limit for a silent creator. Its first release can be asked for on 30 December. The fast test token has 10-minute steps and 2-minute votes. All tokens were launched on our own copy of OpenFour, made with their [fork kit](https://github.com/four-meme-community/openfour-docs), because the official testnet only accepts launches signed by the Four.meme API. The other addresses are in [openfour-testnet.json](openfour-testnet.json). This template allows votes as short as one minute, for demos only.
-
-## Built on
-
-- [OpenFour](https://github.com/four-meme-community/openfour-docs): launch contracts and the vault base class (MIT, copied without changes).
-- Zama FHEVM: encryption and decryption.
-- [nobody-moves](https://github.com/chotimontheway/nobody-moves) already combined locked tokens with a sealed Zama ballot. [openfour-agentid-vault](https://github.com/boowenchen/openfour-agentid-vault) already released royalty in steps. New here are standing sealed ballots that wait for the creator and decide each royalty release.
-
-MIT licence.
+SILVER was [launched](https://testnet.bscscan.com/tx/0x4f6fb85d3512413a4dc4bce18a7a7910588bbb43fbc8d21c112038660fc6866a) on 24 December 2026 with 7-day steps, a 1-hour window and a 60-day limit for a silent creator. Its first release can be asked for on 31 December. Five of our test wallets have sealed ballots in it. QUICK was [launched](https://testnet.bscscan.com/tx/0x1edcd6290a7031d4923c0f3e52a076b2ec2f7eeb0d1e6aadcadbe9960c24c12d) the same day. COPPER was [launched](https://testnet.bscscan.com/tx/0x99da1baa18baa220c0d6d9528754ecf302bbb69bafe49db0b5adf5678bd8cc69) on 23 December 2026 with 7-day steps, a 1-hour window and a 60-day limit for a silent creator. Its first release can be asked for on 30 December. Five of our test wallets have sealed ballots in it. BRASS was [launched](https://testnet.bscscan.com/tx/0x1e5c5f7c3efd9912b4c73619e2b7f054ab427e3e51bf55c45708b7a6689c853b) on 23 December 2026 with 7-day steps, 1-hour votes and a 60-day limit for a silent creator. Its first release can be asked for on 30 December. The fast test token has 10-minute steps and 2-minute votes. All tokens were launched on our own copy of OpenFour, made with their [fork kit](https://github.com/four-meme-community/openfour-docs), because the official testnet only accepts launches signed by the Four.meme API. The other addresses are in [openfour-testnet.json](openfour-testnet.json). This template allows votes as short as one minute, for demos only.

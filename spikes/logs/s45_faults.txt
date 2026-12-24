@@ -1,0 +1,13 @@
+CAUGHT leave after the window | test_creatorCannotBreakTheQuorumAfterTheWindow, test_outageDuringACountHoldsTokensThreeDaysAtMost
+CAUGHT join after the window | test_borrowedTokensCannotDecide
+CAUGHT no 1% cap | test_oneWalletCountsForOnePercentAtMost
+CAUGHT no quorum | test_belowQuorumOpensNothing, test_burnsDoNotWeakenTheRule, test_oneWalletCountsForOnePercentAtMost
+CAUGHT no signature check | test_fakeOrOldAnswerRejected
+CAUGHT ghost ballots counted | test_outageNeverHoldsTokensAndNoGhostBallot
+CAUGHT old ballot stays | test_fakeOrOldAnswerRejected, test_joinAndSealAgainWhileTheWindowRuns, test_oneBallotCountsInEveryRelease
+CAUGHT wrong bar | test_leavingTakesTheBallotAlong
+CAUGHT ask without limit | test_objectionWaitsAFullStep, test_oneQuestionPerStep
+CAUGHT block forever | test_cannotBeBlockedForever, test_creatorCannotBreakTheQuorumAfterTheWindow, test_objectionWaitsAFullStep
+CAUGHT failed payment counted as paid | test_refusedPaymentDoesNotLock
+CAUGHT share during a vote | test_noSharingDuringAVote
+12 of 12

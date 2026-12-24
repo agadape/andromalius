@@ -4,10 +4,11 @@ import { bscTestnet } from 'viem/chains';
 export const CHAIN = bscTestnet;
 export const RPC = ['https://bsc-testnet-rpc.publicnode.com', 'https://data-seed-prebsc-1-s1.bnbchain.org:8545'];
 export const EXPLORER = 'https://testnet.bscscan.com';
-export const DEMO = '0x4977f6bCfcE997a29e69738C74B61C80B9abD46b'; // Copper Serpent
-export const QUICK = '0xC0d18e4D811bd4cbd2AADBb1e3e9CA00BF590450'; // Standing Test, one step lasts two minutes
+export const DEMO = '0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F'; // Silver Serpent
+export const QUICK = '0x40d5A414C532ffE88B3F8Df6248EbE36a5535660'; // Quick Serpent, one step lasts two minutes
 export const DIRECT = '0x3446FBE4fB5A8D71Dd79e8A4665A117B6A155750'; // same launch contracts, no vault
-export const COIL_TEMPLATE = '0xF11E5B71E01bE99A0E6535EbDd3118E49B90ff50'; // it makes one copy of The Seal per vault
+export const COIL_TEMPLATE = '0xFa9FE8e07E8A40F60649fC867F260b847eC10702'; // it makes one copy of The Seal per vault
+export const GAP_COIL = '0xF11E5B71E01bE99A0E6535EbDd3118E49B90ff50'; // same calls, but a creator can avoid the count, see SECURITY.md F1
 export const FIRST_COIL = '0x590b236A547AE644FEe7152425134F1267F6a206'; // version 1, other voting rules
 // Our own copy of OpenFour, see openfour-testnet.json
 export const TOKEN_TEMPLATES = ['0x2e2ffb402ecc90a83392e345eb004affdc5e755c'];

@@ -21,9 +21,9 @@ The ballot is encrypted in the browser. The contract adds ballots without openin
 | Creator | To ask while few people are locked in | Holders can still join until the window ends | They have to notice in time |
 | Creator | To outvote holders | One wallet counts for 1% at most | Many wallets get around it |
 | Buyer of votes | Proof of a ballot | A ballot can be sealed again later, and both look the same | The buyer can sit next to the voter |
-| Borrower | To decide with borrowed tokens | No leaving during the window, no joining after it | Holding real tokens for the whole window |
+| Borrower | To decide with borrowed tokens | No leaving from the request until the count, no joining after the window | Holding real tokens for the whole window |
 | Anyone | To post a false answer | The contract checks Zama's signatures for that exact count | |
-| Zama is down | | Leaving works without it. A stuck release counts as no objection after 3 days | Holders lose that one count |
+| Zama is down | | Leaving works without it, at the latest three days after a stuck count. A stuck release counts as no objection after 3 days | Holders lose that one count |
 
 ## Why one answer never proves one ballot
 
@@ -80,14 +80,14 @@ The contract cannot tell whether two wallets belong to one person, so this is a 
 - **Many wallets:** whoever holds enough tokens in enough wallets can delay a release. They gain nothing from the vault, and only two delays in a row are possible.
 - **The creator can vote too,** also from many wallets. A creator with a large share can defeat an objection.
 - **Low interest pays the creator.** If the locked tokens count for less than 5% of supply, the release goes through. Of 34 real tokens we read, 13 could have reached that if every holder took part. Among those with 100 holders or more it was 9 of 10.
-- **Locked tokens cannot be sold** until you take them out. That is possible at any time except during a release window.
+- **Locked tokens cannot be sold** until you take them out. That is possible at any time except from a request until its count. Anyone can count once the window has ended.
 - **Holder sharing needs a holder share above zero** in the token's tax settings at launch. Without it, the royalty waits for the creator.
 - **Late buyers** can earn part of what is shared after a creator disappears. Paying out in ten parts reduces this.
-- **If Zama does not answer for 3 days,** the release counts as no objection.
+- **If nobody opens the verdict within 3 days,** the release counts as no objection. That can happen because Zama does not answer, or because no holder does it. Anyone can.
 - **Only BNB pairs** are supported.
 - **No upgrades and no admin in our contracts.** A bug cannot be fixed for tokens already launched.
 - **OpenFour can upgrade its ForwardVault,** the contract that passes the royalty to The Coil. Whoever controls that upgrade could redirect royalty that has not arrived yet. The website checks which upgrade source is used, not every future version.
-- **Not audited.**
+- **Not audited.** Our own review is in [SECURITY.md](SECURITY.md). It found a bug that tokens launched on 23 December 2026 still have.
 
 ## Misuse
 

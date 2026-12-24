@@ -1,0 +1,10 @@
+token 0x40d5A414C532ffE88B3F8Df6248EbE36a5535660 coil 0x73a74c3CdCF25FFA80B18CD2E8bA35Ed8EdF9De1 seal 0xE5f94938790FdCF6856bb8098737927d8754C353
+OK   royalty arrives 0xf2029bbffc6f3802f1e52a9fa95297eb3573097f5f98bc8fb4787eedd926c699
+OK   creator asks 0x253d5d81afc4fa6315ecb5f0d30c4991f21474e45e6d9ce2dac35a68a7c694af
+leaving while the window runs: WindowRunning
+leaving after the window, before the count: WindowRunning
+OK   count 0xcd77c14a601cdfa1d589bbbae93b9dbd0f7117c600a6572497ab66b975e28ac6
+OK   signed answer 0x41556e161d6158fbe2fc78ad969362c746645028f8d4b94241359e9263d97e83
+OK   settle 0x8036c8c118d4c230e466e092839ca60103dff913ef531d5260535420b64153fc
+round 1n objected true | delays 1 paid 0 held 0.0020846
+leaving after the count: ACCEPTED

@@ -149,11 +149,14 @@ contract TheSeal is ReentrancyGuard {
         emit SealedAgain(msg.sender);
     }
 
-    /// @notice Returns all tokens and takes the ballot out of the count. Possible at any time except while a
-    ///         release is being decided. Works even when the encryption service is down.
+    /// @notice Returns all tokens and takes the ballot out of the count. Possible at any time except from a request
+    ///         until its count. Anyone can count once the window has ended. Works even when the encryption service is
+    ///         down: if nobody manages to count, leaving opens again `ANSWER_TIME` after the window.
+    /// @dev Leaving between the end and the count would let a creator complete the quorum with a wallet of their own,
+    ///      take it out when nobody can join any more, and be paid without a count.
     function leave() external nonReentrant {
         Round storage r = _rounds[roundCount];
-        if (r.state == State.Open && block.timestamp < r.end) revert WindowRunning();
+        if (r.state == State.Open && block.timestamp < r.end + ANSWER_TIME) revert WindowRunning();
         Seat memory s = _seats[msg.sender];
         if (s.locked == 0) revert NotJoined();
 

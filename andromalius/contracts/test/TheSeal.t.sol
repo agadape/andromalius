@@ -177,6 +177,22 @@ contract TheSealTest is SealBase {
 
     // --- Attempts to cheat ---
 
+    /// Whatever stands when the window ends is what gets counted, even if everybody tries to move afterwards.
+    function testFuzz_whatStandsAtTheEndIsCounted(uint8 seats, uint8 ballots, uint8 movers, uint32 late) public {
+        uint256 n = bound(seats, 1, 7);
+        for (uint256 i; i < n; i++) _join(i, CAP, ballots >> i & 1 == 1);
+        seal.open(1 hours);
+        vm.warp(uint256(seal.round(1).end) + bound(late, 0, 3 days - 1));
+        for (uint256 i; i < n; i++) if (movers >> i & 1 == 1) { vm.expectRevert(TheSeal.WindowRunning.selector); _leaveRaw(i); }
+        (externalEbool b, bytes memory p) = encryptBool(false, h[7], address(seal));
+        vm.expectRevert(TheSeal.CloseFirst.selector); vm.prank(h[7]); seal.join(CAP, b, p);
+        seal.close();
+        assertEq(seal.round(1).counted, n * CAP); assertEq(seal.round(1).voters, n);
+        uint256 against; for (uint256 i; i < n; i++) if (ballots >> i & 1 == 1) against++;
+        if (n >= 5) assertEq(_finalize(), against * 10 >= n * 6);
+        _leave(0); // free again as soon as it is counted
+    }
+
     function test_onlyTheVaultAsks() public {
         vm.prank(h[0]);
         vm.expectRevert(TheSeal.NotVault.selector);
@@ -281,6 +297,32 @@ contract TheSealTest is SealBase {
         vm.expectRevert(TheSeal.RemoveFirst.selector); seal.close();
         seal.removeLeft(10);
         assertFalse(_count(), "200 of 500, the ballot that left is gone");
+    }
+
+    function test_outageDuringACountHoldsTokensThreeDaysAtMost() public {
+        _five(3);
+        seal.open(1 hours);
+        uint256 end = seal.round(1).end;
+        _down();
+        vm.warp(end);
+        vm.expectRevert(); seal.close();
+        vm.warp(end + 3 days - 1);
+        vm.expectRevert(TheSeal.WindowRunning.selector); _leaveRaw(0);
+        vm.warp(end + 3 days);
+        _leave(0);
+        assertEq(token.balanceOf(h[0]), 1000e18);
+    }
+
+    /// Too little gas may make a call fail, but never leave a ballot behind.
+    function test_lowGasCannotLeaveABallotBehind() public {
+        _five(3);
+        uint256 snap = vm.snapshotState(); uint256 worked;
+        for (uint256 g = 60_000; g < 1_500_000; g += 10_000) {
+            vm.prank(h[0]);
+            try seal.leave{gas: g}() { assertEq(seal.waitingRemovals(), 0); worked++; } catch {}
+            vm.revertToState(snap);
+        }
+        assertGt(worked, 0);
     }
 
     function test_outageCannotFreezeARelease() public {

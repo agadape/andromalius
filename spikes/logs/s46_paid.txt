@@ -1,0 +1,9 @@
+token 0x40d5A414C532ffE88B3F8Df6248EbE36a5535660 coil 0x73a74c3CdCF25FFA80B18CD2E8bA35Ed8EdF9De1 seal 0xE5f94938790FdCF6856bb8098737927d8754C353
+OK   seal again 5 0xeaa373ab919a0d27db7f5ebb8d1317ee31062fa6819eca467e9d246884a270dc
+OK   seal again 4 0x2ac0c7b0daf829c6abcb10af32885faf499fc362a29f36dbf9a73afc000f919f
+OK   creator asks 0x3e43b6d5605ea193c65502b9073859db6f81236da068e04ca969a0f80d656f24
+leaving while the window runs: WindowRunning
+OK   count 0x64c0fced7dd4d9119fe38f2bec64f4167c97d3f3c1dbe277bb32985ad9051dff
+OK   signed answer 0x86b0ecd9d263c164c77ba98cacf2935719902079bb00edaf087ff48734730b0f
+OK   settle 0xc1023eda3445f8b0e6e0fa75772ea7d75b1f9d7fbafba11a56697b5b30ba4f5d
+round 2n objected false | delays 0 paid 0.00156345 held 0.00052115
