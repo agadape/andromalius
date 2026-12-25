@@ -4,6 +4,8 @@ import { outcomes } from '../src/past.js';
 import { calendar } from '../src/calendar.js';
 import { need, proven, guess } from '../src/odds.js';
 import { helpers } from '../src/chain.js';
+import { POST } from '../api/guest.js';
+import { give, PER_HOUR } from '../api/_purse.js';
 
 const R = 3, O = 4, run = (states, now = {}) => outcomes(states.map((state, i) => ({ id: i + 1, state, closedAt: 9, end: 8 })), { last: states.length, pending: 0n, delays: 0, ...now }).map(r => r.what).reverse().join(' ');
 test('how much one answer helps a guess, tried on every possible vote', () => {
@@ -47,4 +49,15 @@ test('what an answer proves: the formula against every possible vote', () => {
     assert.equal(proven(n, owned), best, `${n} wallets, ${owned} of the creator`);
     assert.equal(proven(n, owned) > 0, owned >= helpers(BigInt(n), 1n, 1n), 'the token page says the same');
   }
+});
+
+// The gift of test BNB: everything that is refused before the chain is asked.
+const post = (body, origin = 'https://site.test') => POST(new Request('https://site.test/api/guest', { method: 'POST', body, headers: { host: 'site.test', ...(origin ? { origin } : {}) } })).then(async r => [r.status, (await r.json()).error]);
+const someone = '0x000000000000000000000000000000000000dEaD';
+test('the gift answers this site only', async () => { assert.deepEqual(await post('{}', 'https://other.test'), [403, 'origin']); assert.deepEqual(await post('{}', ''), [403, 'origin']); });
+test('the gift wants an address', async () => { for (const b of ['', 'null', '[]', '{}', '{"address":1}', '{"address":"0x12"}', 'x'.repeat(999)]) assert.deepEqual(await post(b), [400, 'address'], b.slice(0, 20)); });
+test('without a key there is no gift', async () => assert.deepEqual(await post(JSON.stringify({ address: someone })), [503, 'closed']));
+test('one connection gets six gifts an hour', async () => {
+  const account = { address: someone }, rpc = 'http://127.0.0.1:1', at = now => give({ address: someone, ip: 'a', account, rpc, now, tries: 0 }).then(r => r[0]), all = await Promise.all(Array.from({ length: PER_HOUR + 1 }, () => at(1)));
+  assert.deepEqual(all, [...Array(PER_HOUR).fill(503), 429]); assert.equal((await give({ address: someone, ip: 'b', account, rpc, now: 1, tries: 0 }))[0], 503); assert.equal(await at(3600e3 + 2), 503);
 });

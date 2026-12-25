@@ -9,6 +9,7 @@ import { bscTestnet } from 'viem/chains';
 import * as config from '../src/config.js';
 import base from '../vite.config.js';
 import { walletPlugin } from './wallet-plugin.js';
+import { give } from '../api/_purse.js';
 
 const PORT = 8548, url = `http://127.0.0.1:${PORT}`, chain = bscTestnet, transport = http(url, { timeout: 90000 });
 const anvil = spawn('anvil', ['--fork-url', config.RPC[0], '--chain-id', '97', '--port', String(PORT), '--block-time', '2', '--retries', '8', '--silent'], { stdio: 'inherit' });
@@ -29,7 +30,9 @@ for (const t of [config.DEMO, config.QUICK]) await done(await as.writeContract({
 const local = { name: 'local-copy', enforce: 'pre', transform: (code, id) => id.replaceAll('\\', '/').endsWith('/src/config.js') ? code.replace(/export const RPC = .*/, `export const RPC = ['${url}'];`).replace(/export const HANDOUT = '.*?'/, `export const HANDOUT = '${handout}'`) : null };
 // The copy fetches what it does not know one by one, and all 256 vaults would take minutes. So only here the list looks at the 12 newest.
 const NEWEST = 'length: made - 1 }', newest = { name: 'newest-vaults', enforce: 'pre', transform: (code, id) => { if (!id.replaceAll('\\', '/').endsWith('/src/chain.js')) return null; if (!code.includes(NEWEST)) throw new Error('the list changed, look at test/fork.mjs'); return code.replace(NEWEST, 'length: Math.min(made - 1, 12) }'); } };
-const server = await createServer({ ...base, configFile: false, cacheDir: 'node_modules/.vite-fork', server: { ...base.server, port: 5224, strictPort: true, host: '127.0.0.1' }, plugins: [local, newest, walletPlugin(accounts, url, true)] });
+// The same gift code as on the real site, paid from a play wallet. Network fees are ten times higher on this copy than on testnet, so the gift is too.
+const gifts = { name: 'gifts', configureServer: s => { s.middlewares.use('/api/guest', async (req, res) => { let b = ''; for await (const c of req) b += c; const [status, body] = await give({ address: JSON.parse(b).address, ip: 'local', account: accounts[2], rpc: url }); if (status === 200) { const { address } = JSON.parse(b); await pub.waitForTransactionReceipt({ hash: body.hash }); await dev.setBalance({ address, value: parseEther('0.01') }); } res.statusCode = status; res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(body)); }); } };
+const server = await createServer({ ...base, configFile: false, cacheDir: 'node_modules/.vite-fork', server: { ...base.server, port: 5224, strictPort: true, host: '127.0.0.1' }, plugins: [local, newest, gifts, walletPlugin(accounts, url, true)] });
 await server.listen();
 // The first launch has to fetch everything it touches from the public network, so one is tried ahead of time.
 await pub.request({ method: 'eth_blockNumber' }); { const { launchArgs } = await server.ssrLoadModule('/src/launch.js'); const { encodePacked, keccak256 } = await import('viem'), creator = accounts[4].address, args = launchArgs({ name: 'Warm up', symbol: 'WARM', pace: 'quick', creator, now: Number((await pub.getBlock()).timestamp), id: BigInt(Date.now()) }), raw = keccak256(encodePacked(['string', 'uint256', 'address', 'bytes32'], ['createOpenFourToken', 97n, creator, keccak256(args)]));

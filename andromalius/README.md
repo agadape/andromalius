@@ -46,6 +46,10 @@ npm run dev
 
 Then open http://localhost:5220. `npm run build` writes a static site to `web/dist`. [vercel.json](web/vercel.json) holds the headers for hosting. They limit which servers the page may contact and make sealing a ballot faster. To publish, run `vercel build --prod` and then `vercel deploy --prebuilt --prod` in `web`.
 
+### Guest wallets
+
+A visitor without a wallet can take a guest wallet. Its key is made in the browser and stays in its local storage. [api/guest.js](web/api/guest.js) then sends it 0.001 test BNB, enough to vote or to launch one token. This is the only server code of the site. It gets an address and nothing else, it answers this site only, and it gives one connection six gifts an hour. It pays from a purse of its own, `PURSE_KEY`, which holds little and is used for nothing else. Without that key the page says that no test BNB can be sent, and everything else works.
+
 ### Launching from the page
 
 OpenFour accepts a launch only with a signature from its approver. On BNB Chain that is Four.meme. On our testnet copy it is `0xaC46C24789653f8c74ED806CCC660435D41e9B9A`, and its key is in [config.js](web/src/config.js) **on purpose**, so that anyone can launch without a server of ours. That wallet is empty. It can approve launches on this copy and nothing else: pausing, changing the approver and taking ownership are refused.

@@ -38,6 +38,7 @@ On testnet we asked both versions the same question, "may the creator's wallet l
 
 - **The key that approves launches is public.** It is in the website so that anyone can launch on our copy of OpenFour. It owns nothing. We tried to pause, change the approver and take ownership with it, and the contract refused. Anyone can use it to launch a token with any name, so a name on testnet proves nothing.
 - **Free test tokens reach wallets, not people.** The Handout gives each wallet 1% once. One person with several wallets can decide the vote of a demo token. Read the demo tokens as a way to try the product, not as a real vote.
+- **Guest wallets are filled from a small purse.** [guest.js](web/api/guest.js) sends 0.001 test BNB to an address that has almost none. Someone with many connections can empty the purse. Then no new guest wallets can be made until we fill it again, and nothing else is affected. The purse key is a server secret, holds test BNB only and has no rights in any contract.
 
 ## Accepted risks
 

@@ -1,5 +1,6 @@
 // Reads and writes. No keys, no server: the page talks to a public BSC node and to the visitor's own wallet.
 import { createPublicClient, createWalletClient, custom, fallback, http, parseAbi, keccak256, getAddress, getContractAddress, isAddress, zeroHash, BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from 'viem';
+import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts';
 import { CHAIN, RPC, COIL_TEMPLATE, GAP_COIL, FIRST_COIL, TOKEN_TEMPLATES, VAULTS, CORE, TOOLS, HANDOUT, FORWARD_CODE, FORWARD_BEACON } from './config.js';
 
 export const pub = createPublicClient({ chain: CHAIN, transport: fallback(RPC.map(u => http(u, { timeout: 12000, retryCount: 2 }))), pollingInterval: 1500, batch: { multicall: { batchSize: 4096 } } });
@@ -100,6 +101,33 @@ export async function connect(provider, onChange) {
   provider.on?.('accountsChanged', a => { if (wallet) onChange(use(a[0])); });
   return use(account);
 }
+// A guest wallet, for visitors without one. Its key is made here and stays in this browser. It is worth nothing, and it signs without asking.
+const SPARE = 'andromalius.guest'; let spare = null;
+export const LOW = 150000000000000n; // less than this does not pay for a first ballot
+export const isGuest = () => !!spare && wallet?.account.address === spare.address;
+const kept = () => { try { const k = localStorage.getItem(SPARE); return /^0x[0-9a-f]{64}$/.test(k ?? '') ? k : null; } catch { return null; } };
+export const hasGuest = () => !!kept();
+/** Asks this site for a little test BNB and waits until it is there. */
+export async function gift(address, say) {
+  say('Fetching a little test BNB. This takes a few seconds.');
+  const r = await fetch('/api/guest', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ address }) }).catch(() => null), sent = r?.ok ? await r.json().catch(() => null) : null;
+  if (!sent?.hash && r?.status !== 409) throw Object.assign(new Error('no gift'), { gift: r?.status ?? 0 });
+  for (let i = 0; i < 20; i++) { if (await gas(address) >= LOW) return sent?.hash ?? null; await pause(1500); }
+  throw Object.assign(new Error('no gift'), { gift: 0 });
+}
+export async function guest(say) {
+  let key = kept(); if (!key) { key = generatePrivateKey(); try { localStorage.setItem(SPARE, key); } catch { /* then it lasts until the page is closed */ } }
+  spare = privateKeyToAccount(key); const has = await gas(spare.address); if (has < LOW) await gift(spare.address, say).catch(e => { if (!has) throw e; });
+  const own = createWalletClient({ account: spare, chain: CHAIN, transport: http(RPC[0]) }); let next = 0;
+  return { request: async ({ method, params }) => {
+    if (method === 'eth_requestAccounts' || method === 'eth_accounts') return [spare.address];
+    if (method === 'eth_chainId') return `0x${CHAIN.id.toString(16)}`;
+    if (method === 'wallet_switchEthereumChain') return null;
+    if (method !== 'eth_sendTransaction') return pub.request({ method, params });
+    const [t] = params, nonce = Math.max(next, await pub.getTransactionCount({ address: spare.address, blockTag: 'pending' })), hash = await own.sendTransaction({ to: t.to, data: t.data, value: BigInt(t.value ?? 0), nonce }); // public nodes can lag a block behind
+    next = nonce + 1; return hash;
+  } };
+}
 export const disconnect = () => { wallet = null; kit = null; warm = null; };
 export const onTestnet = async () => await wallet?.getChainId() === CHAIN.id;
 export const gas = me => pub.getBalance({ address: me });
@@ -113,7 +141,7 @@ export async function send(address, abi, functionName, args = [], say = () => {}
   if (!wallet) throw new Error('no wallet');
   await rightChain(); const account = wallet.account;
   await pub.simulateContract({ account: account.address, address, abi, functionName, args, value });
-  say('Confirm in your wallet.'); const hash = await wallet.writeContract({ address, abi, functionName, args, value });
+  say(isGuest() ? 'Sending it from your guest wallet.' : 'Confirm in your wallet.'); const hash = await wallet.writeContract({ address, abi, functionName, args, value });
   say('Waiting for BNB Chain.', hash); const r = await pub.waitForTransactionReceipt({ hash, timeout: 90000 }); if (r.status !== 'success') throw new Error('reverted'); return hash;
 }
 
@@ -179,6 +207,7 @@ const WORDS = { TakenAlready: 'This wallet already had its free tokens.', Empty:
 const rejected = e => e?.code === 4001 || (e instanceof BaseError && !!e.walk(x => x instanceof UserRejectedRequestError || x?.code === 4001));
 export function explain(e) {
   if (rejected(e)) return 'You cancelled it in your wallet. Nothing was sent.';
+  if (e?.gift !== undefined) return e.gift === 429 ? 'Too many guest wallets were made from your connection in the last hour. Try again later, or connect a wallet of your own.' : 'No test BNB could be sent right now. Try again in a minute, or connect a wallet of your own.';
   if (e?.code === -32002) return 'Your wallet already has a request open. Finish it there.';
   if (e instanceof BaseError) {
     const name = e.walk(x => x instanceof ContractFunctionRevertedError)?.data?.errorName; if (WORDS[name]) return WORDS[name];

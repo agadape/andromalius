@@ -23,8 +23,8 @@ Built for the BNB Privacy Hackathon, Four.meme track "Private Moves, Public Meme
 | 1 | [Try a sealed vote](https://andromalius.vercel.app/#try): take a seat among five holders and open the verdict. This is a rehearsal with a made-up token | No |
 | 2 | [Rewind a real Four.meme token](https://andromalius.vercel.app/#replay): see when its creator was really paid, read from BNB Chain, and what would have been released by the same day | No |
 | 3 | [See what an answer gives away](https://andromalius.vercel.app/#privacy): hand wallets to the creator and watch when your ballot can be read | No |
-| 4 | [Open a live testnet token](https://andromalius.vercel.app/#0x40d5A414C532ffE88B3F8Df6248EbE36a5535660): five sealed ballots are waiting in it. The page gives your wallet free test tokens, so you can seal your own | Only to take part |
-| 5 | [Launch your own token](https://andromalius.vercel.app/#launch) with two-minute steps, buy some, seal a ballot and ask for your royalty | Yes, with a little test BNB |
+| 4 | [Open a live testnet token](https://andromalius.vercel.app/#0x40d5A414C532ffE88B3F8Df6248EbE36a5535660): sealed ballots are waiting in it. Seal your own: the page can make a guest wallet with test BNB and free test tokens | No, a guest wallet will do |
+| 5 | [Launch your own token](https://andromalius.vercel.app/#launch) with two-minute steps, buy some, seal a ballot and ask for your royalty | No, a guest wallet will do |
 
 <p align="center"><img src="docs/steps.jpg" alt="The four steps, shown as a shadow play" width="49%"> <img src="docs/token.jpg" alt="The page of a live test token" width="49%"></p>
 
@@ -132,7 +132,7 @@ flowchart LR
 | 5% | 28 BNB |
 | 10% | 56 BNB |
 
-**Costs stay low.** There is no server. The site is static, and whoever acts pays the gas. Approving and sealing a first ballot cost about 0.0007 tBNB on testnet, and opening a verdict took one person 32 seconds and 0.0006 tBNB. What Zama will charge on BNB Chain mainnet is not known to us.
+**Costs stay low.** No server takes part in a vote. The site is static, and whoever acts pays the gas. Approving and sealing a first ballot cost about 0.0007 tBNB on testnet, and opening a verdict took one person 32 seconds and 0.0006 tBNB. What Zama will charge on BNB Chain mainnet is not known to us.
 
 **How creators find it**
 
@@ -152,7 +152,7 @@ flowchart TB
     subgraph Ours["Andromalius"]
         COIL[TheCoil.sol<br/>holds and releases the royalty]
         SEAL[TheSeal.sol<br/>locked tokens and sealed ballots]
-        WEB[Website, static<br/>no server, no account]
+        WEB[Website, static<br/>no account]
     end
     subgraph Zama["Zama FHEVM"]
         EX[Contracts on BSC]
@@ -204,6 +204,7 @@ The findings, and the risks we accept, are in [SECURITY.md](andromalius/SECURITY
 | Fixed contracts: [creator asks](https://testnet.bscscan.com/tx/0x253d5d81afc4fa6315ecb5f0d30c4991f21474e45e6d9ce2dac35a68a7c694af), the objection passes, the release is delayed | [transaction](https://testnet.bscscan.com/tx/0x8036c8c118d4c230e466e092839ca60103dff913ef531d5260535420b64153fc) |
 | Fixed contracts: two wallets seal again and the next release is paid | [transaction](https://testnet.bscscan.com/tx/0xc1023eda3445f8b0e6e0fa75772ea7d75b1f9d7fbafba11a56697b5b30ba4f5d) |
 | A ballot sealed with MetaMask on the public site | [transaction](https://testnet.bscscan.com/tx/0x642dc616b76d7b345682c640b1f24b605f134d90c81c77c40c1223f1e2fb76c6) |
+| A ballot sealed on the public site with a guest wallet, by a script in a phone-sized browser | [transaction](https://testnet.bscscan.com/tx/0x0403110597762102861e5fadca308c9c8f2f0ae00c923ffb79c3d657b4e96316) |
 | A verdict opened with MetaMask on the public site, signed by Zama | [transaction](https://testnet.bscscan.com/tx/0x1aef899f56fd81aa63eec61d2fde0f4029a9fc39e90ea8d3bac688cc7a4a8319) |
 | Our attack that read the last ballot | [transaction](https://testnet.bscscan.com/tx/0xdcab605c09dd70c63cfd10b6fc08e6f9e80deeb431e55b9582f1b9c2793d2f3a) |
 

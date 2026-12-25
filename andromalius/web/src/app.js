@@ -57,7 +57,7 @@ const NOT = {
 };
 const label = t => `<p class="who">${t.name ? `${esc(t.name)}${t.symbol && t.symbol !== t.name ? ` (${esc(t.symbol)})` : ''}, ` : ''}<a href="${EXPLORER}/address/${t.token}" target="_blank" rel="noreferrer">${short(t.token)}</a> <button class="copy" data-copy="${t.token}" aria-label="Copy the token address">Copy</button></p>`;
 const act = (what, words) => me ? `<button data-do="${what}">${words}</button>` : '<button data-do="connect">Connect wallet</button>';
-const POOR = () => `<p>This wallet has no test BNB, and every transaction needs a little. It is free:</p><ul class="ways-in"><li><a href="https://t.me/bnbchain_official_bot" target="_blank" rel="noreferrer">Ask the BNB Chain bot on Telegram</a><span>Write: I would like to get tBNB to my wallet ${me}</span><button data-copy="I would like to get tBNB to my wallet ${me}">Copy this message</button></li><li><a href="https://www.bnbchain.org/en/testnet-faucet" target="_blank" rel="noreferrer">Or use the BNB Chain faucet</a><span>It wants to see 0.002 real BNB in the same wallet first.</span></li></ul><p><a href="#try">The rehearsal</a> needs nothing.</p>`;
+const POOR = () => `<p>This wallet has almost no test BNB, and every transaction needs a little. It is free.</p><button data-do="gift">Send me a little test BNB</button><p>If you need more:</p><ul class="ways-in"><li><a href="https://t.me/bnbchain_official_bot" target="_blank" rel="noreferrer">Ask the BNB Chain bot on Telegram</a><span>Write: I would like to get tBNB to my wallet ${me}</span><button data-copy="I would like to get tBNB to my wallet ${me}">Copy this message</button></li><li><a href="https://www.bnbchain.org/en/testnet-faucet" target="_blank" rel="noreferrer">Or use the BNB Chain faucet</a><span>It wants to see 0.002 real BNB in the same wallet first.</span></li></ul><p><a href="#try">The rehearsal</a> needs nothing.</p>`;
 const people = n => n === 1 ? '1 wallet' : `${n} wallets`;
 
 // Weight behind the ballots in place, and whether that is enough for a count.
@@ -141,8 +141,8 @@ function holders(f) {
   if (f === 'idle' && s.delays >= 2) out.push('<p>Two objections in a row have passed, so the next release is paid without a count.</p>');
   if (s.sale) out.push(sale(s));
   if (open) out.push(seals(s.voters), weight());
-  if (open && !me) out.push(`<button data-do="connect">Connect wallet to ${s.sale ? 'buy or ' : ''}seal a ballot</button>`, s.free ? '<p>Your wallet gets free test tokens here, enough for a full ballot.</p>' : '');
-  if (m && !m.gas) out.push(POOR());
+  if (open && !me) out.push(`<button data-do="connect">${s.free && !net.wallets().length ? 'Seal a ballot, no wallet needed' : `Connect wallet to ${s.sale ? 'buy or ' : ''}seal a ballot`}</button>`, s.free ? '<p>You get free test tokens here, enough for a full ballot.</p>' : '');
+  if (m && m.gas < net.LOW) out.push(POOR());
   else if (open && m && !m.locked && m.tokens < s.cap && s.free && !m.had) out.push(`<p>You need tokens to seal a ballot. These are free and have no value.</p><button data-do="take">Get ${whole(token.supply / 100n)} test tokens</button>`);
   if (m?.locked) {
     if (again && open) out.push(form(m));
@@ -290,7 +290,8 @@ function openLaunch() {
   for (const k of ['name', 'symbol', 'pace']) $('make').elements[k].value = draft[k]; ready();
 }
 const opens = () => put('facts', gates(0, i => `after ${span(PACES[draft.pace].step * (i + 1))}`));
-const ready = () => { const b = $('make')?.querySelector('button'); if (b) b.textContent = me ? 'Launch it' : 'Connect wallet'; lock(); const who = me, p = $('poor'); if (!p) return; if (!me) p.innerHTML = ''; else net.gas(me).then(g => { if (making && me === who) $('poor').innerHTML = g ? '' : POOR(); }).catch(() => {}); };
+const ready = () => { const b = $('make')?.querySelector('button'); if (b) b.textContent = me ? 'Launch it' : 'Connect wallet'; lock(); const who = me, p = $('poor'); if (!p) return; if (!me) p.innerHTML = ''; else net.gas(me).then(g => { if (making && me === who) $('poor').innerHTML = g < net.LOW ? POOR() : ''; }).catch(() => {}); };
+async function fund() { if (busy) return; busy = true; lock(); try { await net.gift(me, say); say('The test BNB is in your wallet. Now you can launch.', null, false); } catch (e) { say(net.explain(e), null, false); } finally { busy = false; ready(); } }
 async function make() {
   if (!me) return connect(); const name = draft.name.trim(), symbol = draft.symbol.trim().toUpperCase();
   if (!name) return say('Give your token a name.', null, false); if (!symbol) return say('Give your token a symbol.', null, false);
@@ -305,7 +306,7 @@ let table = null;
 const talked = new Set();
 try { new PerformanceObserver(l => { let more = false; for (const e of l.getEntries()) { const h = URL.canParse(e.name) ? new URL(e.name).host : ''; if (h && !talked.has(h)) { talked.add(h); more = true; } } if (more && table) limits(); }).observe({ type: 'resource', buffered: true }); } catch { /* an old browser: nothing is marked */ }
 const SERVERS = [
-  [location.host, 'The host of this page', 'Sees your IP address. It does not see which token you open.'],
+  [location.host, 'The host of this page', 'Sees your IP address. It does not see which token you open. If you ask for a guest wallet or test BNB, it sees that wallet too.'],
   ['bsc-testnet-rpc.publicnode.com', 'A public BNB Chain node', 'Sees your IP address, the token you open and, once connected, your wallet.'],
   ['data-seed-prebsc-1-s1.bnbchain.org:8545', 'A second node, as a backup', 'Sees the same, when the first one does not answer.'],
   ['bsc-mainnet.public.blastapi.io', 'A node with old records', 'Sees your IP address and the token you rewind.'],
@@ -342,7 +343,7 @@ const SCENES = {
   ask: () => ({ p: .71, voters: 4, head: 'The creator is asking', text: 'They want 0.25 BNB of the held royalty. They have said nothing for two weeks. You are one of five holders with the same amount, and the other four have sealed their ballots. What should yours say?', keys: [['pass', 'Let it pass'], ['object', 'Object']] }),
   sealed: () => ({ p: .71, voters: 5, head: 'Your ballot is in the crowd', text: 'Five envelopes, all alike. None of them is ever opened, and the count stays shut too. Only one light will be lit.', keys: [['open', 'Open the verdict']] }),
   verdict: () => ({ p: .85, voters: 5, head: act2.passed ? 'The objection passed' : 'Not enough objected', text: `${act2.object === act2.passed ? '' : act2.object ? 'You objected, but ' : 'You let it pass, but '}${act2.object === act2.passed ? act2.passed ? 'At' : 'Fewer' : act2.passed ? 'at' : 'fewer'} ${act2.passed ? 'least' : 'than'} three of the five objected${act2.passed ? ', so the release waits' : ', so the creator is paid'}. Who they were and how close it was stays sealed.`, keys: [['after', 'What happens to the gold?']] }),
-  after: () => ({ p: act2.passed ? .235 : .375, voters: 5, head: act2.passed ? 'The gold stays put' : 'The creator is paid', text: act2.passed ? 'The release waits one full step. Then the creator may ask again, and your ballot is already there.' : 'One quarter of the royalty is released. Your ballot stays sealed and counts again next time.', keys: [['again', 'Play it again'], ['real', 'Open a real token']] }),
+  after: () => ({ p: act2.passed ? .235 : .375, voters: 5, head: act2.passed ? 'The gold stays put' : 'The creator is paid', text: act2.passed ? 'The release waits one full step. Then the creator may ask again, and your ballot is already there.' : 'One quarter of the royalty is released. Your ballot stays sealed and counts again next time.', keys: [['real', 'Seal a real ballot'], ['again', 'Play it again']] }),
 };
 function rehearse(step) {
   const s = SCENES[act2.step = step](); live.bare = false; live.voters = s.voters; live.red = act2.passed ? 1 : 0; live.p = s.p;
@@ -351,7 +352,7 @@ function rehearse(step) {
 function openRehearsal() {
   turn++; token = state = null; act2 = { step: 'ask', passed: false }; say(''); document.body.classList.add('live', 'play'); $('panel').hidden = false; $('stale').hidden = true; $('tabs').hidden = true; put('facts', ''); document.title = 'Rehearsal, Andromalius'; scrollTo(0, 0); rehearse('ask');
 }
-const PLAY = { pass: () => cast(false), object: () => cast(true), open: () => rehearse('verdict'), after: () => rehearse('after'), again: () => { act2.passed = false; rehearse('ask'); }, real: () => { location.hash = 'check'; } };
+const PLAY = { pass: () => cast(false), object: () => cast(true), open: () => rehearse('verdict'), after: () => rehearse('after'), again: () => { act2.passed = false; rehearse('ask'); }, real: () => { location.hash = DEMO; } };
 // four coin flips and your answer; three of five is the 60% The Seal asks for
 const cast = objects => { act2.object = objects; act2.passed = [0, 1, 2, 3].reduce((n) => n + (Math.random() < .5), +objects) >= 3; const red = act2.passed; rehearse('sealed'); act2.passed = red; };
 $('act').addEventListener('click', e => { const k = e.target.closest('[data-play]')?.dataset.play; if (k && act2) { PLAY[k](); $('head').querySelector('h2').focus?.(); } });
@@ -362,20 +363,27 @@ const safe = u => u.replace(/[^\w\-.~:/?#=&%]/g, encodeURIComponent).replace(/&/
 const phone = () => /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
 function noWallet() {
   const d = $('none'), there = location.host + location.pathname + location.hash;
-  d.innerHTML = phone() ? `<h2>Open this in a wallet app</h2><p>This browser has no wallet. Wallet apps have a browser of their own, and this page works in there.</p><div><a class="button" href="https://link.metamask.io/dapp/${safe(there)}">Open in MetaMask</a><button data-copy="${safe(location.href)}">Copy the link for another wallet</button><a class="button quiet" href="#try">Try it without a wallet</a></div><p>In another wallet, open its browser and paste the link there.</p><button class="quiet" data-shut>Close</button>`
-    : `<h2>This browser has no wallet</h2><p>Install one, for example MetaMask, then load this page again. Holding real money in it is not needed, everything here is on testnet.</p><div><a class="button" href="https://metamask.io/download" target="_blank" rel="noreferrer">Get MetaMask</a><a class="button quiet" href="#try">Try it without a wallet</a></div><button class="quiet" data-shut>Close</button>`;
+  d.innerHTML = phone() ? `<h2>No wallet needed</h2><p>This page can make you a guest wallet for BSC testnet, with a little test BNB in it. Everything you do with it is real, except the money.</p><div><button data-guest>${net.hasGuest() ? 'Use my guest wallet' : 'Make a guest wallet'}</button></div><p>Or use your own. Wallet apps have a browser that opens this page.</p><div><a class="button quiet" href="https://link.metamask.io/dapp/${safe(there)}">Open in MetaMask</a><button class="quiet" data-copy="${safe(location.href)}">Copy the link for another wallet</button></div><button class="quiet" data-shut>Close</button>`
+    : `<h2>No wallet needed</h2><p>This page can make you a guest wallet for BSC testnet, with a little test BNB in it. Everything you do with it is real, except the money.</p><div><button data-guest>${net.hasGuest() ? 'Use my guest wallet' : 'Make a guest wallet'}</button></div><p>Or install one, for example MetaMask, and load this page again.</p><div><a class="button quiet" href="https://metamask.io/download" target="_blank" rel="noreferrer">Get MetaMask</a></div><button class="quiet" data-shut>Close</button>`;
   d.showModal();
 }
-$('none').addEventListener('click', e => { if (e.target === $('none') || e.target.closest('[data-shut],[href="#try"]')) $('none').close(); });
+$('none').addEventListener('click', e => { if (e.target === $('none') || e.target.closest('[data-shut],[data-guest]')) $('none').close(); if (e.target.closest('[data-guest]')) beGuest(); });
+// A guest is taken as far as the ballot: wallet, test BNB, free tokens, and the full amount filled in.
+async function beGuest() {
+  if (busy) return; busy = true; lock();
+  try { account(await net.connect(await net.guest(notice), account)); await refresh().catch(() => {}); notice(token ? 'Your guest wallet is ready. It stays in this browser.' : 'Your guest wallet is ready. Pick a token or launch one.'); }
+  catch (e) { notice(net.explain(e)); return; } finally { busy = false; lock(); }
+  if (token && state?.free && state.mine && !state.mine.had && !state.mine.tokens && !state.mine.locked) await run('take', JOBS.take);
+  if (token && state?.mine?.tokens && !state.mine.locked) { amount = whole(most()); draw(); }
+}
 async function pickWallet() {
   const list = net.wallets(); if (!list.length) { noWallet(); return null; }
-  if (list.length === 1) return list[0].provider;
-  return new Promise(ok => { const d = $('pick'); d.querySelector('div').replaceChildren(...list.map(w => { const b = document.createElement('button'); b.textContent = w.info.name; b.onclick = () => { ok(w.provider); d.close(); }; return b; })); d.querySelector('.quiet').onclick = () => d.close(); d.onclose = () => ok(null); d.showModal(); });
+  return new Promise(ok => { const d = $('pick'); d.querySelector('div').replaceChildren(...list.map(w => { const b = document.createElement('button'); b.textContent = w.info.name; b.onclick = () => { ok(w.provider); d.close(); }; return b; }), Object.assign(document.createElement('button'), { className: 'quiet', textContent: 'A guest wallet, made by this page', onclick: () => { d.close(); beGuest(); } })); d.querySelector(':scope > .quiet').onclick = () => d.close(); d.onclose = () => ok(null); d.showModal(); });
 }
 const account = a => { me = a; $('wallet').querySelector('.lab span').textContent = $('wallet').ariaLabel = a ? short(a) : 'Connect wallet'; $('wallet').classList.toggle('on', !!a); choice = null; amount = ''; again = false; if (state) state.mine = null; if (making) ready(); if (page) { drawList(); find(); } refresh().catch(() => {}); };
 async function connect() { const p = await pickWallet(); if (!p) return; try { account(await net.connect(p, account)); say(''); } catch (e) { notice(net.explain(e)); } }
 
-const DONE = { request: 'Asked. The new state is on the page.', checkIn: 'Noted. The deadline moved.', leave: 'Your tokens and their rewards are back in your wallet.', reward: 'Collected.', share: 'Shared with all holders.', claim: 'Claimed.', bring: 'It is in The Coil now.', take: 'The tokens are in your wallet. Now you can seal a ballot.', buy: 'Bought. The tokens are in your wallet.', ballot: 'Sealed and sent. This page keeps no copy of your choice.' };
+const DONE = { request: 'Asked. The new state is on the page.', checkIn: 'Noted. The deadline moved.', leave: 'Your tokens and their rewards are back in your wallet.', reward: 'Collected.', share: 'Shared with all holders.', claim: 'Claimed.', bring: 'It is in The Coil now.', gift: 'The test BNB is in your wallet.', take: 'The tokens are in your wallet. Now you can seal a ballot.', buy: 'Bought. The tokens are in your wallet.', ballot: 'Sealed and sent. This page keeps no copy of your choice.' };
 async function run(what, job) {
   if (busy) return; busy = true; lock(); say('Checking.'); const before = state.mine?.ballot, sent = () => { choice = null; amount = ''; again = false; };
   try { const hash = await job(say); if (what === 'ballot') sent(); await refresh().catch(() => {}); say(what === 'count' ? (state.round.state === ROUND.Objected ? 'Applied. The release is delayed.' : 'Applied. The creator is paid.') : DONE[what], hash, false); }
@@ -385,9 +393,9 @@ async function run(what, job) {
     if (what === 'ballot' && state?.mine?.locked && state.mine.ballot !== before) { sent(); draw(); say(DONE.ballot, null, false); } else say(words, null, false);
   } finally { busy = false; lock(); }
 }
-const JOBS = { request: s => net.request(token, s), checkIn: s => net.checkIn(token, s), count: s => net.count(token, state.round.id, s, refresh), leave: s => net.leave(token, s), reward: s => net.reward(token, s), share: s => net.share(token, s), claim: s => net.claim(token, s), take: s => net.take(token, s), bring: s => net.bring(token, s) };
+const JOBS = { request: s => net.request(token, s), checkIn: s => net.checkIn(token, s), count: s => net.count(token, state.round.id, s, refresh), leave: s => net.leave(token, s), reward: s => net.reward(token, s), share: s => net.share(token, s), claim: s => net.claim(token, s), take: s => net.take(token, s), bring: s => net.bring(token, s), gift: s => net.gift(me, s) };
 
-$('act').addEventListener('click', e => { const what = e.target.closest('[data-do]')?.dataset.do; if (!what) return; if (what === 'connect') connect(); else if (what === 'remind') keep(); else if (what === 'all') { amount = whole(most()); fill(); } else if (what === 'again' || what === 'keep') { again = what === 'again'; choice = null; draw(); } else run(what, JOBS[what]); });
+$('act').addEventListener('click', e => { const what = e.target.closest('[data-do]')?.dataset.do; if (!what) return; if (what === 'connect') connect(); else if (what === 'remind') keep(); else if (what === 'gift' && making) fund(); else if (what === 'all') { amount = whole(most()); fill(); } else if (what === 'again' || what === 'keep') { again = what === 'again'; choice = null; draw(); } else run(what, JOBS[what]); });
 $('act').addEventListener('input', e => { if (e.target.name === 'b') { choice = e.target.value; } if (e.target.id === 'pay') pay = e.target.value; if (e.target.id === 'amt') { amount = e.target.value; hint(); } });
 $('act').addEventListener('submit', e => {
   e.preventDefault(); if (e.target.id === 'make') return make();
@@ -403,7 +411,7 @@ $('tabs').onkeydown = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight'
 // a connected wallet opens a small purse: which account, which network, and the way out
 const purse = $('purse'), shut = () => { purse.hidden = true; };
 async function openPurse() {
-  purse.innerHTML = `<p><b>${short(me)}</b><button data-copy="${me}" aria-label="Copy your address">Copy</button></p><p class="net"><i></i><span>Checking the network</span></p><a href="${EXPLORER}/address/${me}" target="_blank" rel="noreferrer">See it on BscScan</a><a href="#mine">Your ballots</a><button data-purse="leave" class="wide">Disconnect</button>`; purse.hidden = false; purse.querySelector('button').focus();
+  purse.innerHTML = `<p><b>${short(me)}</b><button data-copy="${me}" aria-label="Copy your address">Copy</button></p>${net.isGuest() ? '<p>Your guest wallet. Its key is only in this browser, and clearing the site data deletes it.</p>' : ''}<p class="net"><i></i><span>Checking the network</span></p><a href="${EXPLORER}/address/${me}" target="_blank" rel="noreferrer">See it on BscScan</a><a href="#mine">Your ballots</a><button data-purse="leave" class="wide">Disconnect</button>`; purse.hidden = false; purse.querySelector('button').focus();
   const ok = await net.onTestnet().catch(() => false), n = purse.querySelector('.net'); if (!n) return; n.classList.toggle('off', !ok); n.querySelector('span').textContent = ok ? 'On BSC testnet' : 'On another network'; if (!ok) n.insertAdjacentHTML('beforeend', '<button data-purse="switch">Switch</button>');
 }
 purse.addEventListener('click', async e => { if (e.target.closest('[href="#mine"]')) shut(); const what = e.target.closest('[data-purse]')?.dataset.purse; if (what === 'leave') { net.disconnect(); account(null); shut(); $('wallet').focus(); } if (what === 'switch') try { await net.rightChain(); openPurse(); } catch (x) { shut(); notice(net.explain(x)); } });

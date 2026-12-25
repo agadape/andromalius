@@ -77,12 +77,14 @@ The contract cannot tell whether two wallets belong to one person, so this is a 
 - **Zama** sees your IP address and wallet when a ballot is sealed or a verdict is opened. Its kit also loads a public key from Amazon S3 and reads a public Sepolia node.
 - **Your choice** leaves the browser only in encrypted form. The page does not store it. While you fill in the form, the page also seals a throwaway "no" to save time. It is never sent to the chain.
 - **The host** (Vercel) sees your IP address when you load the page. It does not see which token you open, because that part of the address stays in the browser.
+- **A guest wallet** is made in the browser, and its key stays there. To fill it, the page sends its address to our host, so the host can connect that wallet with your IP address. Our code keeps the IP address in memory only, for up to an hour, to count gifts. It is never sent a key, a token or a choice. The gift itself is a public transaction, so everyone can see that a wallet is a guest.
 - **On a phone without a wallet,** the page offers a link that opens it in MetaMask. Without the app installed, that link leads to MetaMask's own server, which sees your IP address and this site's name.
 - **You can check this list.** The privacy page marks each of these servers once your browser has contacted it.
 - **Fonts and code** come from the site itself. There are no analytics. The site's headers block connections to any other server.
 
 ## Limits
 
+- **Guest wallets are for trying the product.** They make it easy for one person to vote many times on our demo tokens, and six from one connection is no real barrier. A token of value has no free tokens and no such gifts.
 - **Many wallets:** whoever holds enough tokens in enough wallets can delay a release. They gain nothing from the vault, and only two delays in a row are possible.
 - **The creator can vote too,** also from many wallets. A creator with a large share can defeat an objection.
 - **Low interest pays the creator.** If the locked tokens count for less than 5% of supply, the release goes through. Of 34 real tokens we read, 13 could have reached that if every holder took part. Among those with 100 holders or more it was 9 of 10.
