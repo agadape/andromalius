@@ -227,11 +227,12 @@ The findings, and the risks we accept, are in [SECURITY.md](andromalius/SECURITY
 | A verdict opened with MetaMask on the public site, signed by Zama | [transaction](https://testnet.bscscan.com/tx/0x1aef899f56fd81aa63eec61d2fde0f4029a9fc39e90ea8d3bac688cc7a4a8319) |
 | A creator [launches](https://testnet.bscscan.com/tx/0xdf14d25486ad75814f640fea9a4ba5fae6c59786fb98a7a6dd8d65689500f721) and stays silent for longer than the five minutes of this [test token](https://andromalius.vercel.app/#0xa3BB1AF1643503449d290F250e47c890eF6B2283). Holders share the held royalty in ten parts, and all of it reaches them | [first part](https://testnet.bscscan.com/tx/0x51509ab7d5d84c3627c00da2fef4fb4da339e77b94271f3eab4937e9875809e7), [last part](https://testnet.bscscan.com/tx/0x2e6568ec1bca2ee492b9db87cc633a0a45f43910961b2e5500d7c29f17a9d754) |
 | Two of them collect, one with tokens still locked in a ballot | [transaction](https://testnet.bscscan.com/tx/0x9a98c5972c1b0b7af6065236a3c14ada8c61b4f728dcdf060d536af4ef23e0c5), [transaction](https://testnet.bscscan.com/tx/0x85f9ddd03edf7b756b261fd2f8eca5dd871516501c0caafa6c249ec97888ac42) |
+| Five wallets of this [test token](https://andromalius.vercel.app/#0xAa9D49DeB01C2E07C42cB4bb81CDf4194fa82c88) object to everything. Two requests in a row are delayed, and the third is paid at once and without a count | [first delay](https://testnet.bscscan.com/tx/0x0f7b95753a086c41778d165508100f9d2bc75d193401e22edd8b5ad215c44835), [second delay](https://testnet.bscscan.com/tx/0x4e312d1ad237f4a2af1be7f3791a0beec8a4a07343bbbd4641382a5cc72c4292), [payment](https://testnet.bscscan.com/tx/0xc6930fe7872340d7b84f19b2759e6f5b17dd2a39cf4a3cce64e80d7e5aca0527) |
 | Our attack that read the last ballot | [transaction](https://testnet.bscscan.com/tx/0xdcab605c09dd70c63cfd10b6fc08e6f9e80deeb431e55b9582f1b9c2793d2f3a) |
 
 All wallets in these rounds belong to the team. The tokens were launched on our own copy of OpenFour, made with their fork kit, because the official testnet only accepts launches signed by the Four.meme API.
 
-**Not shown on testnet yet:** a round with independent holders, a release that is paid without a count after two delays (contract tests only), and the website on a real phone.
+**Not shown on testnet yet:** a round with independent holders, and the website on a real phone.
 
 ## Run it
 

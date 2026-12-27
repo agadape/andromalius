@@ -1,6 +1,6 @@
 import { live } from './stage.js';
 import { formatEther, parseEther } from 'viem';
-import { DEMO, QUICK, SILENT, DIRECT, EXPLORER } from './config.js';
+import { DEMO, QUICK, SILENT, STUBBORN, DIRECT, EXPLORER } from './config.js';
 import * as net from './chain.js';
 import { rewind } from './rewind.js';
 import { launch, PACES, TERMS } from './launch.js';
@@ -140,7 +140,7 @@ function holders(f) {
   const s = state, m = s.mine, out = [], open = f === 'idle' || f === 'asking';
   if (f === 'ended') out.push('<p>Anyone can open the verdict. It takes up to three confirmations. Only the final yes or no becomes public.</p>', act('count', 'Open the verdict'));
   if (f === 'decided') out.push('<p>Anyone can apply it.</p>', act('count', 'Apply the verdict'));
-  if (f === 'idle' && s.delays >= 2) out.push('<p>Two objections in a row have passed, so the next release is paid without a count.</p>');
+  if (f === 'idle' && s.delays >= 2) out.push('<p>Two objections in a row have passed, so the next release is paid without a count. After that, the sealed ballots count again.</p>');
   if (s.sale) out.push(sale(s));
   if (open) out.push(seals(s.voters), weight());
   if (open && !me) out.push(`<button data-do="connect">${invite()}</button>`, s.free ? '<p>You get free test tokens here, enough for a full ballot.</p>' : '');
@@ -190,7 +190,7 @@ function draw() {
     ${token.holderShare ? '' : '<p class="msg">Warning: this token has no holder share. If the creator disappears, the royalty cannot reach the holders.</p>'}`);
   $('tabs').hidden = false; for (const n of ['holders', 'creator']) $('t-' + n).setAttribute('aria-selected', n === tab); $('act').setAttribute('aria-labelledby', 't-' + tab);
   put('act', (tab === 'holders' ? holders(f) : creator(f)) + remind());
-  put('rules', `${history(s)}<details><summary>The rules of this vault</summary><p>A step takes ${span(s.stepTime)} and the ballots are counted ${span(s.voteTime)} after a request. Neither can be changed. The creator can ask once per step.</p><p>One wallet counts for 1% of the supply at most. A count needs 5%. An objection passes with 60% of what is counted.</p><p>An objection delays the release by one step. After two in a row, the next request is paid without a count. So if everybody objected every time, everything would still be paid after about six steps instead of four.</p><p>${s.abandoned ? 'The creator was away for too long. Now nobody can stop the sharing, not even the creator, and anyone can send the next part.' : `If the creator does not show up before ${new Date(s.absentAfter * 1000).toLocaleDateString('en-GB', { dateStyle: 'medium' })}, the held royalty is shared with all holders in ten parts.`}</p><p>6% of the royalty goes to the makers of Andromalius before it reaches the vault.</p></details>${s.voters ? `<p class="note">${[DEMO, QUICK, SILENT].some(d => d.toLowerCase() === token.token.toLowerCase()) ? 'We launched this token as a demo, and its first ballots came from our own wallets. ' : ''}<a href="${EXPLORER}/address/${token.seal}#events" target="_blank" rel="noreferrer">See the sealed ballots on BscScan</a></p>` : ''}`);
+  put('rules', `${history(s)}<details><summary>The rules of this vault</summary><p>A step takes ${span(s.stepTime)} and the ballots are counted ${span(s.voteTime)} after a request. Neither can be changed. The creator can ask once per step.</p><p>One wallet counts for 1% of the supply at most. A count needs 5%. An objection passes with 60% of what is counted.</p><p>An objection delays the release by one step. After two in a row, the next request is paid without a count. So if everybody objected every time, everything would still be paid after about six steps instead of four.</p><p>${s.abandoned ? 'The creator was away for too long. Now nobody can stop the sharing, not even the creator, and anyone can send the next part.' : `If the creator does not show up before ${new Date(s.absentAfter * 1000).toLocaleDateString('en-GB', { dateStyle: 'medium' })}, the held royalty is shared with all holders in ten parts.`}</p><p>6% of the royalty goes to the makers of Andromalius before it reaches the vault.</p></details>${s.voters ? `<p class="note">${[DEMO, QUICK, SILENT, STUBBORN].some(d => d.toLowerCase() === token.token.toLowerCase()) ? 'We launched this token as a demo, and its first ballots came from our own wallets. ' : ''}<a href="${EXPLORER}/address/${token.seal}#events" target="_blank" rel="noreferrer">See the sealed ballots on BscScan</a></p>` : ''}`);
   tick(); fill(); lock();
   if (news) { say(...news); news = null; }
 }

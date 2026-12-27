@@ -1,0 +1,41 @@
+   5s OK   creator launches 0x619c8639bfc7c40536b9f56f080dddda0db9fb1ec685fe851d6f6b7436ebfc51
+   5s TOKEN 0xAa9D49DeB01C2E07C42cB4bb81CDf4194fa82c88
+   9s coil 0xE1ed78c6E7a6E88Ab5CeE69Cb7A3088FB5E600D1 seal 0x47aC2521915E12BA4982F86c87aFF6bD5B23fD28
+  14s OK   a holder buys everything on sale 0xdaa10d598b23591eb739325e4465dbab53e9fcfde1849fb8f50b176cb4de5c0b
+  21s OK   passes 1% to another holder 0xff60697b4dba4915dc885643f03dc52415481e38745f1ad55c4f7814f60b2e25
+  24s OK   gas for that holder
+  27s OK   passes 1% to another holder 0xdd7290f29edcd3c93ff3c67ff9d92c69884118cecd3ac93c666ce049c984bc02
+  30s OK   passes 1% to another holder 0xc46d5a7e8f151910dffeb7e1431a9e895dc97a467d93e5baaf75d303223f31a0
+  32s OK   gas for that holder
+  35s OK   passes 1% to another holder 0x333a4fccfbf08d769c6123657fa2ee4156eb1c3b915080e577a8bde2c1874d18
+  38s OK   gas for that holder
+  41s OK   the tax inside the token moves on to The Coil 0xc19ccb7709a3cb010cb61f4184eac7a21d6122618b2dcc7f738284741089fe40
+  83s OK   holder 4 lets The Seal take tokens 0x632f4c325d876c363c018acb42f3bde13eaa10c7f93a0cf8226639bdb8ebd6c3
+  84s OK   holder 3 lets The Seal take tokens 0xa234db1c95565cc6f28d5b972d0c7c444114d91118aefa1532b2eeddd74dcee8
+  84s OK   holder 2 lets The Seal take tokens 0x55e82f257c9634be16654ba53541f233fe7f0f2cd3253bec1be5f212ff7d835e
+  84s OK   holder 1 lets The Seal take tokens 0x25e43f5d045f15ad6d9c2d0fc508d122a416c8adbc1ec043942b80677a9c4ef9
+  84s OK   holder 5 lets The Seal take tokens 0x2181a30321cfda7c3e1ffe0ad853c1aafde9813a0bc431858f004edac22a36cc
+  87s OK   holder 4 locks 1% and objects 0x9c063375e40d352f293ab7240ddb4a13683292b2e3b4a088e0772272ae2a75da
+  89s OK   holder 2 locks 1% and objects 0x669fa5b221cc1981ef5b330ef0772b5435cfaf30bafbaf9ffb3feefe66b95f5f
+  89s OK   holder 1 locks 1% and objects 0xb3e935112eacd49d97fd5ace9626161b579024cee4a89a3d15cc3c6196a85a81
+  90s OK   holder 3 locks 1% and objects 0xbf1f1e43faf9fa40cef8fbfa1234e17ea3a665934104205ed646a49ce7b6f364
+  90s OK   holder 5 locks 1% and objects 0x6d6aa4b9e3b5d91a31790d8999656b97a91f80687a4b3110aee8639af7e6ee51
+  92s held 0.0000846 paid 0 delays 0
+ 132s OK   request, after 0 delays in a row 0x248d9fa24a249642e48d1148009870140b03040650c2c738210476bc6b9f0d23
+ 132s       CheckedIn(1798379605) Requested(1, 21150000000000)
+ 199s OK   the ballots are counted without opening them 0x4e325c58c9798c4bffbc8cd8170a101d3b20bcc75df6996e97d60d852781b67a
+ 213s OK   Zama opens the one answer 0x1a40add7a5d1b229f7837d56199391c48242b72b4d4c4f59de341b18a45d04bd
+ 221s OK   the answer is applied 0x0f7b95753a086c41778d165508100f9d2bc75d193401e22edd8b5ad215c44835
+ 221s       Delayed(1, 1, 1798379813)
+ 224s delays in a row 1 | paid 0 | next request 1798379813
+ 346s OK   request, after 1 delays in a row 0xa1c0df31ef41dff24e7bda3268647bbc6b0b6df5f7e73015dfa34fca20aee4ff
+ 346s       CheckedIn(1798379818) Requested(2, 42300000000000)
+ 413s OK   the ballots are counted without opening them 0x92afc7717a054ec5534652203d6640e29bd282e2f506f28510ef31fd025bdff0
+ 429s OK   Zama opens the one answer 0xacf9a91e978e23e2ced9fe7ce83f92ef63cd7861518e9187dccdd689de9eb512
+ 435s OK   the answer is applied 0x4e312d1ad237f4a2af1be7f3791a0beec8a4a07343bbbd4641382a5cc72c4292
+ 435s       Delayed(2, 2, 1798380027)
+ 438s delays in a row 2 | paid 0 | next request 1798380027
+ 563s OK   request, after 2 delays in a row 0xc6930fe7872340d7b84f19b2759e6f5b17dd2a39cf4a3cce64e80d7e5aca0527
+ 563s       CheckedIn(1798380035) Requested(0, 84600000000000) Paid(0x2e56519021ba3d1f2BD583fC1caA3abA77Dc03C8, 84600000000000)
+ 566s paid at once 0.0000846 | reached the creator 0.0000846 | new count opened: false | left in the vault 0 | delays now 0
+ 567s ballots still in place 5
