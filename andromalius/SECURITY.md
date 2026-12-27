@@ -8,9 +8,9 @@ Covered: [`TheCoil.sol`](contracts/src/TheCoil.sol) and [`TheSeal.sol`](contract
 
 | Method | Result |
 | --- | --- |
-| Read both contracts line by line, looking for ways to be paid without a count, to keep someone's tokens, or to read a ballot | One bug, fixed (F1). Five accepted risks (R1 to R5) |
+| Read both contracts line by line, looking for ways to be paid without a count, to keep someone's tokens, or to read a ballot | One bug, fixed (F1). Six accepted risks (R1 to R6) |
 | Slither 0.11.6, 76 detectors | 39 entries, no new problem. It did not find F1 |
-| 64 contract tests, five of them for the testnet handout and four with random input, repeated 500 times with three different seeds | All pass |
+| 65 contract tests, five of them for the testnet handout and four with random input, repeated 500 times with three different seeds | All pass |
 | 12 faults planted one at a time | All 12 caught |
 | Holder rewards against the real token on a copy of BSC testnet | Pass |
 | Attacks on the privacy of ballots, live | See [PRIVACY.md](PRIVACY.md) |
@@ -42,11 +42,12 @@ On testnet we asked both versions the same question, "may the creator's wallet l
 
 ## Accepted risks
 
-- **R1. Somebody has to open the verdict.** If nobody counts and posts the answer within three days, the release goes through as "no objection". A creator can simply wait. Anyone can do both steps, and one objecting holder is enough. Without this rule an outage could lock the royalty forever.
+- **R1. Somebody has to open the verdict.** If nobody counts and posts the answer within three days, the release goes through as "no objection". A creator can simply wait. Anyone can do both steps, and one objecting holder is enough as long as Zama answers. If Zama is silent for three days, the creator is paid even if everybody objected. Without this rule an outage could lock the royalty forever.
 - **R2. Wallets are not people.** One person with enough tokens in enough wallets can delay a release, defeat an objection or, by owning all the other counted wallets, read the last ballot. No contract can see this.
 - **R3. Sharing with holders happens at one moment.** After a creator disappears, each of the ten parts goes to whoever holds the token right then. Somebody can buy shortly before and sell shortly after. Borrowed money may make this possible inside one transaction. We have not tried it. Paying in ten parts and the token's own tax make it less attractive, but on a token with little liquidity they may not be enough.
 - **R4. OpenFour can upgrade its ForwardVault.** Whoever controls that upgrade could redirect royalty that has not reached The Coil yet. What is already held is out of reach.
 - **R5. No admin, no upgrade.** Nobody can take the money or change the rules, and nobody can repair a bug in a token that is already launched. F1 shows what that costs.
+- **R6. An objection only delays, and a creator can fake presence or buy votes with the first release.** These follow from the rules and are not bugs. The numbers are in [PRIVACY.md, Limits](PRIVACY.md#limits).
 
 Smaller points:
 

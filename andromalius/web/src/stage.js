@@ -10,7 +10,7 @@ K.seg = (p, a, b) => K.ease(K.clamp((p - a) / (b - a)));
 K.steps = p => [0, 1, 2, 3].reduce((n, i) => n + K.seg(p, .33 + i * .055, .33 + i * .055 + .042), 0);
 
 // On the start page the scroll position is the script. On a token page the vault is: p is set from what the contracts say.
-export const live = { p: null, voters: 0, bare: false, red: 0, cut: 0 };
+export const live = { p: null, voters: 0, bare: false, red: 0, cut: 0, gone: 0 };
 {
 const { clamp, mix, seg, ease, rnd } = K, TAU = Math.PI * 2, $ = q => document.querySelector(q), stage = $('.stage'), track = $('.track'), cv = $('#c');
 const gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
@@ -238,7 +238,7 @@ function draw(p, t, dt, vel) {
     const loom = late ? back : seg(p, .12, .23); put('lord', .42 + sw(3, .02, .5), -1.32 - loom * .12 + sw(4, .015, .7), 1.75, sw(5, .012, .6) - .02, -1, mix(.62, .2, loom), .4 * loom);
     const creep = seg(p, .165, .24), snap = seg(p, .247, .262), reach = creep * (1 - snap) + (stepsNow > 0 && !late ? .5 : 0) * (1 - clamp(stepsNow - 3.8) * 5), away = seg(p, .885, .94), wrapT = lv && live.bare ? 0 : late ? 1 : clamp((p - .125) / .1);
     // gold in the urn, one layer less after each release
-    for (let i = 0; i < 17; i++) { const row = i < 6 ? 0 : i < 11 ? 1 : i < 15 ? 2 : 3, col = i - [0, 6, 11, 15][row], n = [6, 5, 4, 2][row], o = clamp(stepsNow - (3 - row)); if (o < .5) put('coin', (col - (n - 1) / 2) * .115, -.88 - row * .085 + o * .2, .15, i * 1.7, 1, 0, 1 - o * 2); }
+    for (let i = 0; i < (lv && p > .95 ? 17 * (1 - live.gone) : 17); i++) { const row = i < 6 ? 0 : i < 11 ? 1 : i < 15 ? 2 : 3, col = i - [0, 6, 11, 15][row], n = [6, 5, 4, 2][row], o = clamp(stepsNow - (3 - row)); if (o < .5) put('coin', (col - (n - 1) / 2) * .115, -.88 - row * .085 + o * .2, .15, i * 1.7, 1, 0, 1 - o * 2); }
     put('urn', 0, -.5, .95, sw(7, .004), 1);
     const o4 = [0, 1, 2, 3].map(i => clamp(stepsNow - i)), below = i => o4.slice(0, i).reduce((a, b) => a + b, 0), above = i => o4.slice(i + 1).reduce((a, b) => a + b, 0), HR = [.56, .64, .65, .56], bands = o4.map((o, i) => { const e = ease(o), slot = i - below(i), a = Math.floor(slot), RH = mix(HR[clamp(a, 0, 3)], HR[clamp(a + 1, 0, 3)], slot - a), c = above(i); return { R: mix(RH, .76 + c * .085, e), y: mix(-.16 - slot * .185, .05 + c * .05, e) - Math.sin(o * Math.PI) * .06, sag: mix(.09, .13, e), grow: ease(clamp(wrapT * 2.4 - i * .32)), e }; }), crawl = t * .05 + p * 14 + stepsNow * .8;
     const low = bands[0], tw = .088, tail = []; if (low.grow > .5) for (let i = 0; i <= 26; i++) { const s = i / 26, a = -.5 + s * 3.4; tail.push([-low.R - .02 - .3 * s - Math.sin(a) * .06 * s + .1, low.y + .07 + .05 * Math.sin(s * 3) - s * s * .1 + sw(s * 4, .012 * s, 1.6), tw * (1 - s * .93) * (low.grow - .5) * 2]); } if (tail.length) rope(tail.reverse(), crawl);

@@ -6,6 +6,7 @@ export const RPC = ['https://bsc-testnet-rpc.publicnode.com', 'https://data-seed
 export const EXPLORER = 'https://testnet.bscscan.com';
 export const DEMO = '0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F'; // Silver Serpent
 export const QUICK = '0x40d5A414C532ffE88B3F8Df6248EbE36a5535660'; // Quick Serpent, one step lasts two minutes
+export const SILENT = '0xa3BB1AF1643503449d290F250e47c890eF6B2283'; // Silent Serpent, its creator was away for longer than its five minutes
 export const DIRECT = '0x3446FBE4fB5A8D71Dd79e8A4665A117B6A155750'; // same launch contracts, no vault
 export const COIL_TEMPLATE = '0xFa9FE8e07E8A40F60649fC867F260b847eC10702'; // it makes one copy of The Seal per vault
 export const GAP_COIL = '0xF11E5B71E01bE99A0E6535EbDd3118E49B90ff50'; // same calls, but a creator can avoid the count, see SECURITY.md F1

@@ -9,5 +9,5 @@ export async function POST(request) {
   if (!from || from !== request.headers.get('host')) return reply([403, { error: 'origin' }]);
   const text = await request.text(); if (text.length > 200) return reply([400, { error: 'address' }]);
   let address; try { address = JSON.parse(text).address; } catch { /* not JSON */ }
-  return reply(await give({ address, ip: request.headers.get('x-real-ip') ?? '', account, rpc: 'https://bsc-testnet-rpc.publicnode.com' }));
+  return reply(await give({ address, ip: request.headers.get('x-real-ip') ?? '', account, rpc: ['https://bsc-testnet-rpc.publicnode.com', 'https://data-seed-prebsc-1-s1.bnbchain.org:8545'] }));
 }

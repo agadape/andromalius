@@ -2,7 +2,7 @@
 
 <p align="center">
 <a href="https://andromalius.vercel.app"><b>Live app</b></a> ·
-<a href="https://andromalius.vercel.app/#try"><b>Try a sealed vote, no wallet</b></a> ·
+<a href="https://andromalius.vercel.app/#0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F"><b>Seal a real ballot, no wallet needed</b></a> ·
 <a href="andromalius/PRIVACY.md">Privacy and limits</a> ·
 <a href="andromalius/SECURITY.md">Security review</a> ·
 <a href="SPIKE_LOG.md">Every experiment, with transactions</a>
@@ -20,10 +20,10 @@ Built for the BNB Privacy Hackathon, Four.meme track "Private Moves, Public Meme
 
 | | What to do | Needs a wallet |
 | --- | --- | --- |
-| 1 | [Try a sealed vote](https://andromalius.vercel.app/#try): take a seat among five holders and open the verdict. This is a rehearsal with a made-up token | No |
-| 2 | [Rewind a real Four.meme token](https://andromalius.vercel.app/#replay): see when its creator was really paid, read from BNB Chain, and what would have been released by the same day | No |
-| 3 | [See what an answer gives away](https://andromalius.vercel.app/#privacy): hand wallets to the creator and watch when your ballot can be read | No |
-| 4 | [Open a live testnet token](https://andromalius.vercel.app/#0x40d5A414C532ffE88B3F8Df6248EbE36a5535660): sealed ballots are waiting in it. Seal your own: the page can make a guest wallet with test BNB and free test tokens | No, a guest wallet will do |
+| 1 | [Seal a real ballot](https://andromalius.vercel.app/#0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F) on a live testnet token. The page can make a guest wallet with test BNB and free test tokens, and Zama's encryption is the real one | No, a guest wallet will do |
+| 2 | [Play the rehearsal](https://andromalius.vercel.app/#try): a whole vote with a made-up token, from the question to the verdict. Nothing is sent | No |
+| 3 | [Rewind a real Four.meme token](https://andromalius.vercel.app/#replay): see when its creator was really paid, read from BNB Chain, and what would have been released by the same day | No |
+| 4 | [See what an answer gives away](https://andromalius.vercel.app/#privacy): hand wallets to the creator and watch when your ballot can be read | No |
 | 5 | [Launch your own token](https://andromalius.vercel.app/#launch) with two-minute steps, buy some, seal a ballot and ask for your royalty | No, a guest wallet will do |
 
 <p align="center"><img src="docs/steps.jpg" alt="The four steps, shown as a shadow play" width="49%"> <img src="docs/token.jpg" alt="The page of a live test token" width="49%"></p>
@@ -83,6 +83,8 @@ sequenceDiagram
 | Delays in a row | Two at most | Holders can slow a creator down, but never take the money |
 | Creator silent for too long | Royalty goes to all holders in 10 parts | The money cannot be stuck behind a lost key |
 
+**What an objection can and cannot do.** If every holder objected every time, and the creator asked as early as possible, three quarters would still be paid after about three steps and everything after about six, instead of four. An objection costs a creator time and tells them that a clear majority of the counted tokens is unhappy. It is not a way to take the royalty away.
+
 ## Why it needs encryption
 
 Take the encryption away and the product breaks:
@@ -103,6 +105,23 @@ With Zama's FHEVM the contract adds and compares ballots without opening them. T
 ### We attacked our own vote
 
 On our own test token we played the curious creator. Opening ballots, copying them, calculating with them, and guessing from size, gas or timing did not work. **One attack did: a creator who secretly owns all the other wallets in a count can read the last ballot.** With ten or more real holders, one answer proves a chosen ballot in less than 1% of cases in our model. We could not remove this limit, so the app says it openly. The method and the numbers are in [PRIVACY.md](andromalius/PRIVACY.md).
+
+## How it differs from the closest projects
+
+Two other projects of this hackathon are close, and we credit both. This is what their public repositories said on 27 December 2026.
+
+| | Andromalius | [Nobody Moves](https://github.com/chotimontheway/nobody-moves) | [AgentID Milestone Vault](https://github.com/boowenchen/openfour-agentid-vault) |
+| --- | --- | --- | --- |
+| What is decided | When a creator's royalty is paid | Whether a group of holders locks its tokens together | No vote. The creator's share opens on a schedule |
+| OpenFour tax tokens, the ones that pay a royalty | Needs one | Refused | Needs one |
+| Tokens that already exist | No, chosen at launch | Yes | No, chosen at launch |
+| Encrypted ballots with Zama | Yes | Yes | No |
+| How long a ballot counts | In every release, until its owner changes it or leaves | For one room | |
+| What becomes public | One yes or no for each release | One yes or no for each room | |
+| If the creator is gone | The royalty goes to all holders in ten parts | Not its subject | The unpaid share goes to a community treasury |
+| Try it without a wallet | Yes, with a real ballot on testnet | Yes, in a practice room on testnet | We found no website |
+
+Nobody Moves asks holders to make a promise to each other. Andromalius asks them about somebody else's money, so the person with a reason to pressure voters is the one who gets paid. That is why a ballot here waits from release to release, and the creator never learns how much objection is waiting.
 
 ## Business model
 
@@ -187,7 +206,7 @@ Decisions that took the most thought:
 
 ## Security
 
-**64 contract tests pass**, five of them for the testnet handout. Among them are random stories checked against a plain copy of the rules. We planted 12 faults on purpose, one at a time, and the tests caught all 12. [Slither](https://github.com/crytic/slither) reported 39 entries, which we went through one by one.
+**65 contract tests pass**, five of them for the testnet handout. Among them are random stories checked against a plain copy of the rules. We planted 12 faults on purpose, one at a time, and the tests caught all 12. [Slither](https://github.com/crytic/slither) reported 39 entries, which we went through one by one.
 
 Our own line-by-line review found one real bug that the tools missed. A creator could complete the 5% with a second wallet, pull it out after the window, and be paid without a count. It is fixed and has its own test. We deployed the fixed contracts the same day and compared both on testnet, right after a window ended: the old contracts would let the creator's wallet leave, the new ones refuse.
 
@@ -200,17 +219,19 @@ The findings, and the risks we accept, are in [SECURITY.md](andromalius/SECURITY
 | What happened | Proof |
 | --- | --- |
 | Objection passed and the release was delayed, through the website | [transaction](https://testnet.bscscan.com/tx/0x446d63cc6fe89917b0cf728dbe2a9af4c8551009a76b25c1badafa8d749dc112) |
-| The next release was paid without anybody voting again | [transaction](https://testnet.bscscan.com/tx/0xaee1d8a054a5c0db38baa4b700c5d852eea95c85693061bbb7a05980375af280) |
+| Two of the five wallets seal again, one with a new answer, and the next release is paid. The other three ballots count again by themselves | [transaction](https://testnet.bscscan.com/tx/0xaee1d8a054a5c0db38baa4b700c5d852eea95c85693061bbb7a05980375af280) |
 | Fixed contracts: [creator asks](https://testnet.bscscan.com/tx/0x253d5d81afc4fa6315ecb5f0d30c4991f21474e45e6d9ce2dac35a68a7c694af), the objection passes, the release is delayed | [transaction](https://testnet.bscscan.com/tx/0x8036c8c118d4c230e466e092839ca60103dff913ef531d5260535420b64153fc) |
 | Fixed contracts: two wallets seal again and the next release is paid | [transaction](https://testnet.bscscan.com/tx/0xc1023eda3445f8b0e6e0fa75772ea7d75b1f9d7fbafba11a56697b5b30ba4f5d) |
 | A ballot sealed with MetaMask on the public site | [transaction](https://testnet.bscscan.com/tx/0x642dc616b76d7b345682c640b1f24b605f134d90c81c77c40c1223f1e2fb76c6) |
 | A ballot sealed on the public site with a guest wallet, by a script in a phone-sized browser | [transaction](https://testnet.bscscan.com/tx/0x0403110597762102861e5fadca308c9c8f2f0ae00c923ffb79c3d657b4e96316) |
 | A verdict opened with MetaMask on the public site, signed by Zama | [transaction](https://testnet.bscscan.com/tx/0x1aef899f56fd81aa63eec61d2fde0f4029a9fc39e90ea8d3bac688cc7a4a8319) |
+| A creator [launches](https://testnet.bscscan.com/tx/0xdf14d25486ad75814f640fea9a4ba5fae6c59786fb98a7a6dd8d65689500f721) and stays silent for longer than the five minutes of this [test token](https://andromalius.vercel.app/#0xa3BB1AF1643503449d290F250e47c890eF6B2283). Holders share the held royalty in ten parts, and all of it reaches them | [first part](https://testnet.bscscan.com/tx/0x51509ab7d5d84c3627c00da2fef4fb4da339e77b94271f3eab4937e9875809e7), [last part](https://testnet.bscscan.com/tx/0x2e6568ec1bca2ee492b9db87cc633a0a45f43910961b2e5500d7c29f17a9d754) |
+| Two of them collect, one with tokens still locked in a ballot | [transaction](https://testnet.bscscan.com/tx/0x9a98c5972c1b0b7af6065236a3c14ada8c61b4f728dcdf060d536af4ef23e0c5), [transaction](https://testnet.bscscan.com/tx/0x85f9ddd03edf7b756b261fd2f8eca5dd871516501c0caafa6c249ec97888ac42) |
 | Our attack that read the last ballot | [transaction](https://testnet.bscscan.com/tx/0xdcab605c09dd70c63cfd10b6fc08e6f9e80deeb431e55b9582f1b9c2793d2f3a) |
 
 All wallets in these rounds belong to the team. The tokens were launched on our own copy of OpenFour, made with their fork kit, because the official testnet only accepts launches signed by the Four.meme API.
 
-**Not shown on testnet yet:** a round with independent holders, sharing the royalty after a creator disappears (it ran on a local copy of BSC testnet), and the website on a real phone.
+**Not shown on testnet yet:** a round with independent holders, a release that is paid without a count after two delays (contract tests only), and the website on a real phone.
 
 ## Run it
 

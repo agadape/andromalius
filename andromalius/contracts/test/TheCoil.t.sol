@@ -91,6 +91,25 @@ contract TheCoilTest is SealBase {
         assertEq(address(coil).balance, 0);
     }
 
+    /// The most that holders can do. Everybody objects every time, and the creator asks as early as the rules allow.
+    function test_limit_constantObjectionOnlyDelays() public {
+        _five(5);
+        uint256[6] memory has = [uint256(0), 0, 3 ether, 3 ether, 3 ether, 4 ether];
+        for (uint256 i; i < 6; i++) {
+            uint256 next = coil.nextRequestAt();
+            vm.warp(next == 0 ? uint256(coil.start()) + 7 days : next);
+            if (coil.delays() < 2) {
+                _round(true);
+            } else {
+                vm.prank(creator);
+                coil.request(); // the third request in a row is paid at once
+            }
+            assertEq(creator.balance, has[i]);
+        }
+        assertLt(block.timestamp, uint256(coil.start()) + 45 days); // six steps of a week and a few windows of a day
+        assertEq(address(coil).balance, 0);
+    }
+
     function test_silenceMeansPaid() public {
         _skip(7 days);
         vm.prank(creator);

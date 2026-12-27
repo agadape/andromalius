@@ -5,6 +5,7 @@ import { calendar } from '../src/calendar.js';
 import { need, proven, guess } from '../src/odds.js';
 import { helpers } from '../src/chain.js';
 import { POST } from '../api/guest.js';
+import { privateKeyToAccount } from 'viem/accounts';
 import { give, PER_HOUR } from '../api/_purse.js';
 
 const R = 3, O = 4, run = (states, now = {}) => outcomes(states.map((state, i) => ({ id: i + 1, state, closedAt: 9, end: 8 })), { last: states.length, pending: 0n, delays: 0, ...now }).map(r => r.what).reverse().join(' ');
@@ -60,4 +61,18 @@ test('without a key there is no gift', async () => assert.deepEqual(await post(J
 test('one connection gets six gifts an hour', async () => {
   const account = { address: someone }, rpc = 'http://127.0.0.1:1', at = now => give({ address: someone, ip: 'a', account, rpc, now, tries: 0 }).then(r => r[0]), all = await Promise.all(Array.from({ length: PER_HOUR + 1 }, () => at(1)));
   assert.deepEqual(all, [...Array(PER_HOUR).fill(503), 429]); assert.equal((await give({ address: someone, ip: 'b', account, rpc, now: 1, tries: 0 }))[0], 503); assert.equal(await at(3600e3 + 2), 503);
+});
+
+test('a full node does not stop the test BNB, the next node sends it', async () => {
+  const real = globalThis.fetch, sent = [], account = privateKeyToAccount(`0x${'11'.repeat(32)}`), to = `0x${'5'.repeat(40)}`;
+  globalThis.fetch = async (url, o) => {
+    const node = String(url.url ?? url), q = JSON.parse(o.body), answer = ({ id, method, params }) => {
+      const ok = result => ({ jsonrpc: '2.0', id, result });
+      if (method === 'eth_sendRawTransaction') { sent.push(node); return node.includes('full') ? { jsonrpc: '2.0', id, error: { code: -32003, message: 'txpool is full' } } : ok(`0x${'ab'.repeat(32)}`); }
+      return ok({ eth_chainId: '0x61', eth_getBalance: params?.[0]?.toLowerCase() === to ? '0x0' : '0xde0b6b3a7640000', eth_getTransactionCount: '0x7', eth_getBlockByNumber: { baseFeePerGas: '0x0', number: '0x1', timestamp: '0x1', transactions: [] } }[method] ?? '0x5f5e100');
+    };
+    return Response.json(Array.isArray(q) ? q.map(answer) : answer(q));
+  };
+  try { assert.deepEqual(await give({ address: to, ip: 'full', account, rpc: ['http://full.test', 'http://free.test'], tries: 1 }), [200, { hash: `0x${'ab'.repeat(32)}` }]); } finally { globalThis.fetch = real; }
+  assert.deepEqual([sent[0].includes('full'), sent.at(-1).includes('free')], [true, true]);
 });

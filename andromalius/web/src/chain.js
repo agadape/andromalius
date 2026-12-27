@@ -1,9 +1,20 @@
 // Reads and writes. No keys, no server: the page talks to a public BSC node and to the visitor's own wallet.
-import { createPublicClient, createWalletClient, custom, fallback, http, parseAbi, keccak256, getAddress, getContractAddress, isAddress, zeroHash, BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from 'viem';
+import { createPublicClient, createWalletClient, custom, http, parseAbi, keccak256, getAddress, getContractAddress, isAddress, zeroHash, BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from 'viem';
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts';
 import { CHAIN, RPC, COIL_TEMPLATE, GAP_COIL, FIRST_COIL, TOKEN_TEMPLATES, VAULTS, CORE, TOOLS, HANDOUT, FORWARD_CODE, FORWARD_BEACON } from './config.js';
 
-export const pub = createPublicClient({ chain: CHAIN, transport: fallback(RPC.map(u => http(u, { timeout: 12000, retryCount: 2 }))), pollingInterval: 1500, batch: { multicall: { batchSize: 4096 } } });
+// Public nodes are sometimes slow. If one is silent for 2.5 seconds the next is asked as well, and the one that answered last is asked first from then on.
+let best = 0; const nodes = RPC.map(u => http(u, { timeout: 8000, batch: { batchSize: 40 } })({ chain: CHAIN, retryCount: 0 }));
+const ask = args => new Promise((ok, no) => {
+  const order = [best, ...nodes.keys()].filter((n, i, l) => l.indexOf(n) === i); let next = 0, waiting = 0, timer;
+  const go = () => {
+    clearTimeout(timer); if (next >= order.length) return; const n = order[next++]; waiting++; timer = setTimeout(go, 2500);
+    nodes[n].request(args).then(r => { clearTimeout(timer); best = n; ok(r); }, e => { waiting--; if (e.code === 3 || /revert/i.test(e.message)) { clearTimeout(timer); no(e); } else if (next < order.length) go(); else if (!waiting) no(e); });
+  };
+  go();
+});
+const relay = custom({ request: ask }, { retryCount: 2 });
+export const pub = createPublicClient({ chain: CHAIN, transport: relay, pollingInterval: 1500, batch: { multicall: { batchSize: 4096 } } });
 const UNIT = 10n ** 18n, BEACON_SLOT = '0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50';
 
 const TOKEN = parseAbi(['function name() view returns (string)', 'function symbol() view returns (string)', 'function totalSupply() view returns (uint256)', 'function founder() view returns (address)', 'function rateHolder() view returns (uint256)',
@@ -26,42 +37,58 @@ const clone = a => `0x363d3d373d3d3d363d73${a.slice(2).toLowerCase()}5af43d82803
 const read = (address, abi, functionName, args = []) => pub.readContract({ address, abi, functionName, args });
 const pause = ms => new Promise(ok => setTimeout(ok, ms));
 
+const checked = new Map(); // what makes a token held is code that cannot change, so one visit checks each token once
 /** Is this token's royalty really held? Answers with a reason, and never trusts what the token says about itself. */
-export async function inspect(input) {
+export async function inspect(input, guess) {
+  const a = isAddress(input, { strict: false }) ? getAddress(input.toLowerCase()) : '', t = checked.get(a) ?? await examine(input, guess);
+  if (t.ok) checked.set(a, t); return t;
+}
+// `guess` names the vault contracts before the token has. It only saves waiting: it is dropped unless the chain gives the same addresses.
+async function examine(input, guess) {
   if (!isAddress(input, { strict: false })) return { ok: false, why: 'address' };
   // asked in parallel because each trip to a public node is slow; nothing is believed until the code checks pass
-  const token = getAddress(input.toLowerCase()), maybe = p => p.catch(() => undefined);
+  const token = getAddress(input.toLowerCase()), maybe = p => p.catch(() => undefined), soon = p => { p?.catch(() => {}); return p; };
+  const vaultOf = a => Promise.all([pub.getCode({ address: a }), pub.getStorageAt({ address: a, slot: BEACON_SLOT }), maybe(read(a, FORWARD, 'clonedVault'))]);
+  const coilOf = a => Promise.all([pub.getCode({ address: a }), maybe(read(a, COIL, 'taxVaultToken')), maybe(read(a, COIL, 'seal'))]);
+  const vaultSoon = soon(guess && vaultOf(guess.vault)), coilSoon = soon(guess && coilOf(guess.coil));
+  const termsSoon = soon(Promise.all([read(CORE, MARKET, 'tokens', [token]), read(token, TOKEN, 'rateFounder'), read(token, TOKEN, 'minDispatchQuote')]));
   const [code, name, symbol, founder, supply, holderShare] = await Promise.all([pub.getCode({ address: token }), ...['name', 'symbol', 'founder', 'totalSupply', 'rateHolder'].map(f => maybe(read(token, TOKEN, f)))]);
   if (!code) return { ok: false, why: 'empty', token };
   const base = { token, name, symbol };
   if (!TOKEN_TEMPLATES.some(t => clone(t) === code.toLowerCase())) return { ok: false, why: 'unknown', ...base };
   if (!founder || supply === undefined || holderShare === undefined) throw new Error('incomplete answer');
-  const [fcode, beacon, coil] = await Promise.all([pub.getCode({ address: founder }), pub.getStorageAt({ address: founder, slot: BEACON_SLOT }), maybe(read(founder, FORWARD, 'clonedVault'))]);
+  const [fcode, beacon, coil] = await (guess?.vault === founder ? vaultSoon : vaultOf(founder));
   if (!fcode || keccak256(fcode) !== FORWARD_CODE || !beacon?.toLowerCase().endsWith(FORWARD_BEACON.slice(2))) return { ok: false, why: 'direct', ...base };
   if (!coil) throw new Error('incomplete answer');
-  const [ccode, bound, seal] = await Promise.all([pub.getCode({ address: coil }), maybe(read(coil, COIL, 'taxVaultToken')), maybe(read(coil, COIL, 'seal'))]);
+  const [ccode, bound, seal] = await (guess?.coil === coil ? coilSoon : coilOf(coil));
   if (ccode?.toLowerCase() === clone(FIRST_COIL) && bound === token) return { ok: false, why: 'first', ...base };
   const gap = ccode?.toLowerCase() === clone(GAP_COIL);
   if (!gap && ccode?.toLowerCase() !== clone(COIL_TEMPLATE) || bound !== token) return { ok: false, why: 'other', ...base };
   if (!seal) throw new Error('incomplete answer');
-  const [deal, royalty, least] = await Promise.all([read(CORE, MARKET, 'tokens', [token]), read(token, TOKEN, 'rateFounder'), read(token, TOKEN, 'minDispatchQuote')]);
+  const [deal, royalty, least] = await termsSoon;
   return { ok: true, gap, royalty, least, sale: deal[17] ? { vault: deal[10], goal: deal[8] } : null, coil, seal, supply: supply / UNIT, holderShare: Number(holderShare), ...base };
 }
 
 // ---------------------------------------------------------------- every held token
 // One contract of OpenFour makes all royalty vaults, so their addresses follow from its counter. That needs no server, no list of ours and no old logs, which public nodes throw away.
-const checked = new Map(), many = async (addresses, abi, functionName) => {
+const known = new Map(), many = async (addresses, abi, functionName) => {
   const out = []; for (let i = 0; i < addresses.length; i += 400) { const r = await pub.multicall({ contracts: addresses.slice(i, i + 400).map(address => ({ address, abi, functionName })), batchSize: 0 }); if (r.every(x => x.error)) throw new Error('incomplete answer'); out.push(...r.map(x => x.result)); } return out; };
 /** Every token held by The Coil, newest first. A vault says which token it serves, and each one still has to pass `inspect`. `missed` counts those that could not be read. */
-export async function held() {
+let scan = null;
+export const held = () => scan ??= search().finally(() => { scan = null; });
+async function search() {
   const made = await pub.getTransactionCount({ address: VAULTS }), vaults = Array.from({ length: made - 1 }, (_, i) => getContractAddress({ from: VAULTS, nonce: BigInt(made - 1 - i) }));
-  const coils = (await many(vaults, FORWARD, 'clonedVault')).filter(Boolean), [seals, bound] = await Promise.all([many(coils, COIL, 'seal'), many(coils, COIL, 'taxVaultToken')]), found = bound.filter((t, i) => t && seals[i]); let missed = 0;
-  for (let i = 0; i < found.length; i += 6) await Promise.all(found.slice(i, i + 6).map(async a => { if (!checked.has(a)) try { checked.set(a, await inspect(a)); } catch { missed++; } }));
-  return { tokens: found.map(a => checked.get(a)).filter(t => t?.ok), missed };
+  // An old vault keeps its token for good. The newest are read again each time, in case one was still being made.
+  const unread = vaults.filter((v, i) => i < 10 || !known.has(v)), clones = unread.length ? await many(unread, FORWARD, 'clonedVault') : [], pairs = unread.map((vault, i) => ({ vault, coil: clones[i] })).filter(x => x.coil), coils = pairs.map(x => x.coil);
+  const [seals, bound] = coils.length ? await Promise.all([many(coils, COIL, 'seal'), many(coils, COIL, 'taxVaultToken')]) : [[], []];
+  for (const v of unread) known.set(v, null); pairs.forEach((x, i) => { if (bound[i] && seals[i]) known.set(x.vault, { ...x, token: bound[i] }); });
+  const found = vaults.map(v => known.get(v)).filter(Boolean); let missed = 0;
+  const tokens = await Promise.all(found.map(x => inspect(x.token, x).catch(() => { missed++; })));
+  return { tokens: tokens.filter(t => t?.ok), missed };
 }
 /** The state of many tokens at one moment. */
 export async function glance(tokens, me) {
-  const [block, gas] = await Promise.all([pub.getBlock(), me ? pub.getBalance({ address: me }) : 0n]);
+  const block = pub.getBlock(), gas = me ? pub.getBalance({ address: me }) : 0n;
   return Promise.all(tokens.map(async t => ({ t, s: await load(t, me, { block, gas }) })));
 }
 
@@ -118,7 +145,7 @@ export async function gift(address, say) {
 export async function guest(say) {
   let key = kept(); if (!key) { key = generatePrivateKey(); try { localStorage.setItem(SPARE, key); } catch { /* then it lasts until the page is closed */ } }
   spare = privateKeyToAccount(key); const has = await gas(spare.address); if (has < LOW) await gift(spare.address, say).catch(e => { if (!has) throw e; });
-  const own = createWalletClient({ account: spare, chain: CHAIN, transport: http(RPC[0]) }); let next = 0;
+  const own = createWalletClient({ account: spare, chain: CHAIN, transport: relay }); let next = 0;
   return { request: async ({ method, params }) => {
     if (method === 'eth_requestAccounts' || method === 'eth_accounts') return [spare.address];
     if (method === 'eth_chainId') return `0x${CHAIN.id.toString(16)}`;

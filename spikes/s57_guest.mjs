@@ -22,7 +22,7 @@ try {
     for (const type of ['mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
   };
   await send('Page.navigate', { url: `${SITE}#${token}` }); await until('token page', `$('#act [data-do=connect]')`, 60);
-  await tap('#act [data-do=connect]'); await until('dialog', `$('#none').open`, 5); await shot('dialog');
+  await shot('page'); await tap(process.env.FROM ?? '#act [data-do=connect]'); await until('dialog', `$('#none').open`, 5); await shot('dialog');
   await tap('#none [data-guest]'); await until('guest wallet has free tokens and a form', `$('#ballot')&&$('#amt').value&&!$('#ballot button.wide').disabled`, 90); await shot('ready'); log(await says());
   await tap('#ballot label:nth-of-type(2)'); await tap('#ballot button.wide'); await until('ballot sealed', `$('#act [data-do=again]')`, 150); await shot('sealed'); log(await says());
   await tap('#wallet'); await nap(1500); await shot('menu'); log('menu:', await js(`return $('#purse').innerText.replace(/\\s+/g,' ')`));

@@ -69,6 +69,7 @@ The contract cannot tell whether two wallets belong to one person, so this is a 
 
 - **Locking tokens:** not locking already pays the creator, so people who lock are more likely to object. Ballots now stand for weeks and can change, which weakens the hint but does not remove it.
 - **Changes between two releases:** everyone sees who joined, left or sealed again. If only one wallet did, and the answer flipped, its ballot can be worked out. Holders who seal again without changing anything help to hide those who do change.
+- **Sealing again at a telling moment:** it costs a network fee, so few people do it for nothing. Someone who seals again right after bad news about the creator has probably changed their mind, and probably towards an objection. The encryption cannot hide the moment.
 - **Behaviour:** selling right after a release says something, whatever the ballot was.
 
 ## What the website sends out
@@ -85,6 +86,11 @@ The contract cannot tell whether two wallets belong to one person, so this is a 
 ## Limits
 
 - **Guest wallets are for trying the product.** They make it easy for one person to vote many times on our demo tokens, and six from one connection is no real barrier. A token of value has no free tokens and no such gifts.
+- **An objection buys time, not the money.** If everybody objected every time and the creator asked as early as possible, three quarters would be paid after about three steps and everything after about six, instead of four. The third request in a row is paid without a count, and by then three quarters are unlocked (`test_limit_constantObjectionOnlyDelays`).
+- **Being present is easy to fake.** One small transaction now and then (`checkIn`) is enough to count as present. A script can do that for years. Sharing with holders is for creators who lose their key or really stop, not for those who only do nothing.
+- **The first release can pay for votes.** A creator can use it to buy their own token, which is often cheap by then, spread it over many wallets and defeat later objections. Every wallet counts for 1% at most, but that only makes them use more wallets.
+- **Old ballots keep counting.** A ballot sealed on the first day still counts months later, even if its owner has forgotten it or lost the key. We chose this so that nobody has to show up for a release. The price is that an old opinion can decide a new question.
+- **The window is chosen by the creator, up to 30 days.** Locked tokens cannot leave from a request until its count, so a long window is a long lock. It is fixed at launch, and the page shows it next to the button that locks.
 - **Many wallets:** whoever holds enough tokens in enough wallets can delay a release. They gain nothing from the vault, and only two delays in a row are possible.
 - **The creator can vote too,** also from many wallets. A creator with a large share can defeat an objection.
 - **Low interest pays the creator.** If the locked tokens count for less than 5% of supply, the release goes through. Of 34 real tokens we read, 13 could have reached that if every holder took part. Among those with 100 holders or more it was 9 of 10.

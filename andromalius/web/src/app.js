@@ -1,6 +1,6 @@
 import { live } from './stage.js';
 import { formatEther, parseEther } from 'viem';
-import { DEMO, QUICK, DIRECT, EXPLORER } from './config.js';
+import { DEMO, QUICK, SILENT, DIRECT, EXPLORER } from './config.js';
 import * as net from './chain.js';
 import { rewind } from './rewind.js';
 import { launch, PACES, TERMS } from './launch.js';
@@ -44,7 +44,7 @@ const HEAD = {
   asking: () => ['The creator is asking', `They want ${bnb(state.pending)}. The sealed ballots are counted in ${left(state.round.end)}.`],
   ended: () => ['The ballots are in', `The creator asked for ${bnb(state.pending)}. The verdict is still sealed.`],
   decided: () => state.round.state === ROUND.Objected ? ['The objection passed', 'The release waits one full step once the verdict is applied.'] : [few() ? 'Not enough ballots' : 'Not enough objected', 'The creator is paid once the verdict is applied.'],
-  abandoned: () => ['The gold stays with holders', 'The creator was silent for too long. The held royalty is shared in ten parts.'],
+  abandoned: () => parts(state) < 10 ? ['The gold stays with holders', 'The creator was silent for too long. The held royalty is shared in ten parts.'] : ['The holders got the gold', 'The creator was silent for too long. All ten parts of the held royalty went to the holders.'],
 };
 const NOT = {
   address: ['That is not an address', 'A token address starts with 0x and has 42 characters.'],
@@ -53,9 +53,10 @@ const NOT = {
   direct: ['No. The creator is paid directly', 'The royalty of this token goes straight to its receiver, with no steps and no ballots. It cannot be moved into The Coil later.'],
   other: ['No. Another vault holds it', 'This royalty goes through a vault, but not The Coil. This page cannot tell how it pays out.'],
   first: ['Held by our first version', 'This royalty is held, but with older voting rules that this page no longer speaks.'],
-  offline: ['BNB Chain did not answer', 'Check your connection and try again.'],
+  offline: ['BNB Chain did not answer', 'Check your connection. This page keeps trying.'],
 };
 const label = t => `<p class="who">${t.name ? `${esc(t.name)}${t.symbol && t.symbol !== t.name ? ` (${esc(t.symbol)})` : ''}, ` : ''}<a href="${EXPLORER}/address/${t.token}" target="_blank" rel="noreferrer">${short(t.token)}</a> <button class="copy" data-copy="${t.token}" aria-label="Copy the token address">Copy</button></p>`;
+const parts = s => s.dripsLeft === 1 && !s.balance ? 10 : 10 - s.dripsLeft; // the contract stays at one after the last part
 const act = (what, words) => me ? `<button data-do="${what}">${words}</button>` : '<button data-do="connect">Connect wallet</button>';
 const POOR = () => `<p>This wallet has almost no test BNB, and every transaction needs a little. It is free.</p><button data-do="gift">Send me a little test BNB</button><p>If you need more:</p><ul class="ways-in"><li><a href="https://t.me/bnbchain_official_bot" target="_blank" rel="noreferrer">Ask the BNB Chain bot on Telegram</a><span>Write: I would like to get tBNB to my wallet ${me}</span><button data-copy="I would like to get tBNB to my wallet ${me}">Copy this message</button></li><li><a href="https://www.bnbchain.org/en/testnet-faucet" target="_blank" rel="noreferrer">Or use the BNB Chain faucet</a><span>It wants to see 0.002 real BNB in the same wallet first.</span></li></ul><p><a href="#try">The rehearsal</a> needs nothing.</p>`;
 const people = n => n === 1 ? '1 wallet' : `${n} wallets`;
@@ -64,7 +65,7 @@ const people = n => n === 1 ? '1 wallet' : `${n} wallets`;
 const weight = () => { const s = state, enough = s.counted >= s.quorum; return `<p>${s.voters ? `${people(s.voters)} ${s.voters === 1 ? 'has a sealed ballot' : 'have sealed ballots'} in place, counting for ${percent(s.counted, token.supply)}% of the supply.` : 'No ballots are in place yet.'} ${enough ? 'That is enough for a count.' : 'Below 5%, a release goes through without a count.'}</p>`; };
 const form = m => `<form id="ballot" novalidate><fieldset class="pick"><legend>${m.locked ? 'What should your ballot say from now on?' : 'Should the creator get the next releases?'}</legend><label><input type="radio" name="b" value="pass">Let them pass</label><label><input type="radio" name="b" value="object">Object</label></fieldset>
   ${m.locked ? '' : '<div><label for="amt">Tokens to lock</label><div class="row"><input id="amt" inputmode="numeric" autocomplete="off"><button type="button" class="quiet" data-do="all">Use the most that counts</button></div></div>'}
-  <button class="wide">${m.locked ? 'Seal it again' : 'Lock tokens and seal my ballot'}</button>${m.locked ? '<button type="button" class="quiet wide" data-do="keep">Keep it as it is</button>' : '<p class="note" id="hint"></p>'}</form>`;
+  ${m.locked ? '' : `<p class="note">When the creator asks for a release, locked tokens stay for ${span(state.voteTime)} and until somebody starts the count, which you can do too. At any other time you can take them back.</p>`}<button class="wide">${m.locked ? 'Seal it again' : 'Lock tokens and seal my ballot'}</button>${m.locked ? '<button type="button" class="quiet wide" data-do="keep">Keep it as it is</button>' : '<p class="note" id="hint"></p>'}</form>`;
 
 // ---------------------------------------------------------------- the panel is the gilded side of the screen: gates for the steps, envelopes for the ballots
 const SKULL = '<path class="tongue" d="M-34 6-58 10M-58 10l-9-6M-58 10l-8 7" stroke="#ff3a12" stroke-width="2.600"/><path d="M8-14c-8-10-6-20 2-30-2 12 4 16 8 20-1-9 3-15 9-20-3 12 2 18 3 28Z" fill="#170509" stroke="#ffb52e" stroke-width="1.4"/><path d="M12-15C-4-24-24-16-40-3c-3 4-1 8 4 9l22 1C-4 18 6 16 14 13Z" fill="#170509" stroke="#ffc05a" stroke-width="2"/><path d="M-20-6q9-9 18-1-9 6-18 1Z" fill="#ffe08a"/><circle cx="-11" cy="-6" r="2.600" fill="#c0170c"/>';
@@ -130,10 +131,11 @@ function hang(box) {
 }
 const ropes = [...document.querySelectorAll('.hung')], rehang = () => { if (!document.body.classList.contains('live')) ropes.forEach(hang); }; new ResizeObserver(rehang).observe($('ask'));
 // one envelope for each wallet, as many as fit; an empty frame is a seat that is still free
-const seals = (n, free = 0) => n + free ? `<div class="seals" aria-hidden="true">${NOTE.repeat(Math.min(n, 9))}${NOTE.replace('<svg', '<svg class="free"').repeat(free)}</div>` : '';
+const seals = (n, free = 0) => n + free ? `<div class="seals" aria-hidden="true">${`<i>${NOTE}</i>`.repeat(Math.min(n, 9))}${`<i class="free">${NOTE}</i>`.repeat(free)}</div>` : '';
 
 // The token is still on OpenFour's curve: ten coins for how much of the goal is in, and a way to buy.
 const sale = s => { const n = Math.min(10, Math.round(Number(s.sale.raised * 100n / s.sale.goal) / 10)); return `<p>Still on sale. ${bnb(s.sale.raised)} of ${bnb(s.sale.goal)} raised.</p><div class="parts" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < n ? '' : ' class="gone"'}></i>`).join('')}</div>${s.mine ? `<form id="buy" novalidate><label for="pay">Test BNB to spend</label><div class="row"><input id="pay" inputmode="decimal" autocomplete="off"><button>Buy tokens</button></div></form>${s.mine.tokens ? `<p>You hold ${whole(s.mine.tokens)} tokens.</p>` : ''}` : ''}`; };
+const invite = () => state.free && !net.wallets().length ? 'Seal a ballot, no wallet needed' : `Connect wallet to ${state.sale ? 'buy or ' : ''}seal a ballot`;
 function holders(f) {
   const s = state, m = s.mine, out = [], open = f === 'idle' || f === 'asking';
   if (f === 'ended') out.push('<p>Anyone can open the verdict. It takes up to three confirmations. Only the final yes or no becomes public.</p>', act('count', 'Open the verdict'));
@@ -141,7 +143,7 @@ function holders(f) {
   if (f === 'idle' && s.delays >= 2) out.push('<p>Two objections in a row have passed, so the next release is paid without a count.</p>');
   if (s.sale) out.push(sale(s));
   if (open) out.push(seals(s.voters), weight());
-  if (open && !me) out.push(`<button data-do="connect">${s.free && !net.wallets().length ? 'Seal a ballot, no wallet needed' : `Connect wallet to ${s.sale ? 'buy or ' : ''}seal a ballot`}</button>`, s.free ? '<p>You get free test tokens here, enough for a full ballot.</p>' : '');
+  if (open && !me) out.push(`<button data-do="connect">${invite()}</button>`, s.free ? '<p>You get free test tokens here, enough for a full ballot.</p>' : '');
   if (m && m.gas < net.LOW) out.push(POOR());
   else if (open && m && !m.locked && m.tokens < s.cap && s.free && !m.had) out.push(`<p>You need tokens to seal a ballot. These are free and have no value.</p><button data-do="take">Get ${whole(token.supply / 100n)} test tokens</button>`);
   if (m?.locked) {
@@ -155,6 +157,7 @@ function holders(f) {
   if (m?.reward) out.push(`<p>Your locked tokens earned ${bnb(m.reward)} of holder rewards.</p>`, '<button class="quiet" data-do="reward">Collect it</button>');
   if (f === 'absent') out.push(token.holderShare ? act('share', 'Share the first part') : '<p>This token was launched without a holder share, so the royalty can only wait for the creator.</p>');
   if (f === 'abandoned' && s.balance) out.push(now() < s.nextDripAt ? `<p>The next part opens in ${left(s.nextDripAt)}.</p>` : act('share', 'Share the next part'));
+  if (f === 'abandoned' && !s.balance && !m?.claimable) out.push(me ? '<p>Nothing is waiting for this wallet.</p>' : `<p>Did you hold it while the parts were sent? Connect your wallet to see what is waiting for you.</p>`);
   if (m?.claimable) out.push(`<p>${bnb(m.claimable)} of holder rewards is waiting for you.</p>`, '<button data-do="claim">Claim rewards</button>');
   return out.join('');
 }
@@ -179,19 +182,19 @@ function draw() {
   }
   if (busy && phase() === 'decided') verdictUntil = Date.now() + 12000; // long enough to see it
   const s = state, f = phase(), [a, b] = HEAD[f](), open = opened(s);
-  live.bare = false; live.p = scene(f); live.voters = s.voters; live.red = s.round?.state === ROUND.Objected ? 1 : 0;
-  put('head', `<h2>${a}</h2><p>${b}</p>${label(token)}${token.gap ? '<p class="note">This vault runs our contracts of 23 December, which have a known bug: a creator can avoid the count. You can still use it and take your tokens back. Newer tokens are not affected.</p>' : ''}`);
-  put('facts', `<dl><div class="held"><dt>Held now</dt><dd>${bnb(s.balance)}</dd></div><div><dt>${s.abandoned ? 'Parts shared' : 'Paid to the creator'}</dt><dd>${s.abandoned ? `${10 - s.dripsLeft} of 10` : bnb(s.paid)}</dd></div></dl>
-    ${s.abandoned ? `<div class="parts" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < 10 - s.dripsLeft ? ' class="gone"' : ''}></i>`).join('')}</div>` : gates(open, i => i < open ? 'Open' : i === open ? `in ${left(s.start + (i + 1) * s.stepTime)}` : 'Closed')}
+  live.bare = false; live.p = scene(f); live.voters = s.voters; live.gone = s.abandoned ? parts(s) / 10 : 0; live.red = s.round?.state === ROUND.Objected ? 1 : 0;
+  put('head', `<h2>${a}</h2><p>${b}</p>${label(token)}${lead(f)}${token.gap ? '<p class="note">This vault runs our contracts of 23 December, which have a known bug: a creator can avoid the count. You can still use it and take your tokens back. Newer tokens are not affected.</p>' : ''}`);
+  put('facts', `<dl><div class="held"><dt>Held now</dt><dd>${bnb(s.balance)}</dd></div><div><dt>${s.abandoned ? 'Parts shared' : 'Paid to the creator'}</dt><dd>${s.abandoned ? `${parts(s)} of 10` : bnb(s.paid)}</dd></div></dl>
+    ${s.abandoned ? `<div class="parts" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i${i < parts(s) ? ' class="gone"' : ''}></i>`).join('')}</div>` : gates(open, i => i < open ? 'Open' : i === open ? `in ${left(s.start + (i + 1) * s.stepTime)}` : 'Closed')}
     ${s.coming && !s.abandoned ? `<p class="msg">${bnb(s.coming)} more is waiting inside the token. It arrives with the next trade.</p>` : ''}
     ${token.holderShare ? '' : '<p class="msg">Warning: this token has no holder share. If the creator disappears, the royalty cannot reach the holders.</p>'}`);
   $('tabs').hidden = false; for (const n of ['holders', 'creator']) $('t-' + n).setAttribute('aria-selected', n === tab); $('act').setAttribute('aria-labelledby', 't-' + tab);
   put('act', (tab === 'holders' ? holders(f) : creator(f)) + remind());
-  put('rules', `${history(s)}<details><summary>The rules of this vault</summary><p>A step takes ${span(s.stepTime)} and the ballots are counted ${span(s.voteTime)} after a request. Neither can be changed. The creator can ask once per step.</p><p>One wallet counts for 1% of the supply at most. A count needs 5%. An objection passes with 60% of what is counted.</p><p>An objection delays the release by one step. After two in a row, the next request is paid without a count.</p><p>If the creator does not show up before ${new Date(s.absentAfter * 1000).toLocaleDateString('en-GB', { dateStyle: 'medium' })}, the held royalty is shared with all holders in ten parts.</p><p>6% of the royalty goes to the makers of Andromalius before it reaches the vault.</p></details>${s.voters ? `<p class="note">${[DEMO, QUICK].some(d => d.toLowerCase() === token.token.toLowerCase()) ? 'We launched this token as a demo, and its first ballots came from our own wallets. ' : ''}<a href="${EXPLORER}/address/${token.seal}#events" target="_blank" rel="noreferrer">See the sealed ballots on BscScan</a></p>` : ''}`);
+  put('rules', `${history(s)}<details><summary>The rules of this vault</summary><p>A step takes ${span(s.stepTime)} and the ballots are counted ${span(s.voteTime)} after a request. Neither can be changed. The creator can ask once per step.</p><p>One wallet counts for 1% of the supply at most. A count needs 5%. An objection passes with 60% of what is counted.</p><p>An objection delays the release by one step. After two in a row, the next request is paid without a count. So if everybody objected every time, everything would still be paid after about six steps instead of four.</p><p>${s.abandoned ? 'The creator was away for too long. Now nobody can stop the sharing, not even the creator, and anyone can send the next part.' : `If the creator does not show up before ${new Date(s.absentAfter * 1000).toLocaleDateString('en-GB', { dateStyle: 'medium' })}, the held royalty is shared with all holders in ten parts.`}</p><p>6% of the royalty goes to the makers of Andromalius before it reaches the vault.</p></details>${s.voters ? `<p class="note">${[DEMO, QUICK, SILENT].some(d => d.toLowerCase() === token.token.toLowerCase()) ? 'We launched this token as a demo, and its first ballots came from our own wallets. ' : ''}<a href="${EXPLORER}/address/${token.seal}#events" target="_blank" rel="noreferrer">See the sealed ballots on BscScan</a></p>` : ''}`);
   tick(); fill(); lock();
   if (news) { say(...news); news = null; }
 }
-const lock = () => { for (const b of document.querySelectorAll('#act button, #act input')) b.disabled = busy; };
+const lock = () => { for (const b of document.querySelectorAll('#act button, #act input, #head .lead')) b.disabled = busy; };
 // The form is redrawn when the chain moves, so what was typed is kept in memory. It is never stored.
 const fill = () => { if ($('pay') && $('pay').value !== pay) $('pay').value = pay; const f = $('ballot'); if (!f) return; net.warmUp(token); if ($('amt') && $('amt').value !== amount) $('amt').value = amount; if (choice) f.elements.b.value = choice; hint(); };
 const typed = () => BigInt(amount.replace(/\D/g, '') || 0);
@@ -200,18 +203,22 @@ const secrecy = (all, mine) => { const s = state; if (all < s.quorum || !mine) r
 const most = () => state.mine.tokens < state.cap ? state.mine.tokens : state.cap;
 const hint = () => {
   const h = $('hint'); if (!h) return; const n = typed(), s = state;
-  h.textContent = n > s.mine.tokens ? `This wallet holds ${whole(s.mine.tokens)} tokens.` : n > s.cap ? `One wallet counts for ${whole(s.cap)} tokens at most. The rest would be locked for nothing.` : 'Your wallet and amount are public. Your choice is not. You can leave at any time, except while a release is being decided.';
+  h.textContent = n > s.mine.tokens ? `This wallet holds ${whole(s.mine.tokens)} tokens.` : n > s.cap ? `One wallet counts for ${whole(s.cap)} tokens at most. The rest would be locked for nothing.` : 'Your wallet and amount are public. Your choice is not.';
 };
 const say = (m, hash, wait = true) => { const el = $('say'); clearTimeout(sayTimer); if (m && hash && !wait) sayTimer = setTimeout(() => say(''), 15000); el.hidden = !m; el.replaceChildren(); if (!m) return; const s = document.createElement('span'); s.textContent = m; if (wait) s.className = 'wait'; el.append(s); if (hash) { const a = document.createElement('a'); a.href = `${EXPLORER}/tx/${hash}`; a.target = '_blank'; a.rel = 'noreferrer'; a.textContent = 'See it on BscScan'; el.append(' ', a); } };
 
 async function refresh() { if (!token?.ok) return; const mine = turn, s = await net.load(token, me); if (mine === turn) { clock = state = s; draw(); } }
+// What the page has already read about a token, shown at once while the chain is asked again.
+const seen = new Map(), note = (t, s) => { if (s) seen.set(t.token.toLowerCase(), { t, s }); };
 async function open(address) {
   $('stale').hidden = true;
   const mine = ++turn; token = state = null; verdictUntil = 0; choice = null; amount = ''; again = false; say('');
-  document.body.classList.add('live'); $('panel').hidden = false; $('tok2').value = address; scrollTo(0, 0); live.p ??= .215;
-  put('head', '<h2 class="wait">Reading the chain</h2>'); for (const i of ['facts', 'act', 'rules']) put(i, ''); $('tabs').hidden = true;
+  document.body.classList.add('live'); $('panel').hidden = false; $('tok2').value = ''; scrollTo(0, 0); live.p ??= .215;
+  const was = seen.get(address.toLowerCase());
+  if (was) { token = was.t; state = { ...was.s, mine: null, history: was.s.history ?? [] }; draw(); }
+  else { put('head', '<h2 class="wait">Reading the chain</h2>'); for (const i of ['facts', 'act', 'rules']) put(i, ''); $('tabs').hidden = true; }
   let t, s = null; try { t = await net.inspect(address); if (t.ok) s = await net.load(t, me); } catch (e) { console.error(e); t = { ok: false, why: 'offline' }; }
-  if (mine !== turn) return; token = t; state = s; if (s) clock = s; draw(); document.title = t.name ? `${t.name.slice(0, 40)}, Andromalius` : 'Andromalius';
+  if (mine !== turn) return; if (was && !s && t.why === 'offline') return $('stale').hidden = false; token = t; state = s; if (s) { clock = s; note(t, s); } draw(); document.title = t.name ? `${t.name.slice(0, 40)}, Andromalius` : 'Andromalius';
 }
 const old = rewind({ skin, puppet, SKULL, LEAF, LEAFDOOR, live });
 function route() {
@@ -224,7 +231,7 @@ function route() {
 let page = null, list = null, more = 0;
 const arches = n => `<svg class="arches" viewBox="0 0 126 44" aria-hidden="true">${[0, 1, 2, 3].map(i => `<g transform="translate(${16 + i * 31} 42) scale(.235)"${i < n ? ' class="on"' : ''}><path d="${LEAF}"/>${i < n ? '<path class="leaf" d="M0-160C-6-126-54-102-57-56-58-34-48-26-48 0L-30-8C-32-60-22-110 0-160ZM0-160C6-126 54-102 57-56 58-34 48-26 48 0L30-8C32-60 22-110 0-160Z"/>' : `<path class="seam" d="M0-156V-2"/>${gem(-17, -44, 9, 13, '#ff5a26')}${gem(17, -44, 9, 13, '#ff5a26')}`}</g>`).join('')}</svg>`;
 const opened = s => Math.max(0, Math.min(4, Math.floor((now() - s.start) / s.stepTime)));
-const doing = s => { const f = phase(s), n = opened(s); return f === 'asking' ? `The creator is asking. Counted in ${left(s.round.end)}` : f === 'ended' ? 'The ballots are in. Anyone can open the verdict' : f === 'decided' ? 'The verdict can be applied' : f === 'absent' ? 'The creator went silent' : f === 'abandoned' ? 'Being shared with all holders'
+const doing = s => { const f = phase(s), n = opened(s); return f === 'asking' ? `The creator is asking. Counted in ${left(s.round.end)}` : f === 'ended' ? 'The ballots are in. Anyone can open the verdict' : f === 'decided' ? 'The verdict can be applied' : f === 'absent' ? 'The creator went silent' : f === 'abandoned' ? s.balance ? 'Being shared with all holders' : 'Shared with all holders'
   : s.delays && now() < s.nextRequestAt ? `An objection passed. The creator waits ${left(s.nextRequestAt)}` : n < 4 ? `Step ${n + 1} opens in ${left(s.start + (n + 1) * s.stepTime)}` : 'All four steps are open'; };
 const row = ({ t, s }, about = '') => `<li><a href="#${t.token}">${arches(opened(s))}<b>${esc(t.name)}</b><span class="sum">${bnb(s.balance)}</span><span class="what">${doing(s)}<br>${short(t.token)}${about ? `, ${about}` : ''}${t.gap ? '<br>Older contracts with a known bug' : ''}</span></a></li>`;
 const rows = (all, about) => `<ul class="toks">${all.map(x => row(x, about?.(x))).join('')}</ul>`, group = (title, all, about) => all.length ? `<h3>${title}</h3>${rows(all, about)}` : '';
@@ -233,13 +240,15 @@ function openList(which) {
   const fresh = page?.which !== which; turn++; token = state = null; page = { which }; say(''); document.body.classList.remove('night'); document.body.classList.add('live', 'play'); $('panel').hidden = false; $('stale').hidden = true; $('tabs').hidden = true; document.title = `${which === 'held' ? 'Every held royalty' : 'Your ballots'}, Andromalius`; if (fresh) scrollTo(0, 0);
   live.bare = false; live.red = 0; live.voters = 0; live.p = which === 'held' ? .235 : .71; put('facts', ''); put('rules', ''); drawList(); find();
 }
+// The list takes a few seconds, so it is read while the visitor is still on the way to it.
+const ahead = async () => { if (list) return; try { const h = await net.held(), l = await net.glance(h.tokens, null); for (const x of l) note(x.t, x.s); if (!list) { list = { who: null, all: l }; more = h.missed; } } catch { /* the list page asks again */ } };
 async function find() {
   const mine = turn, who = me; if (page.which === 'mine' && !who) return;
-  try { const h = await net.held(), l = await net.glance(h.tokens, who); if (mine !== turn || who !== me) return; more = h.missed; list = { who, all: l }; if (l[0]) clock = l[0].s; page.off = false; drawList(); return true; }
+  try { const h = await net.held(), l = await net.glance(h.tokens, who); if (mine !== turn || who !== me) return; more = h.missed; list = { who, all: l }; for (const x of l) note(x.t, x.s); if (l[0]) clock = l[0].s; page.off = false; drawList(); return true; }
   catch (e) { console.error(e); if (mine === turn) { page.off = true; drawList(); } }
 }
 function drawList() {
-  const all = list?.all, wait = page.off ? `<p>${NOT.offline.join('. ')}</p>` : '<p class="wait">Reading the chain</p>';
+  const all = list?.all, wait = page.off ? `<p>${NOT.offline.join('. ')}</p>` : `<p class="wait">Reading the chain</p><ul class="toks blank" aria-hidden="true">${`<li><a>${arches(0)}<b></b><span class="what"></span></a></li>`.repeat(3)}</ul>`;
   if (page.which === 'held') {
     put('head', `<h2>Every held royalty</h2><p>${all ? `The Coil holds ${bnb(all.reduce((n, x) => n + x.s.balance, 0n))} for ${all.length} tokens. ` : ''}This page finds them on the chain by itself, so no token can be left out.</p>`);
     put('act', all ? rows([...all].sort((a, b) => urgent(a) - urgent(b)), x => `${x.s.sale ? 'still on sale, ' : ''}${x.s.voters || 'no'} sealed ${x.s.voters === 1 ? 'ballot' : 'ballots'}`) + '<a class="key" href="#launch">Launch a token</a>' : wait);
@@ -333,7 +342,7 @@ function deal() {
 $('facts').addEventListener('click', e => { const i = e.target.closest('[data-seat]')?.dataset.seat; if (i != null && table) { table[i] = !table[i]; deal(); } });
 $('act').addEventListener('click', e => { const d = e.target.closest('[data-deal]')?.dataset.deal; if (!d || !table) return; if (d === 'add') table.push(false); else table = [false, false, false, false]; deal(); });
 const limits = () => put('rules', `<h3>What protects you</h3><p>Real company. With fewer than five wallets nothing is opened, and the creator is paid. The contract cannot tell whether five wallets are five people. More holders make a guess worse. Several answers in a row also say more than one.</p>
-  <h3>What can still be guessed</h3><p>Everyone sees your wallet, the amount you lock, and when you join, seal again or leave. Locking may already look like doubt.</p><p>If you are the only one who changed a ballot between two releases and the answer flips, that ballot can be worked out. Sealing the same answer again helps to hide others.</p><p>Selling right after a release says something too.</p>
+  <h3>What can still be guessed</h3><p>Everyone sees your wallet, the amount you lock, and when you join, seal again or leave. Locking may already look like doubt.</p><p>If you are the only one who changed a ballot between two releases and the answer flips, that ballot can be worked out. Sealing the same answer again helps to hide others. Doing it right after bad news may look like a change of mind.</p><p>Selling right after a release says something too.</p>
   <h3>Who this page talks to</h3><p>These servers and no others. The page is not allowed to reach anything else, and nobody counts your visits here.</p><ul class="servers">${SERVERS.map(([h, a, b]) => `<li class="${talked.has(h) ? 'lit' : ''}"><i></i><div><b>${a}</b><span>${b}</span><span>${talked.has(h) ? 'Contacted since you opened this page' : 'Not contacted so far'}</span></div></li>`).join('')}</ul>
   <h3>How we attacked our own vote</h3><p>Opening one ballot or the count through Zama was refused, to the public and to the creator. So was reusing the sealed ballot of someone else. In 27 sealed ballots, neither the size nor the network fee nor the time gave the choice away.</p><p>Owning every other wallet worked. That limit is not solved, and no contract can see it.</p><a class="key" href="#try">Try a sealed vote</a>`);
 
@@ -371,7 +380,7 @@ $('none').addEventListener('click', e => { if (e.target === $('none') || e.targe
 // A guest is taken as far as the ballot: wallet, test BNB, free tokens, and the full amount filled in.
 async function beGuest() {
   if (busy) return; busy = true; lock();
-  try { account(await net.connect(await net.guest(notice), account)); await refresh().catch(() => {}); notice(token ? 'Your guest wallet is ready. It stays in this browser.' : 'Your guest wallet is ready. Pick a token or launch one.'); }
+  try { account(await net.connect(await net.guest(notice), account)); await refresh().catch(() => {}); if (token) down(); notice(token ? 'Your guest wallet is ready. It stays in this browser.' : 'Your guest wallet is ready. Pick a token or launch one.'); }
   catch (e) { notice(net.explain(e)); return; } finally { busy = false; lock(); }
   if (token && state?.free && state.mine && !state.mine.had && !state.mine.tokens && !state.mine.locked) await run('take', JOBS.take);
   if (token && state?.mine?.tokens && !state.mine.locked) { amount = whole(most()); draw(); }
@@ -381,7 +390,7 @@ async function pickWallet() {
   return new Promise(ok => { const d = $('pick'); d.querySelector('div').replaceChildren(...list.map(w => { const b = document.createElement('button'); b.textContent = w.info.name; b.onclick = () => { ok(w.provider); d.close(); }; return b; }), Object.assign(document.createElement('button'), { className: 'quiet', textContent: 'A guest wallet, made by this page', onclick: () => { d.close(); beGuest(); } })); d.querySelector(':scope > .quiet').onclick = () => d.close(); d.onclose = () => ok(null); d.showModal(); });
 }
 const account = a => { me = a; $('wallet').querySelector('.lab span').textContent = $('wallet').ariaLabel = a ? short(a) : 'Connect wallet'; $('wallet').classList.toggle('on', !!a); choice = null; amount = ''; again = false; if (state) state.mine = null; if (making) ready(); if (page) { drawList(); find(); } refresh().catch(() => {}); };
-async function connect() { const p = await pickWallet(); if (!p) return; try { account(await net.connect(p, account)); say(''); } catch (e) { notice(net.explain(e)); } }
+async function connect() { const p = await pickWallet(); if (!p) return; try { account(await net.connect(p, account)); say(''); if (token) down(); } catch (e) { notice(net.explain(e)); } }
 
 const DONE = { request: 'Asked. The new state is on the page.', checkIn: 'Noted. The deadline moved.', leave: 'Your tokens and their rewards are back in your wallet.', reward: 'Collected.', share: 'Shared with all holders.', claim: 'Claimed.', bring: 'It is in The Coil now.', gift: 'The test BNB is in your wallet.', take: 'The tokens are in your wallet. Now you can seal a ballot.', buy: 'Bought. The tokens are in your wallet.', ballot: 'Sealed and sent. This page keeps no copy of your choice.' };
 async function run(what, job) {
@@ -395,6 +404,10 @@ async function run(what, job) {
 }
 const JOBS = { request: s => net.request(token, s), checkIn: s => net.checkIn(token, s), count: s => net.count(token, state.round.id, s, refresh), leave: s => net.leave(token, s), reward: s => net.reward(token, s), share: s => net.share(token, s), claim: s => net.claim(token, s), take: s => net.take(token, s), bring: s => net.bring(token, s), gift: s => net.gift(me, s) };
 
+// The way to a ballot is in sight at once. The form itself is further down, so the button leads there.
+const lead = f => { const s = state, m = s.mine; if (!['idle', 'asking'].includes(f) || m?.locked || m?.creator || me && !m) return ''; const words = me ? 'Seal a ballot' : invite(); return `<button class="lead">${words}</button>`; };
+const down = () => $('tabs').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' });
+$('head').addEventListener('click', e => { if (!e.target.closest('.lead')) return; if (tab !== 'holders') { tab = 'holders'; draw(); } if (me) down(); else connect(); });
 $('act').addEventListener('click', e => { const what = e.target.closest('[data-do]')?.dataset.do; if (!what) return; if (what === 'connect') connect(); else if (what === 'remind') keep(); else if (what === 'gift' && making) fund(); else if (what === 'all') { amount = whole(most()); fill(); } else if (what === 'again' || what === 'keep') { again = what === 'again'; choice = null; draw(); } else run(what, JOBS[what]); });
 $('act').addEventListener('input', e => { if (e.target.name === 'b') { choice = e.target.value; } if (e.target.id === 'pay') pay = e.target.value; if (e.target.id === 'amt') { amount = e.target.value; hint(); } });
 $('act').addEventListener('submit', e => {
@@ -431,16 +444,18 @@ for (const i of ['how', 'questions', 'seat', 'check', 'replay', 'lit']) shade.ob
 // The name at the very end is only visible where the visitor holds the lamp.
 const foot = document.querySelector('footer'); foot.addEventListener('pointerleave', () => foot.classList.remove('held')); foot.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; foot.classList.add('held'); const r = foot.querySelector('.mark').getBoundingClientRect(); foot.style.setProperty('--x', `${e.clientX - r.left}px`); foot.style.setProperty('--y', `${e.clientY - r.top}px`); }, { passive: true });
 // The doors on the start page. What they say is read from the chain and checked like any other token, once, when they come into view.
+$('real').href = `#${DEMO}`;
 for (const [id, address] of [['demo', DEMO], ['quick', QUICK], ['direct', DIRECT]]) {
   const el = $(id), text = el.querySelector('span'); el.href = '#' + address; let asked = false; el.querySelector('svg').innerHTML = gateway(id, id !== 'direct', false);
   new IntersectionObserver(([e]) => el.classList.toggle('near', e.isIntersecting), { threshold: .45 }).observe(el);
-  new IntersectionObserver(async ([e]) => {
+  new IntersectionObserver(async ([e], o) => {
     if (!e.isIntersecting || asked) return; asked = true; let gold = null;
-    try { const t = await net.inspect(address), s = t.ok && await net.load(t, null); gold = !!s && s.balance > 0n; if (t.name) el.querySelector('strong').textContent = t.name.slice(0, 40); text.innerHTML = s ? `${bnb(s.balance)} held<br>${s.voters} sealed ${s.voters === 1 ? 'ballot' : 'ballots'}<br>One step lasts ${span(s.stepTime)}` : t.why === 'direct' ? 'No vault around it<br>Its creator is paid directly' : NOT[t.why][0]; }
-    catch { asked = false; text.textContent = NOT.offline[0]; } text.classList.remove('wait');
+    try { const t = await net.inspect(address), s = t.ok && await net.load(t, null); note(t, s); gold = !!s && s.balance > 0n; if (t.name) el.querySelector('strong').textContent = t.name.slice(0, 40); text.innerHTML = s ? `${bnb(s.balance)} held<br>${s.voters} sealed ${s.voters === 1 ? 'ballot' : 'ballots'}<br>One step lasts ${span(s.stepTime)}` : t.why === 'direct' ? 'No vault around it<br>Its creator is paid directly' : NOT[t.why][0]; }
+    catch { asked = false; text.textContent = NOT.offline[0]; setTimeout(() => { o.unobserve(el); o.observe(el); }, 8000); } text.classList.remove('wait');
     if (gold !== null) { el.querySelector('svg').innerHTML = gateway(id, id !== 'direct', gold); void el.offsetWidth; el.classList.add('known'); }
   }, { rootMargin: '60% 0px' }).observe(el);
 }
+new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); ahead(); } }, { rootMargin: '60% 0px' }).observe($('check'));
 for (const f of document.querySelectorAll('#ask .look, #panel .look')) f.onsubmit = e => {
   e.preventDefault(); const v = f.querySelector('input').value.trim(), m = f.querySelector('.msg');
   if (/^0x[0-9a-f]{40}$/i.test(v)) { if (m) m.textContent = ''; if (location.hash === '#' + v) open(v); else location.hash = v; }
@@ -452,7 +467,8 @@ setInterval(() => { if (!document.hidden && (state || page && list) && tick()) s
 let missed = 0;
 (async function poll() {
   if (state && !busy && !document.hidden) try { await refresh(); missed = 0; $('stale').hidden = true; } catch { missed++; $('stale').hidden = missed < 2; }
-  else if (page && list && !busy && !document.hidden) { if (await find()) missed = 0; else missed++; }
+  else if (token?.why === 'offline' && !document.hidden) { await open(location.hash.slice(1)); if (token?.why === 'offline') missed++; else missed = 0; }
+  else if (page && (list || page.off) && !busy && !document.hidden) { if (await find()) missed = 0; else missed++; }
   setTimeout(poll, 6000 * 2 ** Math.min(missed, 3));
 })();
 addEventListener('visibilitychange', () => { if (!document.hidden && state && !busy) refresh().catch(() => {}); });

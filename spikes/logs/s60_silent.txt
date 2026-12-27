@@ -1,0 +1,45 @@
+   9s OK   creator launches, and is never seen again 0xdf14d25486ad75814f640fea9a4ba5fae6c59786fb98a7a6dd8d65689500f721
+   9s TOKEN 0xa3BB1AF1643503449d290F250e47c890eF6B2283
+  15s coil 0xc30F252BB50E357b20b2A1116f21917169B7ceaE seal 0x567e3C464853b4D8CE9D7fF9FC3cD8e6EC9C8223
+  21s OK   a holder buys everything on sale 0x0cf9fb04df4d11138f574f06cc4b9122b1c82e16a6e6805b83c2c0474be16f1d
+  28s OK   passes 2000000000 tokens to holder 2 0x5d0f4791116fd569762f3fe179a2cfc2e7b311a010f14824945d3b2072ce10d0
+  32s OK   passes 1000000000 tokens to holder 3 0x84fd3faf2093f2745c0ab9c5a89663d222bb63ddfdf3df8c45eea680e6073996
+  35s OK   passes 500000000 tokens to holder 4 0xb1874e1184139ea5111aa6063de83b24af7cda2455132d4ca75e9c85442bb9d6
+  37s OK   passes 100000000 tokens to holder 5 0xc66c006a76f53a8db72a05a0891d458e2d4f84a482badc51add89cfe26da8188
+ 118s OK   holder 5 lets The Seal take tokens 0xae56f5f7e9ce88a3863918c0caffe6a145673f8db5f2c331856925fbb81edd19
+ 125s OK   holder 5 locks all of them with a sealed ballot 0xc29d3d1e53ea924b79b4f28bdc3e8f2d6756ad2150a6c64311d790be57c754e1
+ 129s OK   the tax inside the token moves on to The Coil 0x3dfe61f1b8fda5631daea56a163fa6de5da0779a7ea6c38a948dcdd791c84cd0
+ 131s held 0.0000846 tBNB, paid to the creator 0 | creator last seen at launch 1798365685n | silent after 1798365985n
+ 132s sharing before the deadline: CreatorStillHere
+ 318s OK   part 1, sent by holder 3 0x51509ab7d5d84c3627c00da2fef4fb4da339e77b94271f3eab4937e9875809e7
+ 321s      shared 0.00000846 left 0.00007614 parts left in the contract 9
+ 321s the creator comes back and asks: VaultAbandoned
+ 322s the creator checks in: VaultAbandoned
+ 385s OK   part 2, sent by holder 4 0x1f783e91ede77d54911ed107141c55fecceb34fc6eb90b66c2c2da97f6ed8b33
+ 387s      shared 0.00000846 left 0.00006768 parts left in the contract 8
+ 450s OK   part 3, sent by holder 5 0x2678f4358b315f0a960d0014f15742528448734435f7b6b7172de9000a6e12e5
+ 453s      shared 0.00000846 left 0.00005922 parts left in the contract 7
+ 516s OK   part 4, sent by holder 2 0x34290e7c9d0a8aa48a912bfefa1ecf95104e7cf23d6d9ed261a2da243af9fbaa
+ 519s      shared 0.00000846 left 0.00005076 parts left in the contract 6
+ 582s OK   part 5, sent by holder 3 0x592d547cce52437e09a7bf71ebc3f706062429c6fbbf60be2734aa5dc7da8f3d
+ 585s      shared 0.00000846 left 0.0000423 parts left in the contract 5
+ 648s OK   part 6, sent by holder 4 0x6641f6ef96955a759790780d1a7cce0945539f70a375bff49b1022331bb5b814
+ 651s      shared 0.00000846 left 0.00003384 parts left in the contract 4
+ 713s OK   part 7, sent by holder 5 0xf876bb17afc2fb0c470c85b04d61f3f08a147105f858804d08282a402ba5a3bb
+ 716s      shared 0.00000846 left 0.00002538 parts left in the contract 3
+ 779s OK   part 8, sent by holder 2 0xbb7191b92c6791118dc51afcb4f13a5b3a5f6e1724e9017e03292f82fc911a96
+ 782s      shared 0.00000846 left 0.00001692 parts left in the contract 2
+ 844s OK   part 9, sent by holder 3 0x7e9a303358d75f7c6962e2e7e7aa242ea0cbb4fc1085375c7eeddd70d79ea15f
+ 846s      shared 0.00000846 left 0.00000846 parts left in the contract 1
+ 909s OK   part 10, sent by holder 4 0x2e6568ec1bca2ee492b9db87cc633a0a45f43910961b2e5500d7c29f17a9d754
+ 912s      shared 0.00000846 left 0 parts left in the contract 1
+ 914s holder 1                 holds  4400000000 gets 0.00004653
+ 914s holder 2                 holds  2000000000 gets 0.00002115
+ 914s holder 3                 holds  1000000000 gets 0.000010575
+ 915s holder 4                 holds   500000000 gets 0.0000052875
+ 915s The Seal, for holder 5   holds   100000000 gets 0.0000010575
+ 915s held before 0.0000846 | shared 0.0000846 | reached the holders 0.0000846 | 100.00%
+ 922s OK   holder 2 collects 0x9a98c5972c1b0b7af6065236a3c14ada8c61b4f728dcdf060d536af4ef23e0c5
+ 925s OK   holder 5 collects through The Seal, tokens still locked 0x85f9ddd03edf7b756b261fd2f8eca5dd871516501c0caafa6c249ec97888ac42
+ 927s holder 2 now has 0.000048024042654217 wrapped test BNB
+ 928s holder 5 now has 0.0000198075 wrapped test BNB
