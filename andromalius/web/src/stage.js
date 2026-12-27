@@ -93,10 +93,10 @@ cell('post', .5, 1, 420, () => {
   x.lineWidth = .022; for (const s of [-1, 1]) for (const v of [-1, 1]) { tint(v > 0 ? GOLD : RED); curl(s * .07, v * .3, .085, s * v, 1.3, Math.PI / 2); }
   tint(PALE); gem(0, 0, .1, .17); solid(); gem(0, 0, .05, .085); tint(GOLD); drop(0, -.5, 0, .14, .04); drop(0, .5, Math.PI, .14, .04);
 });
-cell('crest', 1, .5, 300, () => {
-  x.beginPath(); x.moveTo(-.51, -.25); x.lineTo(.51, -.25); x.lineTo(.51, .05); x.quadraticCurveTo(.3, .02, .2, .12); x.quadraticCurveTo(.1, .25, 0, .25); x.quadraticCurveTo(-.1, .25, -.2, .12); x.quadraticCurveTo(-.3, .02, -.51, .05); x.fill();
-  tint(RED); gem(0, .08, .055, .09); tint(PALE); gem(0, .08, .024, .04); x.lineWidth = .016; tint(GOLD); for (const s of [-1, 1]) curl(s * .15, .05, .045, -s, 1.2, Math.PI / 2);
-  holes(); for (let i = 0; i < 17; i++) dot(-.48 + i * .06, -.015 + (Math.abs(i - 8) < 5 ? 0 : .02), .008);
+cell('crest', 1, 1.15, 300, () => { // drawn in the proportions it is hung in, so nothing on it is stretched
+  x.beginPath(); x.moveTo(-.51, -.575); x.lineTo(.51, -.575); x.lineTo(.51, .09); x.bezierCurveTo(.41, .09, .37, .16, .31, .27); x.bezierCurveTo(.24, .4, .09, .43, 0, .575); x.bezierCurveTo(-.09, .43, -.24, .4, -.31, .27); x.bezierCurveTo(-.37, .16, -.41, .09, -.51, .09); x.fill();
+  tint(RED); gem(0, .2, .085, .14); tint(PALE); gem(0, .2, .036, .06); x.lineWidth = .02; tint(GOLD); for (const s of [-1, 1]) curl(s * .2, .17, .06, -s, 1.2, Math.PI / 2);
+  holes(); for (let i = 0; i < 17; i++) dot(-.48 + i * .06, -.02, .011);
 });
 cell('spandrel', 1, 1, 420, () => { // sits in the upper left corner, its right angle at the top left
   x.beginPath(); x.moveTo(-.5, -.5); x.lineTo(.5, -.5); x.bezierCurveTo(.3, -.44, .26, -.3, .06, -.27); x.bezierCurveTo(-.16, -.22, -.2, -.16, -.24, .04); x.bezierCurveTo(-.28, .26, -.44, .3, -.5, .5); x.closePath(); x.fill();
@@ -217,7 +217,7 @@ function draw(p, t, dt, vel) {
   gust += (Math.min(1, Math.abs(vel) * 5) - gust) * (1 - Math.exp(-dt / 260)); const lean = clamp(vel * -.5, -.1, .1);
   // the lamp hangs on a spring and follows the visitor's hand
   const bx = tall ? .5 : .62, tx = mix(bx, mouse.x, mouse.on * .5) + (K.still ? 0 : sw(0, .012, .7)), ty = mix(.42, mouse.y, mouse.on * .4) + (K.still ? 0 : sw(2, .01, .9)) + clamp(vel * .12, -.08, .08), h = dt / 1000; lamp.vx += ((tx - lamp.x) * 22 - lamp.vx * 7.5) * h; lamp.vy += ((ty - lamp.y) * 22 - lamp.vy * 7.5) * h; lamp.x += lamp.vx * h; lamp.y += lamp.vy * h; Lx = lamp.x * W; Ly = lamp.y * H;
-  U = lv ? Math.min(H * .37, W * .36) : tall ? Math.min(W * .37, H * .23) : Math.min(H * .4, W * .168); const gy = H * (tall && !lv ? .83 : .86), mid = lv ? .55 : tall ? .5 : .7, dim = seg(p, .74, .79) * (1 - seg(p, .87, .91)), warm = seg(p, .57, .64) * (1 - seg(p, .87, .91)), end = seg(p, .87, .93), stepsNow = p > .7 ? 0 : K.steps(p), mx = tall ? -.93 : -1.32;
+  U = lv ? Math.min(H * .37, W * .36) : tall ? Math.min(W * .37, H * .23) : Math.min(H * .4, W * .168, (H * .86 - 112 * D) / 1.95); const gy = H * (tall && !lv ? .83 : .86), mid = lv ? .55 : tall ? .5 : .7, dim = seg(p, .74, .79) * (1 - seg(p, .87, .91)), warm = seg(p, .57, .64) * (1 - seg(p, .87, .91)), end = seg(p, .87, .93), stepsNow = p > .7 ? 0 : K.steps(p), mx = tall ? -.93 : -1.32;
   const glow = p < .57 ? Math.max(...[0, 1, 2, 3].map(i => { const f = clamp((p - .33 - i * .055) / .055); return f > 0 && f < 1 ? Math.sin(f * Math.PI) ** 2 : 0; })) : end * .16;
   gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, W, H); gl.clearColor(1, 1, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, sheetT); gl.enable(gl.BLEND);
   Y0 = gy; zAll = 0; aAll = 1;
@@ -299,7 +299,7 @@ function draw(p, t, dt, vel) {
     for (const s of [0, 1]) for (let i = folds - 1; i >= 0; i--) { const d = (i + .5) / folds * cw + Math.sin(t * .9 + i * .8 + s) * px * (1.5 + part * (1 - part) * 60) + gust * Math.sin(t * 5 + i) * 3 * px; piece('fold', s ? W - d : x0 + d, (vh + fy) / 2, cw / folds * 1.7, ch, .3, 1); }
     const m = Math.max(2, Math.round((fy - vh) / (fw * 2))), mh = (fy - vh) / m; for (const s of [0, 1]) for (let i = 0; i < m; i++) piece('post', s ? W - fw / 2 : x0 + fw / 2, vh + (i + .5) * mh, fw, mh, .5, 1);
     const cs = Math.min(W * (wide ? .13 : .2), H * .2); for (const s of [0, 1]) piece('spandrel', s ? W - fw - cs / 2 + 2 : x0 + fw + cs / 2 - 2, vh + cs / 2, cs, cs, 1, 1, s ? -1 : 1);
-    const vw = vh * 1.45, k = Math.max(3, Math.round((W - x0) / vw)) | 1, w1 = (W - x0) / k, full = vh / .6; hem(w1 / px, full / px); for (let i = 0; i < k; i++) piece('crest', x0 + (i + .5) * w1, full / 2, w1, full, 1, .5);
+    const vw = vh * 1.45, k = Math.max(3, Math.round(((W - x0) / vw - 1) / 2) * 2 + 1), w1 = (W - x0) / k, full = vh / .6; hem(w1 / px, full / px); for (let i = 0; i < k; i++) piece('crest', x0 + (i + .5) * w1, full / 2, w1, full, 1, 1.15);
     if (!lv) { const kw = Math.min(W * .24, 210 * px), ky = wide ? vh * 1.02 : vh * 1.28; piece('kala', W / 2, ky, kw, kw * .571, 1.4, .8); }
   }  quad(C.fill, W / 2, (fy + H) / 2 + 2, W * 1.1, H - fy + 4, 0, 0, 1); flush();
 

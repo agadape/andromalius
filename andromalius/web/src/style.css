@@ -25,7 +25,7 @@ nav svg{width:31px;height:31px;flex:none;fill:currentColor;overflow:visible;filt
 nav.ink svg{filter:none}nav:before{content:"";position:absolute;inset:0 0 -14px;z-index:-1;opacity:0;transition:opacity .3s;backdrop-filter:blur(12px);-webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}nav.ink:before,nav.dusk:before{opacity:1}nav.ink:before{background:#eda04ce0}nav.dusk:before{background:#170509b0}nav.ink a,nav.ink button{color:var(--ink);text-shadow:none}
 nav .brand{font:500 27px "Grenze Gotisch",serif}
 .beat{position:absolute;opacity:0;will-change:opacity,transform}
-.beat:not(.hero){left:max(8vw,22px);top:21vh;max-width:min(37rem,32vw)}
+.beat:not(.hero){left:max(8vw,22px);top:max(21vh,136px);max-width:min(37rem,32vw)}
 .beat h2{font-size:clamp(2.7rem,5.2vw,5.6rem);line-height:.88;margin-bottom:.25em}.beat p{font-size:1.15em;max-width:30rem}
 .cut [data-play] h2{color:transparent}.beat .w,.beat .w i{display:inline-block;font-style:normal}.beat .w{white-space:nowrap}
 .k{display:inline-block;padding:.16em .14em;margin:-.16em -.14em;-webkit-mask:var(--ink-edge) 0 0/300% 100%;mask:var(--ink-edge) 0 0/300% 100%;--at:clamp(0%,calc(100% - (var(--k,0) - var(--n))*15%),100%);-webkit-mask-position:var(--at) 0;mask-position:var(--at) 0}
@@ -171,7 +171,7 @@ dialog .button{display:flex;align-items:center;justify-content:center;min-height
 @media(max-width:860px){
   body{font-size:18px}nav{padding:8px 16px}nav div{gap:16px}nav a,nav button{font-size:17px}nav .brand{font-size:24px}
   nav svg{width:28px;height:28px}nav div{gap:4px}
-  .beat:not(.hero):not(.ink){top:14.5vh;bottom:auto;left:max(40px,8vw);right:max(40px,8vw);max-width:none;padding:0}.beat.b2 h2{font-size:3rem}.b2 p{max-width:none}.b2 [data-steps]{display:inline-block;font-size:1.3em}.beat.b3 h2,.beat.b5 h2{font-size:min(10.6vw,4.6rem)}.b5{text-align:right}.b4{text-align:center}.ink h2{font-size:15vw}
+  .beat:not(.hero):not(.ink){top:max(14.5vh,118px);bottom:auto;left:max(40px,8vw);right:max(40px,8vw);max-width:none;padding:0}.beat.b2 h2{font-size:3rem}.b2 p{max-width:none}.b2 [data-steps]{display:inline-block;font-size:1.3em}.beat.b3 h2,.beat.b5 h2{font-size:min(10.6vw,4.6rem)}.b5{text-align:right}.b4{text-align:center}.ink h2{font-size:15vw}
   #seat{grid-template-columns:minmax(0,1fr);min-height:0;gap:40px}.hands span{height:calc(34vh + 2vh*sin(calc(var(--i)*2.3)));margin:0 -4vw}.hands .yours{height:42vh}
   #replay .top,.moral{grid-template-columns:minmax(0,1fr);gap:26px}.count{gap:18px}.count dl{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:14px 18px}.count dt{line-height:1.15}.count dd,.count .held dd{min-width:0}.count dd{font-size:1.9rem}.count .held{grid-column:1/3}.count .held dd{font-size:3.2rem}.count .day{min-width:100%}.scene{height:clamp(330px,52vh,440px);margin-top:10px}.scene text{font-size:15px}.lamp{--r:190px}
   #how ol{grid-template-columns:minmax(0,1fr);gap:44px}#how .pic svg{max-height:none;width:78%;margin:0 auto -5px}#how .pic .log,#how li:first-child .log,#how li:last-child .log{border-radius:17px}#how h3{margin-top:18px}#how h3,#how li p,#how dl div{padding:0}#how dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 22px}
@@ -185,5 +185,9 @@ dialog .button{display:flex;align-items:center;justify-content:center;min-height
   #act .toks a{grid-template-columns:minmax(0,1fr) auto;column-gap:14px;padding:14px 16px}.arches{grid-row:auto;grid-column:1/3;width:104px;margin-bottom:8px}.toks .what{grid-column:1/3}.row{flex-wrap:wrap}.look .row input{flex-basis:100%}.look .row button{width:100%}.gates ol{font-size:16px}
   #head{margin-top:30px}
 }
+/* low windows: the name keeps clear of the valance */
+@media(max-height:760px){.hero{padding:132px 4vw 34px}.hero h1{font-size:min(16vw,17rem,27vh)}.hero p{margin-top:14px}}
+@media(max-height:560px){.hero{padding:112px 4vw 24px}.hero h1{font-size:min(16vw,20vh)}.hero p{font-size:1.15em;margin-top:8px}.hero .what{font-size:1em;margin-top:6px}.hero p a,.hero p button{min-height:44px;padding-top:0;padding-bottom:0}}
+@media(max-width:860px) and (orientation:landscape){.beat:not(.hero):not(.ink):not(.b3):not(.b4):not(.b5){left:8vw;right:auto;max-width:33vw}.beat:not(.hero):not(.ink):not(.b4) h2,.beat.b2 h2,.beat.b3 h2,.beat.b5 h2{font-size:min(5.4vw,2.7rem)}.beat.b3 p{max-width:36rem}.beat.b5{text-align:left}.beat:not(.hero) p{font-size:1em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.hero p,.go,.wait,.hands span,.gates *,.lord,.hung li,footer{animation:none!important}}
 @media(max-width:480px){#wallet .lab{display:none}#wallet.on{position:relative}#wallet.on:after{content:"";position:absolute;right:5px;top:7px;width:8px;height:8px;rotate:45deg;background:#ff5a26}}
