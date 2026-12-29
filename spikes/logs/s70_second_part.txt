@@ -1,0 +1,20 @@
+   3s coil 0xE183102B7F8a14bbC7a79fee42eb5E6A7F095fc9 seal 0xD498afD859444ECd6aA762d9f08f62C25Fb792Dd
+   6s key from a file PublicKey
+   6s key from a file CRS
+  10s holder see #act [data-do=connect]
+  22s holder key from a file PublicKey
+  22s holder key from a file CRS
+  22s holder see #pick div button
+  23s holder form
+  26s holder key from a file PublicKey
+  26s holder key from a file CRS
+  26s OK   holder 4 lets The Seal take tokens 0x0fcba3b3f166399269c8da6cae0589a9349ce2f5a2d2aa30d8f9d494692414ca
+  27s OK   holder 3 lets The Seal take tokens 0xb92705f3048e33b49528bdae19b58005e01c21f20a3683f3cbc20acd84e0ade2
+  27s holder see #ballot label:nth-of-type(2)
+  30s OK   holder 5 lets The Seal take tokens 0xb43ec51a04e4e66b8878c8821a6fd31bed1c8eaf6d4d428d4cc4684983b4d9f5
+  30s OK   holder 2 lets The Seal take tokens 0xd819edb2293d5a24e2830dd996558f5617a025840d3efbc01fc634ae7754b105
+  31s holder see #ballot [data-do=all]
+  31s OK   holder 3 locks 1% and objects 0x2629e2b7f01a483010b14356f1b570c3d49eee51f302c2609e15b8a17b7b26df
+  33s holder see #ballot button.wide
+  33s OK   holder 5 locks 1% and objects 0x890842fcf2d555a2ea01b51202ba18e6b66c087a350bde425070ade858e9ee05
+  33s OK   holder 2 locks 1% and objects 0x440f47fa26bdbeee4b38c6110c9d0b1e3d94f22aac631a4c8e14e646e0273582

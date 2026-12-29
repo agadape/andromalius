@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { outcomes } from '../src/past.js';
 import { calendar } from '../src/calendar.js';
 import { need, proven, guess } from '../src/odds.js';
-import { helpers } from '../src/chain.js';
+import { helpers, explain } from '../src/chain.js';
+import { TransactionRejectedRpcError, InsufficientFundsError } from 'viem';
 import { recall, remember, forget } from '../src/kept.js';
 import { POST } from '../api/guest.js';
 import { privateKeyToAccount } from 'viem/accounts';
@@ -107,3 +108,8 @@ test('a download that breaks or falls silent starts again, and never counts back
   assert.equal(tries, 3); assert.deepEqual(seen.at(-1), [100, 100]); assert.ok(seen.every(([h], i) => !i || h >= seen[i - 1][0]));
 });
 test('a key that never comes is given up, so the page can say so', async () => { await assert.rejects(fetchKey(() => {}, async () => { throw new Error('off'); }, async () => {}), /off/); });
+test('a testnet that takes no more transactions is named, and an empty wallet is not mistaken for it', () => {
+  assert.match(explain(new TransactionRejectedRpcError(new Error('txpool is full'))), /busy/);
+  assert.match(explain(new InsufficientFundsError({ cause: new TransactionRejectedRpcError(new Error('insufficient funds for gas * price + value')) })), /needs a little test BNB/);
+  assert.match(explain(new TransactionRejectedRpcError(new Error('insufficient funds for gas * price + value'))), /needs a little test BNB/);
+});

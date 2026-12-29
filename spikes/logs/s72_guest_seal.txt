@@ -1,0 +1,13 @@
+   1s guest screen 1280,720,1
+   6s guest see #act [data-do=connect]
+   8s guest see #none [data-guest]
+   9s guest key from a file PublicKey
+   9s guest key from a file CRS
+  10s guest key from a file PublicKey
+  10s guest key from a file CRS
+  17s guest tokens and the amount are in
+  17s guest see #ballot label:nth-of-type(1)
+  18s guest see #ballot button.wide
+  29s guest ballot sealed
+18 wallets have sealed ballots in place, counting for 18% of the supply. That is enough for a count. Your ballot is sealed. It counts in every release until you change it or leave. Nobody can read it, not even this page. One opened answer cannot prove your c https://testnet.bscscan.com/tx/0xd9aaaadf2063420a64c4fd7745a6a21de04d10aafb61645f5a6fd7d85294fec9
+errors []

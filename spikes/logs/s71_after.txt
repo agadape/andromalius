@@ -1,0 +1,31 @@
+   1s desktop screen 1280,720,1
+   6s desktop token read
+OK   desktop: typing goes on while a ballot arrives 1234,amt,1234
+OK   desktop: a press counts when ballot 1 arrives in the middle of it 100,000,000
+OK   desktop: the button stays under the finger when ballot 1 arrives moved 0 px
+OK   desktop: a press counts when ballot 3 arrives in the middle of it 100,000,000
+OK   desktop: the button stays under the finger when ballot 3 arrives moved 0 px
+OK   desktop: the choice stays object,object
+OK   desktop: nothing is left of it for the next wallet |
+OK   desktop: rules that are being read stay open 
+OK   desktop: sealing without a choice leads to the choice b|Choose one: let them pass, or object.
+OK   desktop: sealing without an amount leads to the amount amt|Enter how many tokens to lock.
+  15s desktop token list
+OK   desktop: news about one token replaces only its own row 9,9,8
+OK   desktop: no errors on the page 
+  18s phone screen 390,780,1
+  22s phone token read
+OK   phone: typing goes on while a ballot arrives 1234,amt,1234
+OK   phone: a press counts when ballot 1 arrives in the middle of it 100,000,000
+OK   phone: the button stays under the finger when ballot 1 arrives moved 0 px
+OK   phone: a press counts when ballot 3 arrives in the middle of it 100,000,000
+OK   phone: the button stays under the finger when ballot 3 arrives moved 0 px
+OK   phone: the choice stays object,object
+OK   phone: nothing is left of it for the next wallet |
+OK   phone: rules that are being read stay open 
+OK   phone: sealing without a choice leads to the choice b|Choose one: let them pass, or object.
+OK   phone: sealing without an amount leads to the amount amt|Enter how many tokens to lock.
+  31s phone token list
+OK   phone: news about one token replaces only its own row 9,9,8
+OK   phone: no errors on the page 
+ALL OK

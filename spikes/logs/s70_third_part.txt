@@ -1,0 +1,41 @@
+   1s creator screen 1280,720,1.5
+   7s creator see #make button
+   9s creator see #pick div button
+  10s creator connected
+  12s creator see #mk-name
+  15s creator see #mk-symbol
+  16s creator see #make label:has(input[value=quick])
+  17s creator see #make button
+  20s   signed on the page 0x3588ff65d5fa8928d6686a7e4fb083d6817c95e462df21890aaa3c2a1f4de26b
+  22s creator launched
+  24s creator page of the token
+  28s creator filmed launch: 461 frames, 17.4 s, 26.5 a second see #mk-name@1.4 press #mk-name@2.9 see #mk-symbol@4.5 press #mk-symbol@5.0 see #make label:has(input[value=quick])@5.8 press #make label:has(input[value=quick])@6.5 see #make button@6.8 press #make button@8.5 launched@12.2 page of the token@13.4
+  28s TOKEN 0x3446f19bD1fFEE984c789bb675B0550233e46496
+  31s coil 0x49733e7a3895B48Fed0927c6eC4033a898cb736D seal 0x226e80997b8c5Ce6752D6348332F1132E4f605d2
+  33s OK   a holder buys everything on sale 0xb1271c746dd998d75b7433487857fea9fce397e33e41be57cf2f9f22e92328fc
+  38s OK   passes 1% to another holder 0xf2fca24344eeb942f68a35cdfcaf18e426e5842d0bf22d6d26947534ae705c50
+  40s OK   passes 1% to another holder 0x00635e15f57c2bf46c80a664d6f8a981725dacc8597b8adc3ea1da82afa1ab73
+  43s OK   passes 1% to another holder 0xe78f139344dc6d5f9222fbb79b802c3aa08be276c257ab45aa3ef220010cd050
+  45s OK   passes 1% to another holder 0x4e97ec49e134636db249b5c29af620ddd0a5286e47959e73eb441650ed49742b
+  48s OK   the tax inside the token moves on to The Coil 0x8ee0e6803f62da43564dea0cfd88603324b246d80a170f7489f47f2ae476027b
+  51s key from a file PublicKey
+  51s key from a file CRS
+  73s OK   holder 2 lets The Seal take tokens 0xedfaa5134b8f95eeaa32f3cae4cb340037d3f28c1e441a8eed9ad47c10686145
+  74s OK   holder 5 lets The Seal take tokens 0xc4b0a45b28d482cc57070ecd0678c39db984c25ff9f456f952d575b9d4814171
+  77s a voter failed: Transaction creation failed.
+  77s a voter failed: Transaction creation failed.
+  77s a voter failed: Transaction creation failed.
+  77s a voter failed: Transaction creation failed.
+  77s voters 0
+  78s holder screen 1280,720,1.5
+  85s holder see #act [data-do=connect]
+  87s holder see #pick div button
+  87s holder key from a file PublicKey
+  87s holder key from a file CRS
+  88s holder form
+  90s holder key from a file PublicKey
+  90s holder key from a file CRS
+  91s holder see #ballot label:nth-of-type(2)
+  96s holder see #ballot [data-do=all]
+  99s holder see #ballot button.wide
+ 101s holder wallet error Transaction creation failed.

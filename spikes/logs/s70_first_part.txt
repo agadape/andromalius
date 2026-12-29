@@ -1,0 +1,47 @@
+   8s creator see #make button
+   9s creator see #pick div button
+  10s creator connected
+  11s creator see #mk-name
+  14s creator see #mk-symbol
+  15s creator see #make label:has(input[value=quick])
+  15s creator see #make button
+  19s   signed on the page 0x540a1e0a2de9d989bbb49cf2da9940dcfcf8dcca1fa28dd7773f02bf6b7611a3
+  20s creator launched
+  23s creator page of the token
+  27s creator filmed launch: 936 frames, 16.9 s, 55.5 a second see #mk-name@1.4 press #mk-name@2.5 see #mk-symbol@3.9 press #mk-symbol@4.1 see #make label:has(input[value=quick])@4.8 press #make label:has(input[value=quick])@5.2 see #make button@5.5 press #make button@6.7 launched@10.4 page of the token@12.9
+  27s TOKEN 0x7d952a5BcdcB69553d66ec8821Ea55DfAd79c5E6
+  30s coil 0xE183102B7F8a14bbC7a79fee42eb5E6A7F095fc9 seal 0xD498afD859444ECd6aA762d9f08f62C25Fb792Dd
+  33s OK   a holder buys everything on sale 0x932b39987358d8bbdd94662e9c8b08b9fefd034202f85fd647aba74558d01826
+  38s OK   passes 1% to another holder 0x2d0ecde59d8b72f2cd6460bf46675194bf5daef35e6a3adf9895e3b4a3b4566a
+  40s OK   passes 1% to another holder 0xfd7a02c9c93125786267cac7b382f97762deb652ec4bfc2d630acce32a87d60f
+  42s OK   gas for that holder
+  44s OK   passes 1% to another holder 0xd8c09bd6b90c13c7eff534320981b5ff41a6fddb0812b5d2c850709797db1c11
+  46s OK   passes 1% to another holder 0x99f80fe37ffc18e4f502133fb11304c5e546c910a23a1641b3eaebd3f36daa41
+  49s OK   the tax inside the token moves on to The Coil 0xdca48ae13826517289c087a5e2231985bb8ceb8f42dd8d6a35eeaeedfdb4499d
+  56s holder see #act [data-do=connect]
+  57s holder see #pick div button
+  59s holder form
+  61s holder see #ballot label:nth-of-type(2)
+  64s holder see #ballot button.wide
+ 245s holder filmed ballot: 9629 frames, 185.8 s, 51.8 a second see #ballot label:nth-of-type(2)@1.7 press #ballot label:nth-of-type(2)@3.3 see #ballot button.wide@4.5 press #ballot button.wide@5.3
+ 245s STOPPED holder waited 180s for: ballot sealed. This royalty is held
+
+The creator may ask for 0.0000211 BNB of it now, and has not done so yet.
+
+The Long Show (SHOW), 0x7d95…c5E6 Copy
+
+Seal a ballot | No ballots are in place yet. Below 5%, a release goes through without a count.
+
+Should the creator get the next releases?
+Let them pass
+Object
+Tokens to lock
+Use the most that counts
+
+When the creator asks for a release, locked tokens stay for 1 min and until somebody starts the count, which you can do too. At any other time you can take them back.
+
+Lock tokens and seal my ballot
+
+Your wallet and amount are public. Your choice is not.
+
+Zama’s public key, 1.0 of 4.6 MB | Enter how many tokens to lock. 

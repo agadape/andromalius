@@ -21,7 +21,18 @@ const now = () => clock.now + Math.floor((Date.now() - clock.at) / 1000);
 // the text is filled in by the clock, so a tick does not redraw the page around it
 const left = t => `<span data-until="${t}"></span>`;
 const tick = () => { let due = false; for (const el of document.querySelectorAll('[data-until]')) { const n = +el.dataset.until - now(), text = span(n); if (el.textContent !== text) el.textContent = text; if (n <= 0) due = true; } return due; };
-const put = (id, html) => { const el = $(id); if (el.shown !== html) { el.shown = html; el.innerHTML = html; } };
+const put = (id, html) => { const el = $(id); if (el.shown === html) return; el.shown = html; if (id === 'facts') el.innerHTML = html; else patch(el, Object.assign(document.createElement('template'), { innerHTML: html }).content); };
+// What stayed the same stays in place, down to each row of a list. A new ballot must not cut off somebody who is typing, pressing or reading.
+const patch = (el, next) => {
+  const old = [...el.childNodes], said = n => n.outerHTML ?? n.data; let i = 0;
+  for (const n of [...next.childNodes]) {
+    const src = said(n), j = old.findIndex((o, k) => k >= i && o.src === src);
+    if (j >= 0) { while (i < j) old[i++].remove(); i++; continue; }
+    if (n.className === 'toks' && old[i]?.className === 'toks') { patch(old[i], n); old[i++].src = src; continue; }
+    n.src = src; if (n.className === 'toks') for (const row of n.children) row.src = said(row); el.insertBefore(n, old[i] ?? null);
+  }
+  while (i < old.length) old[i++].remove();
+};
 
 const few = () => /^0x0+$/.test(state.round?.verdict ?? ''); // closed without a count
 const phase = (s = state) => {
@@ -183,6 +194,7 @@ function draw() {
     const [a, b] = NOT[token.why]; put('head', `<h2>${a}</h2><p>${b}</p>${token.token ? label(token) : ''}`); for (const i of ['facts', 'act', 'rules']) put(i, ''); if (token.why === 'empty') put('facts', `<p class="msg">If it was launched on Four.meme itself, <a href="#replay/${token.token}">rewind it</a> and see when its creator was paid.</p>`); if (token.why === 'offline') put('act', MEANWHILE); $('tabs').hidden = true;
     live.bare = token.why !== 'first'; live.p = .215; return;
   }
+  const held = $('ballot') ?? $('buy'), was = held?.getBoundingClientRect().top;
   if (busy && phase() === 'decided') verdictUntil = Date.now() + 12000; // long enough to see it
   const s = state, f = phase(), [a, b] = HEAD[f](), open = opened(s);
   live.bare = false; live.p = scene(f); live.voters = s.voters; live.gone = s.abandoned ? parts(s) / 10 : 0; live.red = s.round?.state === ROUND.Objected ? 1 : 0;
@@ -195,11 +207,12 @@ function draw() {
   put('act', (tab === 'holders' ? holders(f) : creator(f)) + remind());
   put('rules', `${history(s)}<details><summary>The rules of this vault</summary><p>A step takes ${span(s.stepTime)} and the ballots are counted ${span(s.voteTime)} after a request. Neither can be changed. The creator can ask once per step.</p><p>One wallet counts for 1% of the supply at most. A count needs 5%. An objection passes with 60% of what is counted.</p><p>An objection delays the release by one step. After two in a row, the next request is paid without a count. So if everybody objected every time, everything would still be paid after about six steps instead of four.</p><p>${s.abandoned ? 'The creator was away for too long. Now nobody can stop the sharing, not even the creator, and anyone can send the next part.' : `If the creator does not show up before ${new Date(s.absentAfter * 1000).toLocaleDateString('en-GB', { dateStyle: 'medium' })}, the held royalty is shared with all holders in ten parts.`}</p><p>6% of the royalty goes to the makers of Andromalius before it reaches the vault.</p></details>${s.voters ? `<p class="note">${[DEMO, QUICK, SILENT, STUBBORN].some(d => d.toLowerCase() === token.token.toLowerCase()) ? 'We launched this token as a demo, and its first ballots came from our own wallets. ' : ''}<a href="${EXPLORER}/address/${token.seal}#events" target="_blank" rel="noreferrer">See the sealed ballots on BscScan</a></p>` : ''}`);
   tick(); fill(); lock();
+  if (held?.isConnected && was < innerHeight && scrollY) { const by = held.getBoundingClientRect().top - was; if (Math.abs(by) > 1) scrollBy({ top: by, behavior: 'instant' }); } // the page grows above the form, not under the finger
   if (news) { say(...news); news = null; }
 }
 const lock = () => { for (const b of document.querySelectorAll('#act button, #act input, #head .lead')) b.disabled = busy || !!state && !sure && b.dataset.do in JOBS; progress(); };
 // The form is redrawn when the chain moves, so what was typed is kept in memory. It is never stored.
-const fill = () => { if ($('pay') && $('pay').value !== pay) $('pay').value = pay; const f = $('ballot'); if (!f) return; net.prepare(token); progress(); if ($('amt') && $('amt').value !== amount) $('amt').value = amount; if (choice) f.elements.b.value = choice; hint(); };
+const fill = () => { if ($('pay') && $('pay').value !== pay) $('pay').value = pay; const f = $('ballot'); if (!f) return; net.prepare(token); progress(); if ($('amt') && $('amt').value !== amount) $('amt').value = amount; for (const r of f.elements.b) r.checked = r.value === choice; hint(); };
 const typed = () => BigInt(amount.replace(/\D/g, '') || 0);
 // How well one opened answer hides this wallet, worked out from public amounts only.
 const secrecy = (all, mine) => { const s = state; if (all < s.quorum || !mine) return ''; const n = net.helpers(all, mine, s.cap); return `<p>One opened answer cannot prove your choice, unless someone knows the ballots of at least ${n} other wallets. One person can own several wallets. <a href="#privacy">See what an answer gives away</a></p>`; };
@@ -434,8 +447,8 @@ $('act').addEventListener('submit', e => {
   e.preventDefault(); if (e.target.id === 'make') return make();
   if (e.target.id === 'buy') { let n = 0n; try { n = parseEther(pay.trim().replace(',', '.')); } catch { /* not a number */ } if (n <= 0n) return say('Enter how much test BNB to spend, for example 0.002.', null, false); if (n >= state.mine.gas) return say('This wallet does not hold that much test BNB.', null, false); return run('buy', s => net.buy(token, n, s)); }
   const stays = state.mine.locked > 0n, n = stays ? 0n : typed(), objects = choice === 'object';
-  if (!choice) return say('Choose one: let them pass, or object.', null, false);
-  if (!stays && !n) return say('Enter how many tokens to lock.', null, false);
+  if (!choice) { e.target.elements.b[0].focus(); return say('Choose one: let them pass, or object.', null, false); }
+  if (!stays && !n) { $('amt').focus(); return say('Enter how many tokens to lock.', null, false); }
   if (n > state.mine.tokens) return say('This wallet does not hold that many tokens.', null, false);
   run('ballot', s => net.ballot(token, n, objects, s));
 });

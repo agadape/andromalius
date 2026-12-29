@@ -153,7 +153,8 @@ export async function guest(say) {
     if (method === 'eth_chainId') return `0x${CHAIN.id.toString(16)}`;
     if (method === 'wallet_switchEthereumChain') return null;
     if (method !== 'eth_sendTransaction') return pub.request({ method, params });
-    const [t] = params, nonce = Math.max(next, await pub.getTransactionCount({ address: spare.address, blockTag: 'pending' })), hash = await own.sendTransaction({ to: t.to, data: t.data, value: BigInt(t.value ?? 0), nonce }); // public nodes can lag a block behind
+    const [t] = params, nonce = Math.max(next, await pub.getTransactionCount({ address: spare.address, blockTag: 'pending' })), raw = await own.signTransaction(await own.prepareTransactionRequest({ to: t.to, data: t.data, value: BigInt(t.value ?? 0), nonce })), hash = keccak256(raw); // public nodes can lag a block behind
+    try { await own.sendRawTransaction({ serializedTransaction: raw }); } catch (e) { if (!/already known/i.test(e.message)) throw e; } // one node took it, and the next one has heard of it
     next = nonce + 1; return hash;
   } };
 }
@@ -256,6 +257,7 @@ export function explain(e) {
   if (e instanceof BaseError) {
     const name = e.walk(x => x instanceof ContractFunctionRevertedError)?.data?.errorName; if (WORDS[name]) return WORDS[name];
     if (/insufficient funds/i.test(e.message)) return 'This wallet needs a little test BNB for gas.';
+    if (/txpool|pool is full|transaction creation failed/i.test(e.message)) return 'BSC testnet is busy and did not take the transaction. Wait a minute, then try again.';
     if (/exceeds balance/i.test(e.message)) return 'This wallet does not hold that many tokens.';
   }
   console.error(e); return 'No clear answer came back. Look at the state above before you try again.';

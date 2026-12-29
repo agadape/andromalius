@@ -1,0 +1,21 @@
+   6s desktop screen 1280,720,1
+  15s desktop token read
+BAD  desktop: typing goes on while a ballot arrives 12,,12
+BAD  desktop: a press counts when ballot 1 arrives in the middle of it the press was lost
+BAD  desktop: the button stays under the finger when ballot 1 arrives moved 78 px
+BAD  desktop: a press counts when ballot 3 arrives in the middle of it the press was lost
+OK   desktop: the button stays under the finger when ballot 3 arrives moved 0 px
+OK   desktop: the choice stays object,object
+BAD  desktop: nothing is left of it for the next wallet object|
+OK   desktop: no errors on the page 
+  23s phone screen 390,780,1
+  31s phone token read
+BAD  phone: typing goes on while a ballot arrives 12,,12
+BAD  phone: a press counts when ballot 1 arrives in the middle of it the press was lost
+BAD  phone: the button stays under the finger when ballot 1 arrives moved 103 px
+BAD  phone: a press counts when ballot 3 arrives in the middle of it the press was lost
+OK   phone: the button stays under the finger when ballot 3 arrives moved 0 px
+OK   phone: the choice stays object,object
+BAD  phone: nothing is left of it for the next wallet object|
+OK   phone: no errors on the page 
+10 BAD
