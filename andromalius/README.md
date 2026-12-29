@@ -75,7 +75,10 @@ Needs git, Node.js and [Foundry](https://getfoundry.sh). On Windows, use Git Bas
 cd contracts
 bash setup.sh
 forge test
+npm run check
 ```
+
+`npm run check` compares the contracts in this folder with the code on BSC testnet, byte by byte. It only reads.
 
 The page has a few of its own, for the history and the calendar file: `npm test` in `web`.
 

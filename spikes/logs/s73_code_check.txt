@@ -1,0 +1,92 @@
+# the project folder
+Building the contracts in this folder. The first time takes a minute.
+
+The contracts the website trusts
+  same   TheCoil: all 9912 bytes. https://testnet.bscscan.com/address/0xfa9fe8e07e8a40f60649fc867f260b847ec10702
+  same   TheSeal: all 12047 bytes. https://testnet.bscscan.com/address/0xf7b78d35f4e2e808f499f1a4dbff0e8c53c7c2ca
+  same   TheCoil was set up with WBNB 0xae13d989dac2f0debff460ac112a837c89baa7cd
+         and with: shortest count 60 s, time between shared parts 60 s, author 0x7bb432c270c003aec5028676d24ba158af3e75c3
+  same   TheHandout: all 1834 bytes. https://testnet.bscscan.com/address/0xe4d306bf32fc4da57ba1798cd97cdc751b4cfa9f
+
+The tokens
+  same   Silver Serpent: its vault is a copy of TheCoil above, its ballot box a copy of TheSeal above. https://testnet.bscscan.com/address/0x52182141685e2c6260f78f2ae7d1e4c4c532a98b
+  same   Quick Serpent: its vault is a copy of TheCoil above, its ballot box a copy of TheSeal above. https://testnet.bscscan.com/address/0x73a74c3cdcf25ffa80b18cd2e8ba35ed8edf9de1
+  same   Silent Serpent: its vault is a copy of TheCoil above, its ballot box a copy of TheSeal above. https://testnet.bscscan.com/address/0xc30f252bb50e357b20b2a1116f21917169b7ceae
+  same   Stubborn Serpent: its vault is a copy of TheCoil above, its ballot box a copy of TheSeal above. https://testnet.bscscan.com/address/0xe1ed78c6e7a6e88ab5cee69cb7a3088fb5e600d1
+
+Everything matches.
+Not checked here: what the contracts of OpenFour and Zama do. The tokens only have to use the OpenFour ones the website knows.
+exit 0
+
+# a fresh copy of the repository in another folder
+Building the contracts in this folder. The first time takes a minute.
+
+The contracts the website trusts
+  same   TheCoil: all 9859 bytes that run. https://testnet.bscscan.com/address/0xfa9fe8e07e8a40f60649fc867f260b847ec10702
+  same   TheSeal: all 11994 bytes that run. https://testnet.bscscan.com/address/0xf7b78d35f4e2e808f499f1a4dbff0e8c53c7c2ca
+  same   TheCoil was set up with WBNB 0xae13d989dac2f0debff460ac112a837c89baa7cd
+         and with: shortest count 60 s, time between shared parts 60 s, author 0x7bb432c270c003aec5028676d24ba158af3e75c3
+  same   TheHandout: all 1781 bytes that run. https://testnet.bscscan.com/address/0xe4d306bf32fc4da57ba1798cd97cdc751b4cfa9f
+
+The tokens
+  same   Silver Serpent: its vault is a copy of TheCoil above, its ballot box a copy of TheSeal above. https://testnet.bscscan.com/address/0x52182141685e2c6260f78f2ae7d1e4c4c532a98b
+  same   Quick Serpent: its vault is a copy of TheCoil above, its ballot box a copy of TheSeal above. https://testnet.bscscan.com/address/0x73a74c3cdcf25ffa80b18cd2e8ba35ed8edf9de1
+  same   Silent Serpent: its vault is a copy of TheCoil above, its ballot box a copy of TheSeal above. https://testnet.bscscan.com/address/0xc30f252bb50e357b20b2a1116f21917169b7ceae
+  same   Stubborn Serpent: its vault is a copy of TheCoil above, its ballot box a copy of TheSeal above. https://testnet.bscscan.com/address/0xe1ed78c6e7a6e88ab5cee69cb7a3088fb5e600d1
+
+Everything matches.
+Not checked here: what the contracts of OpenFour and Zama do. The tokens only have to use the OpenFour ones the website knows.
+exit 0
+
+# one number changed in TheSeal.sol, 6000 to 6001
+Building the contracts in this folder. The first time takes a minute.
+
+The contracts the website trusts
+  same   TheCoil: all 9859 bytes that run. https://testnet.bscscan.com/address/0xfa9fe8e07e8a40f60649fc867f260b847ec10702
+  WRONG  TheSeal: the code is different. https://testnet.bscscan.com/address/0xf7b78d35f4e2e808f499f1a4dbff0e8c53c7c2ca
+  same   TheCoil was set up with WBNB 0xae13d989dac2f0debff460ac112a837c89baa7cd
+         and with: shortest count 60 s, time between shared parts 60 s, author 0x7bb432c270c003aec5028676d24ba158af3e75c3
+  same   TheHandout: all 1781 bytes that run. https://testnet.bscscan.com/address/0xe4d306bf32fc4da57ba1798cd97cdc751b4cfa9f
+
+The tokens
+  same   Your token: its vault is a copy of TheCoil above, its ballot box a copy of TheSeal above. https://testnet.bscscan.com/address/0x52182141685e2c6260f78f2ae7d1e4c4c532a98b
+
+1 did not match.
+Not checked here: what the contracts of OpenFour and Zama do. The tokens only have to use the OpenFour ones the website knows.
+exit 1
+
+# one number changed in TheCoil.sol, 2 to 3
+Building the contracts in this folder. The first time takes a minute.
+
+The contracts the website trusts
+  WRONG  TheCoil: the code is different. https://testnet.bscscan.com/address/0xfa9fe8e07e8a40f60649fc867f260b847ec10702
+  same   TheHandout: all 1781 bytes that run. https://testnet.bscscan.com/address/0xe4d306bf32fc4da57ba1798cd97cdc751b4cfa9f
+
+The tokens
+  skipped, because the contracts above are not the ones in this folder
+
+1 did not match.
+Not checked here: what the contracts of OpenFour and Zama do. The tokens only have to use the OpenFour ones the website knows.
+exit 1
+
+# 0x3446FBE4fB5A8D71Dd79e8A4665A117B6A155750, a token without The Coil or with an older version of it
+The tokens
+  WRONG  Your token: its royalty does not go to The Coil. https://testnet.bscscan.com/address/0x3446fbe4fb5a8d71dd79e8a4665a117b6a155750
+
+1 did not match.
+Not checked here: what the contracts of OpenFour and Zama do. The tokens only have to use the OpenFour ones the website knows.
+exit 1
+
+# 0xC0d18e4D811bd4cbd2AADBb1e3e9CA00BF590450, a token without The Coil or with an older version of it
+The tokens
+  WRONG  Your token: its royalty goes to another kind of vault. https://testnet.bscscan.com/address/0x6d74add17f827011d4350482e2a05ecff9f589e6
+
+1 did not match.
+Not checked here: what the contracts of OpenFour and Zama do. The tokens only have to use the OpenFour ones the website knows.
+exit 1
+
+# no connection
+Building the contracts in this folder. The first time takes a minute.
+
+BSC testnet did not answer (fetch failed). Nothing is proven either way, please try again.
+exit 2

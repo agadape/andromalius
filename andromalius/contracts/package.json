@@ -2,7 +2,7 @@
   "name": "andromalius-contracts",
   "private": true,
   "license": "MIT",
-  "scripts": { "build": "forge build", "test": "forge test" },
+  "scripts": { "build": "forge build", "test": "forge test", "check": "node check.mjs" },
   "dependencies": {
     "@fhevm/solidity": "0.14.9",
     "@openzeppelin/contracts": "4.9.6",

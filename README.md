@@ -260,6 +260,15 @@ npm run dev
 
 No keys are needed for either.
 
+**Is the code on testnet the code in this repository?** After `bash setup.sh`:
+
+```bash
+cd andromalius/contracts
+npm run check
+```
+
+It builds the contracts on your computer, compares them byte by byte with BSC testnet, and follows four of our test tokens to their vaults. It takes about ten seconds, only reads, and needs no wallet. Add a token address to check one you launched: `npm run check -- 0x...`. It does not check what the contracts of OpenFour and Zama do.
+
 ## What comes next
 
 1. A round with independent holders on testnet.
