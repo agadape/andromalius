@@ -102,26 +102,32 @@ With Zama's FHEVM the contract adds and compares ballots without opening them. T
 | Whether the objection passed | How many tokens object, before, during and after a release |
 | Every royalty payment | How close the result was |
 
+**Preparing a ballot is public too.** Zama keeps its own public chain, and it records the wallet and the ballot box when a ballot is encrypted, seconds before anything reaches BNB Chain. It does not show the choice. Only opening the ballot form does not put your wallet there: the page warms up with a throwaway ballot made for a random address ([script](spikes/s68_warm.mjs)). We looked up five of our own ballots there and found all five ([script](spikes/s67_gateway.mjs)). The Quiet Veto team described this in their repository, which is why we checked.
+
 ### We attacked our own vote
 
 On our own test token we played the curious creator. Opening ballots, copying them, calculating with them, and guessing from size, gas or timing did not work. **One attack did: a creator who secretly owns all the other wallets in a count can read the last ballot.** With ten or more real holders, one answer proves a chosen ballot in less than 1% of cases in our model. We could not remove this limit, so the app says it openly. The method and the numbers are in [PRIVACY.md](andromalius/PRIVACY.md).
 
 ## How it differs from the closest projects
 
-Two other projects of this hackathon are close, and we credit both. This is what their public repositories said on 27 December 2026.
+At least three other projects of this hackathon also let holders object in secret when a creator takes money out. We credit all three. This is what their public repositories said on 29 December 2026.
 
-| | Andromalius | [Nobody Moves](https://github.com/chotimontheway/nobody-moves) | [AgentID Milestone Vault](https://github.com/boowenchen/openfour-agentid-vault) |
-| --- | --- | --- | --- |
-| What is decided | When a creator's royalty is paid | Whether a group of holders locks its tokens together | No vote. The creator's share opens on a schedule |
-| OpenFour tax tokens, the ones that pay a royalty | Needs one | Refused | Needs one |
-| Tokens that already exist | No, chosen at launch | Yes | No, chosen at launch |
-| Encrypted ballots with Zama | Yes | Yes | No |
-| How long a ballot counts | In every release, until its owner changes it or leaves | For one room | |
-| What becomes public | One yes or no for each release | One yes or no for each room | |
-| If the creator is gone | The royalty goes to all holders in ten parts | Not its subject | The unpaid share goes to a community treasury |
-| Try it without a wallet | Yes, with a real ballot on testnet | Yes, in a practice room on testnet | We found no website |
+| | Andromalius | [Quiet Veto](https://github.com/dnxtech/quiet-veto) | [Blackball](https://github.com/chenyiheng162-byte/blackball) | [Blackball, by irham3](https://github.com/irham3/blackball) |
+| --- | --- | --- | --- | --- |
+| Launchpad | OpenFour | Flap, so far on a local copy. OpenFour is planned | OpenFour and Flap | Flap |
+| What stays secret | What each ballot says, and how many object | What each ballot says, and how many object | Which seat an objection came from | Which ticket an objection came from |
+| How many objected | Nobody learns it | Nobody learns it | Public | Public |
+| How long a ballot counts | In every release, until its owner changes it or leaves | For one withdrawal | A seat stays, each objection is for one request | For one payout |
+| Weight of one objection | The tokens locked, up to 1% of supply per wallet | The tokens locked, with no upper limit | One seat, one objection | One ticket, one objection |
+| If the objection passes | The release waits, twice in a row at most | The withdrawal is blocked, with no limit in a row | Blocked. The next wait doubles | The money is split between the tickets |
+| If the creator is gone | The royalty goes to all holders in ten parts | We found no rule for it | We found no rule for it | We found no rule for it |
+| Try it without a wallet | A real ballot on testnet | We did not check | A round in the browser, with simulated money | A real proof in the browser, with an example sale |
 
-Nobody Moves asks holders to make a promise to each other. Andromalius asks them about somebody else's money, so the person with a reason to pressure voters is the one who gets paid. That is why a ballot here waits from release to release, and the creator never learns how much objection is waiting.
+**What is ours.** A ballot here waits from release to release. Nobody has to show up when the creator asks, and the creator does not know how much objection is waiting. An objection delays the money and never keeps it, so holders cannot hold a creator's income forever.
+
+**What they do better.** Both Blackball projects can keep a holder's wallet out of the objection itself, because a proof can be sent by somebody else. Here everyone sees which wallets hold a ballot. Quiet Veto pays both answers the same reward, so a holder who does not object has a reason to take part too. With us, locking tokens can already look like distrust.
+
+Two earlier neighbours: [Nobody Moves](https://github.com/chotimontheway/nobody-moves) lets a group of holders promise each other to lock their own tokens, with a sealed Zama ballot. [AgentID Milestone Vault](https://github.com/boowenchen/openfour-agentid-vault) opens a creator's royalty on a schedule, without a vote.
 
 ## Business model
 
@@ -265,6 +271,6 @@ No keys are needed for either.
 
 - [OpenFour](https://github.com/four-meme-community/openfour-docs): launch contracts and the vault base class (MIT, copied without changes).
 - [Zama FHEVM](https://docs.zama.org): encryption, decryption and test tools.
-- [nobody-moves](https://github.com/chotimontheway/nobody-moves) already combined locked tokens with a sealed Zama ballot, and [openfour-agentid-vault](https://github.com/boowenchen/openfour-agentid-vault) already released royalty in steps. What we add is a sealed objection that stands and waits, and decides each royalty release.
+- [nobody-moves](https://github.com/chotimontheway/nobody-moves) already combined locked tokens with a sealed Zama ballot, and [openfour-agentid-vault](https://github.com/boowenchen/openfour-agentid-vault) already released royalty in steps. Three projects of the same weeks also let holders object in secret, see [the comparison](#how-it-differs-from-the-closest-projects). What we add is a sealed ballot that stands and waits, and can delay each royalty release but never keep the money.
 
 Everything in `andromalius/` was made for this hackathon, apart from the copied base class in `contracts/src/vendor`. [MIT licence](LICENSE).

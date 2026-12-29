@@ -1,19 +1,20 @@
 // Reads and writes. No keys, no server: the page talks to a public BSC node and to the visitor's own wallet.
 import { createPublicClient, createWalletClient, custom, http, parseAbi, keccak256, getAddress, getContractAddress, isAddress, zeroHash, BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from 'viem';
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts';
-import { CHAIN, RPC, COIL_TEMPLATE, GAP_COIL, FIRST_COIL, TOKEN_TEMPLATES, VAULTS, CORE, TOOLS, HANDOUT, FORWARD_CODE, FORWARD_BEACON } from './config.js';
+import { CHAIN, RPC, COIL_TEMPLATE, GAP_COIL, FIRST_COIL, TOKEN_TEMPLATES, VAULTS, CORE, TOOLS, HANDOUT, FORWARD_CODE, FORWARD_BEACON, HINTS } from './config.js';
 
-// Public nodes are sometimes slow. If one is silent for 2.5 seconds the next is asked as well, and the one that answered last is asked first from then on.
-let best = 0; const nodes = RPC.map(u => http(u, { timeout: 8000, batch: { batchSize: 40 } })({ chain: CHAIN, retryCount: 0 }));
+// Public nodes are sometimes slow. If one is silent for 2.5 seconds the next is asked as well, then both once more, because a lost connection stays silent while a new one works.
+// The first answer counts, however late, and the node that gave it is asked first from then on.
+let best = 0; const nodes = RPC.map(u => http(u, { timeout: 15000, batch: { batchSize: 40 } })({ chain: CHAIN, retryCount: 0 }));
 const ask = args => new Promise((ok, no) => {
-  const order = [best, ...nodes.keys()].filter((n, i, l) => l.indexOf(n) === i); let next = 0, waiting = 0, timer;
+  const once = [best, ...nodes.keys()].filter((n, i, l) => l.indexOf(n) === i), order = [...once, ...once]; let next = 0, waiting = 0, timer;
   const go = () => {
     clearTimeout(timer); if (next >= order.length) return; const n = order[next++]; waiting++; timer = setTimeout(go, 2500);
     nodes[n].request(args).then(r => { clearTimeout(timer); best = n; ok(r); }, e => { waiting--; if (e.code === 3 || /revert/i.test(e.message)) { clearTimeout(timer); no(e); } else if (next < order.length) go(); else if (!waiting) no(e); });
   };
   go();
 });
-const relay = custom({ request: ask }, { retryCount: 2 });
+const relay = custom({ request: ask }, { retryCount: 1 });
 export const pub = createPublicClient({ chain: CHAIN, transport: relay, pollingInterval: 1500, batch: { multicall: { batchSize: 4096 } } });
 const UNIT = 10n ** 18n, BEACON_SLOT = '0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50';
 
@@ -40,7 +41,7 @@ const pause = ms => new Promise(ok => setTimeout(ok, ms));
 const checked = new Map(); // what makes a token held is code that cannot change, so one visit checks each token once
 /** Is this token's royalty really held? Answers with a reason, and never trusts what the token says about itself. */
 export async function inspect(input, guess) {
-  const a = isAddress(input, { strict: false }) ? getAddress(input.toLowerCase()) : '', t = checked.get(a) ?? await examine(input, guess);
+  const a = isAddress(input, { strict: false }) ? getAddress(input.toLowerCase()) : '', t = checked.get(a) ?? await examine(input, guess ?? HINTS[a]);
   if (t.ok) checked.set(a, t); return t;
 }
 // `guess` names the vault contracts before the token has. It only saves waiting: it is dropped unless the chain gives the same addresses.
@@ -66,7 +67,7 @@ async function examine(input, guess) {
   if (!gap && ccode?.toLowerCase() !== clone(COIL_TEMPLATE) || bound !== token) return { ok: false, why: 'other', ...base };
   if (!seal) throw new Error('incomplete answer');
   const [deal, royalty, least] = await termsSoon;
-  return { ok: true, gap, royalty, least, sale: deal[17] ? { vault: deal[10], goal: deal[8] } : null, coil, seal, supply: supply / UNIT, holderShare: Number(holderShare), ...base };
+  return { ok: true, gap, royalty, least, sale: deal[17] ? { vault: deal[10], goal: deal[8] } : null, vault: founder, coil, seal, supply: supply / UNIT, holderShare: Number(holderShare), ...base };
 }
 
 // ---------------------------------------------------------------- every held token
@@ -179,17 +180,19 @@ const zama = () => kit ??= (async () => {
   const chain = { ...z, network: RPC[0] };
   return new ZamaSDK(createConfig({ chains: [chain], publicClient: pub, walletClient: wallet, relayers: { [chain.id]: web() }, telemetry: 'off' }));
 })().catch(e => { kit = null; throw e; });
-// The first ballot costs 16 s and later ones 6 s, so a throwaway one (always "no", never sent to the chain) is sealed while the holder fills in the form.
+// The first ballot costs 16 s and later ones 6 s, so a throwaway one (always "no", never sent to BNB Chain) is sealed while the holder fills in the form.
+// Zama writes the wallet of every sealed ballot on its own public chain. So this one is made for a random address, and looking at the form does not name anybody.
 let warm = null;
-export const warmUp = t => { if (wallet) warm ??= encrypt(t.seal, false).catch(() => { warm = null; }); };
+export const warmUp = t => { if (wallet) warm ??= encrypt(t.seal, false, privateKeyToAccount(generatePrivateKey()).address).catch(() => { warm = null; }); };
 
-const encrypt = async (seal, objects) => (await zama()).encrypt({ values: [{ type: 'ebool', value: objects }], contractAddress: seal, userAddress: wallet.account.address });
+const encrypt = async (seal, objects, who = wallet.account.address) => (await zama()).encrypt({ values: [{ type: 'ebool', value: objects }], contractAddress: seal, userAddress: who });
 
 /** Locks tokens with a first ballot, or replaces the ballot of a wallet that is already in. */
 export async function ballot(t, whole, objects, say) {
   const me = wallet.account.address, allowed = async () => await read(t.token, TOKEN, 'allowance', [me, t.seal]) >= whole * UNIT;
   say('Sealing your ballot in this browser. This can take half a minute.');
-  const sealed = (await warm, await encrypt(t.seal, objects)), b = [sealed.encryptedValues[0], sealed.inputProof];
+  const late = setTimeout(() => say('Still sealing. The first ballot needs a download of 4.6 MB from Zama, which takes longer on a slow connection. Keep this page open.'), 30000);
+  let sealed; try { await warm; sealed = await encrypt(t.seal, objects); } finally { clearTimeout(late); } const b = [sealed.encryptedValues[0], sealed.inputProof];
   if (!whole) return send(t.seal, SEALABI, 'sealAgain', b, (m, h) => say(`Replacing your sealed ballot. ${m}`, h));
   if (!await allowed()) {
     await send(t.token, TOKEN, 'approve', [t.seal, whole * UNIT], (m, h) => say(`Step 1 of 2: allow The Seal to lock your tokens. ${m}`, h));

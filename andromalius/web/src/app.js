@@ -1,12 +1,13 @@
 import { live } from './stage.js';
 import { formatEther, parseEther } from 'viem';
-import { DEMO, QUICK, SILENT, STUBBORN, DIRECT, EXPLORER } from './config.js';
+import { DEMO, QUICK, SILENT, STUBBORN, DIRECT, EXPLORER, COIL_TEMPLATE } from './config.js';
 import * as net from './chain.js';
 import { rewind } from './rewind.js';
 import { launch, PACES, TERMS } from './launch.js';
 import { calendar, save } from './calendar.js';
 import { outcomes } from './past.js';
 import { proven, guess } from './odds.js';
+import { recall, remember, forget } from './kept.js';
 
 const $ = i => document.getElementById(i), { ROUND } = net;
 const esc = s => String(s ?? '').slice(0, 40).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), short = a => `${a.slice(0, 6)}…${a.slice(-4)}`, whole = n => BigInt(n).toLocaleString('en');
@@ -53,7 +54,7 @@ const NOT = {
   direct: ['No. The creator is paid directly', 'The royalty of this token goes straight to its receiver, with no steps and no ballots. It cannot be moved into The Coil later.'],
   other: ['No. Another vault holds it', 'This royalty goes through a vault, but not The Coil. This page cannot tell how it pays out.'],
   first: ['Held by our first version', 'This royalty is held, but with older voting rules that this page no longer speaks.'],
-  offline: ['BNB Chain did not answer', 'Check your connection. This page keeps trying.'],
+  offline: ['BNB Chain did not answer', 'This page keeps trying by itself, so you can leave it open.'],
 };
 const label = t => `<p class="who">${t.name ? `${esc(t.name)}${t.symbol && t.symbol !== t.name ? ` (${esc(t.symbol)})` : ''}, ` : ''}<a href="${EXPLORER}/address/${t.token}" target="_blank" rel="noreferrer">${short(t.token)}</a> <button class="copy" data-copy="${t.token}" aria-label="Copy the token address">Copy</button></p>`;
 const parts = s => s.dripsLeft === 1 && !s.balance ? 10 : 10 - s.dripsLeft; // the contract stays at one after the last part
@@ -177,7 +178,7 @@ function creator(f) {
 function draw() {
   if (!token) return;
   if (!token.ok) {
-    const [a, b] = NOT[token.why]; put('head', `<h2>${a}</h2><p>${b}</p>${token.token ? label(token) : ''}`); for (const i of ['facts', 'act', 'rules']) put(i, ''); if (token.why === 'empty') put('facts', `<p class="msg">If it was launched on Four.meme itself, <a href="#replay/${token.token}">rewind it</a> and see when its creator was paid.</p>`); $('tabs').hidden = true;
+    const [a, b] = NOT[token.why]; put('head', `<h2>${a}</h2><p>${b}</p>${token.token ? label(token) : ''}`); for (const i of ['facts', 'act', 'rules']) put(i, ''); if (token.why === 'empty') put('facts', `<p class="msg">If it was launched on Four.meme itself, <a href="#replay/${token.token}">rewind it</a> and see when its creator was paid.</p>`); if (token.why === 'offline') put('act', MEANWHILE); $('tabs').hidden = true;
     live.bare = token.why !== 'first'; live.p = .215; return;
   }
   if (busy && phase() === 'decided') verdictUntil = Date.now() + 12000; // long enough to see it
@@ -194,7 +195,7 @@ function draw() {
   tick(); fill(); lock();
   if (news) { say(...news); news = null; }
 }
-const lock = () => { for (const b of document.querySelectorAll('#act button, #act input, #head .lead')) b.disabled = busy; };
+const lock = () => { for (const b of document.querySelectorAll('#act button, #act input, #head .lead')) b.disabled = busy || !!state && !sure && b.dataset.do in JOBS; };
 // The form is redrawn when the chain moves, so what was typed is kept in memory. It is never stored.
 const fill = () => { if ($('pay') && $('pay').value !== pay) $('pay').value = pay; const f = $('ballot'); if (!f) return; net.warmUp(token); if ($('amt') && $('amt').value !== amount) $('amt').value = amount; if (choice) f.elements.b.value = choice; hint(); };
 const typed = () => BigInt(amount.replace(/\D/g, '') || 0);
@@ -207,18 +208,33 @@ const hint = () => {
 };
 const say = (m, hash, wait = true) => { const el = $('say'); clearTimeout(sayTimer); if (m && hash && !wait) sayTimer = setTimeout(() => say(''), 15000); el.hidden = !m; el.replaceChildren(); if (!m) return; const s = document.createElement('span'); s.textContent = m; if (wait) s.className = 'wait'; el.append(s); if (hash) { const a = document.createElement('a'); a.href = `${EXPLORER}/tx/${hash}`; a.target = '_blank'; a.rel = 'noreferrer'; a.textContent = 'See it on BscScan'; el.append(' ', a); } };
 
-async function refresh() { if (!token?.ok) return; const mine = turn, s = await net.load(token, me); if (mine === turn) { clock = state = s; draw(); } }
-// What the page has already read about a token, shown at once while the chain is asked again.
-const seen = new Map(), note = (t, s) => { if (s) seen.set(t.token.toLowerCase(), { t, s }); };
+// Reads the open token again. A token shown from an earlier visit is checked from the start. The answer to the latest question wins, so a slow old one cannot undo what a transaction just changed.
+let sure = false, reading = null, asked = 0, shown = 0;
+const MEANWHILE = '<p>The rehearsal needs no connection.</p><a class="key" href="#try">Rehearse a ballot</a>';
+function refresh() {
+  if (!token?.ok && token?.why !== 'offline') return Promise.resolve(); const mine = turn, who = me, n = ++asked;
+  const job = (async () => {
+    const t = sure ? token : await net.inspect(token.token, token.vault && token), s = t.ok ? await net.load(t, who) : null; if (mine !== turn || who !== me || n < shown) return; shown = n;
+    token = t; state = s; sure = true; aged(''); if (s) { clock = s; note(t, s); remember(store, COIL_TEMPLATE, { t, s }); } else if (t.token) { seen.delete(t.token.toLowerCase()); forget(store, COIL_TEMPLATE, t.token); } draw(); document.title = t.name ? `${t.name.slice(0, 40)}, Andromalius` : 'Andromalius';
+  })().finally(() => { if (reading?.job === job) reading = null; });
+  reading = { mine, who, job }; return job;
+}
+// What the page has already read about a token, shown at once while the chain is asked again. After a new visit it is still shown, with its date.
+const store = (() => { try { return localStorage; } catch { return null; } })();
+const seen = new Map(), note = (t, s) => { if (s) seen.set(t.token.toLowerCase(), { t, s, sure: true }); };
+for (const x of recall(store, COIL_TEMPLATE)) seen.set(x.t.token.toLowerCase(), x);
+const aged = m => { const el = $('stale'); if (el.textContent !== m) el.textContent = m; el.hidden = !m; }, since = () => new Date(state.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+const silent = () => { if (state) aged(`BNB Chain is not answering. These numbers are from ${since()}. This page keeps trying.`); else if (token) { token = { ok: false, why: 'offline', token: token.token }; draw(); } };
 async function open(address) {
-  $('stale').hidden = true;
-  const mine = ++turn; token = state = null; verdictUntil = 0; choice = null; amount = ''; again = false; say('');
+  const mine = ++turn; state = null; verdictUntil = 0; choice = null; amount = ''; again = false; say(''); aged('');
   document.body.classList.add('live'); $('panel').hidden = false; $('tok2').value = ''; scrollTo(0, 0); live.p ??= .215;
-  const was = seen.get(address.toLowerCase());
-  if (was) { token = was.t; state = { ...was.s, mine: null, history: was.s.history ?? [] }; draw(); }
-  else { put('head', '<h2 class="wait">Reading the chain</h2>'); for (const i of ['facts', 'act', 'rules']) put(i, ''); $('tabs').hidden = true; }
-  let t, s = null; try { t = await net.inspect(address); if (t.ok) s = await net.load(t, me); } catch (e) { console.error(e); t = { ok: false, why: 'offline' }; }
-  if (mine !== turn) return; if (was && !s && t.why === 'offline') return $('stale').hidden = false; token = t; state = s; if (s) { clock = s; note(t, s); } draw(); document.title = t.name ? `${t.name.slice(0, 40)}, Andromalius` : 'Andromalius';
+  const was = seen.get(address.toLowerCase()); sure = !!was?.sure; token = was?.t ?? { ok: false, why: 'offline', token: address };
+  if (was) { state = { ...was.s, mine: null, history: was.s.history ?? [] }; if (!sure) aged(`From your last visit, ${since()}. Reading the chain again.`); draw(); }
+  else {
+    const wait = '<h2 class="wait">Reading the chain</h2>'; put('head', wait); for (const i of ['facts', 'act', 'rules']) put(i, ''); $('tabs').hidden = true;
+    setTimeout(() => { if (mine === turn && $('head').shown === wait) { put('head', `${wait}<p>BNB Chain is slow to answer. This page keeps asking, so you can leave it open.</p>`); put('act', MEANWHILE); } }, 5000);
+  }
+  try { await refresh(); } catch (e) { console.error(e); if (mine === turn) silent(); }
 }
 const old = rewind({ skin, puppet, SKULL, LEAF, LEAFDOOR, live });
 function route() {
@@ -319,7 +335,7 @@ const SERVERS = [
   ['bsc-testnet-rpc.publicnode.com', 'A public BNB Chain node', 'Sees your IP address, the token you open and, once connected, your wallet.'],
   ['data-seed-prebsc-1-s1.bnbchain.org:8545', 'A second node, as a backup', 'Sees the same, when the first one does not answer.'],
   ['bsc-mainnet.public.blastapi.io', 'A node with old records', 'Sees your IP address and the token you rewind.'],
-  ['relayer.testnet.zama.org', 'Zama', 'Sees your IP address and wallet when you seal a ballot or open a verdict. Never your choice.'],
+  ['relayer.testnet.zama.org', 'Zama', 'Sees your IP address and wallet when you seal a ballot or open a verdict. It also writes your wallet and this ballot box on its own public chain, seconds before the ballot reaches BNB Chain and even if you never send it. Never your choice.'],
   ['zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com', 'Zama’s public key, stored at Amazon', 'Sees your IP address.'],
   ['ethereum-sepolia-rpc.publicnode.com', 'A public Ethereum test node', 'Zama’s kit reads its own settings there. Sees your IP address.'],
 ];
@@ -343,7 +359,7 @@ $('facts').addEventListener('click', e => { const i = e.target.closest('[data-se
 $('act').addEventListener('click', e => { const d = e.target.closest('[data-deal]')?.dataset.deal; if (!d || !table) return; if (d === 'add') table.push(false); else table = [false, false, false, false]; deal(); });
 const limits = () => put('rules', `<h3>What protects you</h3><p>Real company. With fewer than five wallets nothing is opened, and the creator is paid. The contract cannot tell whether five wallets are five people. More holders make a guess worse. Several answers in a row also say more than one.</p>
   <h3>What can still be guessed</h3><p>Everyone sees your wallet, the amount you lock, and when you join, seal again or leave. Locking may already look like doubt.</p><p>If you are the only one who changed a ballot between two releases and the answer flips, that ballot can be worked out. Sealing the same answer again helps to hide others. Doing it right after bad news may look like a change of mind.</p><p>Selling right after a release says something too.</p>
-  <h3>Who this page talks to</h3><p>These servers and no others. The page is not allowed to reach anything else, and nobody counts your visits here.</p><ul class="servers">${SERVERS.map(([h, a, b]) => `<li class="${talked.has(h) ? 'lit' : ''}"><i></i><div><b>${a}</b><span>${b}</span><span>${talked.has(h) ? 'Contacted since you opened this page' : 'Not contacted so far'}</span></div></li>`).join('')}</ul>
+  <h3>Who this page talks to</h3><p>These servers and no others. The page is not allowed to reach anything else, and nobody counts your visits here.</p><ul class="servers">${SERVERS.map(([h, a, b]) => `<li class="${talked.has(h) ? 'lit' : ''}"><i></i><div><b>${a}</b><span>${b}</span><span>${talked.has(h) ? 'Contacted since you opened this page' : 'Not contacted so far'}</span></div></li>`).join('')}</ul><p>This browser keeps the public numbers of the last six held tokens you opened, for when BNB Chain is slow. It keeps nothing about your ballots.</p>
   <h3>How we attacked our own vote</h3><p>Opening one ballot or the count through Zama was refused, to the public and to the creator. So was reusing the sealed ballot of someone else. In 27 sealed ballots, neither the size nor the network fee nor the time gave the choice away.</p><p>Owning every other wallet worked. That limit is not solved, and no contract can see it.</p><a class="key" href="#try">Try a sealed vote</a>`);
 
 // ---------------------------------------------------------------- the rehearsal: the same play with a made-up token. Nothing here touches a wallet, Zama or the chain.
@@ -463,13 +479,15 @@ for (const f of document.querySelectorAll('#ask .look, #panel .look')) f.onsubmi
 };
 
 setInterval(() => { if (!document.hidden && (state || page && list) && tick()) state ? draw() : drawList(); }, 1000);
-// When the network is down: say that the numbers are old, and ask less often.
-let missed = 0;
-(async function poll() {
-  if (state && !busy && !document.hidden) try { await refresh(); missed = 0; $('stale').hidden = true; } catch { missed++; $('stale').hidden = missed < 2; }
-  else if (token?.why === 'offline' && !document.hidden) { await open(location.hash.slice(1)); if (token?.why === 'offline') missed++; else missed = 0; }
-  else if (page && (list || page.off) && !busy && !document.hidden) { if (await find()) missed = 0; else missed++; }
-  setTimeout(poll, 6000 * 2 ** Math.min(missed, 3));
-})();
-addEventListener('visibilitychange', () => { if (!document.hidden && state && !busy) refresh().catch(() => {}); });
+// When the network is down: say how old the numbers are, and keep asking, a little less often. Coming back online or back to the page asks at once.
+let missed = 0, next, polling = false;
+async function poll() {
+  if (polling) return; polling = true; clearTimeout(next);
+  if (!busy && !document.hidden) {
+    if (state || token?.why === 'offline') { const mine = turn; try { await (reading?.mine === mine && reading.who === me ? reading.job : refresh()); missed = 0; } catch { missed++; if (mine === turn) silent(); } }
+    else if (page && (list || page.off)) { if (await find()) missed = 0; else missed++; }
+  }
+  polling = false; next = setTimeout(poll, missed ? Math.min(6000, 2000 + 1000 * missed) : 6000);
+}
+next = setTimeout(poll, 6000); addEventListener('online', poll); addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
 net.discover(); addEventListener('hashchange', route); route();

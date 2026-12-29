@@ -76,10 +76,12 @@ The contract cannot tell whether two wallets belong to one person, so this is a 
 
 - **The public BSC node** (publicnode.com, or a BNB Chain node as backup) sees your IP address, the token you look at and, once connected, your wallet.
 - **Zama** sees your IP address and wallet when a ballot is sealed or a verdict is opened. Its kit also loads a public key from Amazon S3 and reads a public Sepolia node.
-- **Your choice** leaves the browser only in encrypted form. The page does not store it. While you fill in the form, the page also seals a throwaway "no" to save time. It is never sent to the chain.
+- **Zama's own public chain** records your wallet and the ballot box each time you seal a ballot, seconds before it reaches BNB Chain and even if you never send it. It does not show the choice. We checked this on 29 December 2026 with `spikes/s67_gateway.mjs`.
+- **Your choice** leaves the browser only in encrypted form. The page does not store it. While you fill in the form, the page also seals a throwaway "no" to save time. It is made for a random address, not for your wallet, and is never sent to BNB Chain.
 - **The host** (Vercel) sees your IP address when you load the page. It does not see which token you open, because that part of the address stays in the browser.
 - **A guest wallet** is made in the browser, and its key stays there. To fill it, the page sends its address to our host, so the host can connect that wallet with your IP address. Our code keeps the IP address in memory only, for up to an hour, to count gifts. It is never sent a key, a token or a choice. The gift itself is a public transaction, so everyone can see that a wallet is a guest.
 - **On a phone without a wallet,** the page offers a link that opens it in MetaMask. Without the app installed, that link leads to MetaMask's own server, which sees your IP address and this site's name.
+- **This browser remembers the last six held tokens you opened,** with their public numbers, so the page has something to show while BNB Chain is slow. They stay in its local storage. Your wallet, amount and choice are not among them, but someone who uses the same browser can see which tokens you opened. Clearing the site data removes them.
 - **You can check this list.** The privacy page marks each of these servers once your browser has contacted it.
 - **Fonts and code** come from the site itself. There are no analytics. The site's headers block connections to any other server.
 

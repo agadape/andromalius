@@ -4,6 +4,7 @@ import { outcomes } from '../src/past.js';
 import { calendar } from '../src/calendar.js';
 import { need, proven, guess } from '../src/odds.js';
 import { helpers } from '../src/chain.js';
+import { recall, remember, forget } from '../src/kept.js';
 import { POST } from '../api/guest.js';
 import { privateKeyToAccount } from 'viem/accounts';
 import { give, PER_HOUR } from '../api/_purse.js';
@@ -75,4 +76,18 @@ test('a full node does not stop the test BNB, the next node sends it', async () 
   };
   try { assert.deepEqual(await give({ address: to, ip: 'full', account, rpc: ['http://full.test', 'http://free.test'], tries: 1 }), [200, { hash: `0x${'ab'.repeat(32)}` }]); } finally { globalThis.fetch = real; }
   assert.deepEqual([sent[0].includes('full'), sent.at(-1).includes('free')], [true, true]);
+});
+
+// Numbers kept from an earlier visit.
+const shelf = (full = false) => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => { if (full) throw new Error('full'); m.set(k, v); }, text: () => [...m.values()].join() }; };
+const kept = n => ({ t: { ok: true, token: `0x${String(n).padStart(40, '0')}`, supply: 5n, past: new Map([[1, 2n]]) }, s: { at: 1000 + n, balance: 253800000000000n, round: null, history: [{ id: 1, counted: 7n }], mine: { tokens: 9n, locked: 8n, ballot: '0xsecret' } } });
+test('kept numbers come back whole, without anything about the wallet', () => {
+  const d = shelf(); assert.ok(remember(d, 'r', kept(1))); const [x] = recall(d, 'r');
+  assert.equal(x.s.balance, 253800000000000n); assert.equal(x.s.history[0].counted, 7n); assert.equal(x.t.supply, 5n); assert.equal(x.s.mine, null); assert.equal(x.t.past, undefined); assert.ok(!/secret|locked/.test(d.text()));
+});
+test('six tokens are kept, the newest first, each once', () => { const d = shelf(); for (const n of [1, 2, 3, 4, 5, 6, 7, 3]) remember(d, 'r', kept(n)); assert.deepEqual(recall(d, 'r').map(x => x.s.at - 1000), [3, 7, 6, 5, 4, 2]); });
+test('a token that is not held is forgotten, the others stay', () => { const d = shelf(); for (const n of [1, 2, 3]) remember(d, 'r', kept(n)); forget(d, 'r', kept(2).t.token.toUpperCase().replace('0X', '0x')); assert.deepEqual(recall(d, 'r').map(x => x.s.at - 1000), [3, 1]); forget(null, 'r', kept(1).t.token); });
+test('kept numbers of other contracts, broken ones and no storage are left out', () => {
+  const d = shelf(); remember(d, 'r', kept(1)); assert.deepEqual(recall(d, 'new'), []); assert.deepEqual(recall(null, 'r'), []); assert.equal(remember(null, 'r', kept(1)), false); assert.equal(remember(shelf(true), 'r', kept(1)), false);
+  for (const text of ['{', 'null', '{"rules":"r","all":{}}', '{"rules":"r","all":[null,{"t":{"ok":true,"token":"<img>"},"s":{"at":1,"balance":{"big":"1"}}},{"t":{"ok":false},"s":{}}]}']) assert.deepEqual(recall({ getItem: () => text }, 'r'), [], text);
 });
