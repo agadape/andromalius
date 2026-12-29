@@ -145,6 +145,9 @@ nav .ways{list-style:none;margin:0 auto 0 36px;padding:0;display:flex;gap:26px}n
 #say{position:sticky;bottom:16px;margin-top:20px;background:var(--ink);color:var(--panel);padding:14px 16px;border-radius:6px;line-height:1.25}
 #rules{margin-top:36px}#rules summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline;text-underline-offset:4px}#rules p{margin:6px 0 12px}
 dialog{border:0;border-radius:8px;background:#f9bd66;color:#2a0710;padding:28px;width:min(92vw,400px)}dialog::backdrop{background:#170509cc}dialog div{display:grid;gap:8px;margin:20px 0}dialog button{width:100%}
+/* the key on its way: a gold thread that a gem pulls along */
+.coming{margin-top:12px;line-height:1.25}.coming i{--p:0;display:block;position:relative;height:6px;margin:8px 7px 10px;border-radius:3px;background:linear-gradient(var(--hot),var(--hot)) 0/calc(var(--p)*100%) 100% no-repeat var(--field)}.coming i:after{content:"";position:absolute;left:calc(var(--p)*100% - 7px);top:-4px;width:14px;height:14px;rotate:45deg;background:#ff5a26;border:2px solid var(--hot)}
+#say .coming{--field:#2a071030;--hot:#a3480c}
 #head .lead{margin-top:20px;padding:0 28px;font-size:1.1em}#tabs{scroll-margin-top:96px}#panel .mine{margin-top:44px}#head:has(h2.wait)~.mine{display:none}#panel .mine label{font:500 2rem/1 "Grenze Gotisch",serif}.blank a{min-height:86px;animation:breathe 1.6s infinite alternate}
 .wait{animation:breathe 1.6s infinite alternate}@keyframes breathe{to{opacity:.45}}
 

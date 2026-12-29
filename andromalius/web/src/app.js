@@ -66,7 +66,9 @@ const people = n => n === 1 ? '1 wallet' : `${n} wallets`;
 const weight = () => { const s = state, enough = s.counted >= s.quorum; return `<p>${s.voters ? `${people(s.voters)} ${s.voters === 1 ? 'has a sealed ballot' : 'have sealed ballots'} in place, counting for ${percent(s.counted, token.supply)}% of the supply.` : 'No ballots are in place yet.'} ${enough ? 'That is enough for a count.' : 'Below 5%, a release goes through without a count.'}</p>`; };
 const form = m => `<form id="ballot" novalidate><fieldset class="pick"><legend>${m.locked ? 'What should your ballot say from now on?' : 'Should the creator get the next releases?'}</legend><label><input type="radio" name="b" value="pass">Let them pass</label><label><input type="radio" name="b" value="object">Object</label></fieldset>
   ${m.locked ? '' : '<div><label for="amt">Tokens to lock</label><div class="row"><input id="amt" inputmode="numeric" autocomplete="off"><button type="button" class="quiet" data-do="all">Use the most that counts</button></div></div>'}
-  ${m.locked ? '' : `<p class="note">When the creator asks for a release, locked tokens stay for ${span(state.voteTime)} and until somebody starts the count, which you can do too. At any other time you can take them back.</p>`}<button class="wide">${m.locked ? 'Seal it again' : 'Lock tokens and seal my ballot'}</button>${m.locked ? '<button type="button" class="quiet wide" data-do="keep">Keep it as it is</button>' : '<p class="note" id="hint"></p>'}</form>`;
+  ${m.locked ? '' : `<p class="note">When the creator asks for a release, locked tokens stay for ${span(state.voteTime)} and until somebody starts the count, which you can do too. At any other time you can take them back.</p>`}<button class="wide">${m.locked ? 'Seal it again' : 'Lock tokens and seal my ballot'}</button>${m.locked ? '<button type="button" class="quiet wide" data-do="keep">Keep it as it is</button>' : '<p class="note" id="hint"></p>'}<div class="coming"></div></form>`;
+// How far the first ballot's preparation is: real bytes, in the form and in the notice while a ballot waits for it.
+const progress = () => { const k = net.key, mb = n => (n / 1e6).toFixed(1); for (const el of document.querySelectorAll('.coming')) { el.hidden = !['load', 'start'].includes(k.step) || !!el.closest('form') && busy; if (el.hidden) continue; if (!el.firstChild) el.innerHTML = '<i aria-hidden="true"></i><span></span>'; el.classList.toggle('wait', k.step === 'start'); el.firstChild.style.setProperty('--p', k.step === 'start' ? 1 : k.all ? k.here / k.all : 0); el.lastChild.textContent = k.step === 'start' ? 'Starting the tool that seals' : k.all ? `Zama’s public key, ${mb(k.here)} of ${mb(k.all)} MB` : 'Asking Zama for its public key'; } };
 
 // ---------------------------------------------------------------- the panel is the gilded side of the screen: gates for the steps, envelopes for the ballots
 const SKULL = '<path class="tongue" d="M-34 6-58 10M-58 10l-9-6M-58 10l-8 7" stroke="#ff3a12" stroke-width="2.600"/><path d="M8-14c-8-10-6-20 2-30-2 12 4 16 8 20-1-9 3-15 9-20-3 12 2 18 3 28Z" fill="#170509" stroke="#ffb52e" stroke-width="1.4"/><path d="M12-15C-4-24-24-16-40-3c-3 4-1 8 4 9l22 1C-4 18 6 16 14 13Z" fill="#170509" stroke="#ffc05a" stroke-width="2"/><path d="M-20-6q9-9 18-1-9 6-18 1Z" fill="#ffe08a"/><circle cx="-11" cy="-6" r="2.600" fill="#c0170c"/>';
@@ -195,9 +197,9 @@ function draw() {
   tick(); fill(); lock();
   if (news) { say(...news); news = null; }
 }
-const lock = () => { for (const b of document.querySelectorAll('#act button, #act input, #head .lead')) b.disabled = busy || !!state && !sure && b.dataset.do in JOBS; };
+const lock = () => { for (const b of document.querySelectorAll('#act button, #act input, #head .lead')) b.disabled = busy || !!state && !sure && b.dataset.do in JOBS; progress(); };
 // The form is redrawn when the chain moves, so what was typed is kept in memory. It is never stored.
-const fill = () => { if ($('pay') && $('pay').value !== pay) $('pay').value = pay; const f = $('ballot'); if (!f) return; net.warmUp(token); if ($('amt') && $('amt').value !== amount) $('amt').value = amount; if (choice) f.elements.b.value = choice; hint(); };
+const fill = () => { if ($('pay') && $('pay').value !== pay) $('pay').value = pay; const f = $('ballot'); if (!f) return; net.prepare(token); progress(); if ($('amt') && $('amt').value !== amount) $('amt').value = amount; if (choice) f.elements.b.value = choice; hint(); };
 const typed = () => BigInt(amount.replace(/\D/g, '') || 0);
 // How well one opened answer hides this wallet, worked out from public amounts only.
 const secrecy = (all, mine) => { const s = state; if (all < s.quorum || !mine) return ''; const n = net.helpers(all, mine, s.cap); return `<p>One opened answer cannot prove your choice, unless someone knows the ballots of at least ${n} other wallets. One person can own several wallets. <a href="#privacy">See what an answer gives away</a></p>`; };
@@ -206,7 +208,7 @@ const hint = () => {
   const h = $('hint'); if (!h) return; const n = typed(), s = state;
   h.textContent = n > s.mine.tokens ? `This wallet holds ${whole(s.mine.tokens)} tokens.` : n > s.cap ? `One wallet counts for ${whole(s.cap)} tokens at most. The rest would be locked for nothing.` : 'Your wallet and amount are public. Your choice is not.';
 };
-const say = (m, hash, wait = true) => { const el = $('say'); clearTimeout(sayTimer); if (m && hash && !wait) sayTimer = setTimeout(() => say(''), 15000); el.hidden = !m; el.replaceChildren(); if (!m) return; const s = document.createElement('span'); s.textContent = m; if (wait) s.className = 'wait'; el.append(s); if (hash) { const a = document.createElement('a'); a.href = `${EXPLORER}/tx/${hash}`; a.target = '_blank'; a.rel = 'noreferrer'; a.textContent = 'See it on BscScan'; el.append(' ', a); } };
+const say = (m, hash, wait = true, keyed = false) => { const el = $('say'); clearTimeout(sayTimer); if (m && hash && !wait) sayTimer = setTimeout(() => say(''), 15000); el.hidden = !m; el.replaceChildren(); if (!m) return; const s = document.createElement('span'); s.textContent = m; if (wait) s.className = 'wait'; el.append(s); if (keyed) { el.append(Object.assign(document.createElement('div'), { className: 'coming', ariaHidden: 'true' })); progress(); } if (hash) { const a = document.createElement('a'); a.href = `${EXPLORER}/tx/${hash}`; a.target = '_blank'; a.rel = 'noreferrer'; a.textContent = 'See it on BscScan'; el.append(' ', a); } };
 
 // Reads the open token again. A token shown from an earlier visit is checked from the start. The answer to the latest question wins, so a slow old one cannot undo what a transaction just changed.
 let sure = false, reading = null, asked = 0, shown = 0;
@@ -335,8 +337,8 @@ const SERVERS = [
   ['bsc-testnet-rpc.publicnode.com', 'A public BNB Chain node', 'Sees your IP address, the token you open and, once connected, your wallet.'],
   ['data-seed-prebsc-1-s1.bnbchain.org:8545', 'A second node, as a backup', 'Sees the same, when the first one does not answer.'],
   ['bsc-mainnet.public.blastapi.io', 'A node with old records', 'Sees your IP address and the token you rewind.'],
-  ['relayer.testnet.zama.org', 'Zama', 'Sees your IP address and wallet when you seal a ballot or open a verdict. It also writes your wallet and this ballot box on its own public chain, seconds before the ballot reaches BNB Chain and even if you never send it. Never your choice.'],
-  ['zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com', 'Zama’s public key, stored at Amazon', 'Sees your IP address.'],
+  ['relayer.testnet.zama.org', 'Zama', 'Sees your IP address once you start a ballot, and your wallet when you seal one. Sees your IP address when you open a verdict. It also writes your wallet and this ballot box on its own public chain, seconds before the ballot reaches BNB Chain and even if you never send it. Never your choice.'],
+  ['zama-mpc-testnet-public-efd88e2b.s3.eu-west-1.amazonaws.com', 'Zama’s public key, stored at Amazon', 'Sees your IP address once you start a ballot.'],
   ['ethereum-sepolia-rpc.publicnode.com', 'A public Ethereum test node', 'Zama’s kit reads its own settings there. Sees your IP address.'],
 ];
 function openPrivacy() {
@@ -406,7 +408,9 @@ async function pickWallet() {
   return new Promise(ok => { const d = $('pick'); d.querySelector('div').replaceChildren(...list.map(w => { const b = document.createElement('button'); b.textContent = w.info.name; b.onclick = () => { ok(w.provider); d.close(); }; return b; }), Object.assign(document.createElement('button'), { className: 'quiet', textContent: 'A guest wallet, made by this page', onclick: () => { d.close(); beGuest(); } })); d.querySelector(':scope > .quiet').onclick = () => d.close(); d.onclose = () => ok(null); d.showModal(); });
 }
 const account = a => { me = a; $('wallet').querySelector('.lab span').textContent = $('wallet').ariaLabel = a ? short(a) : 'Connect wallet'; $('wallet').classList.toggle('on', !!a); choice = null; amount = ''; again = false; if (state) state.mine = null; if (making) ready(); if (page) { drawList(); find(); } refresh().catch(() => {}); };
-async function connect() { const p = await pickWallet(); if (!p) return; try { account(await net.connect(p, account)); say(''); if (token) down(); } catch (e) { notice(net.explain(e)); } }
+// Getting a wallet takes a while, and so does the key. Both start with the same tap, unless the visitor asked to save data.
+const early = () => { if (sure && state && token?.seal && tab === 'holders' && !navigator.connection?.saveData) net.prepare(token); };
+async function connect() { early(); const p = await pickWallet(); if (!p) return; try { account(await net.connect(p, account)); say(''); if (token) down(); } catch (e) { notice(net.explain(e)); } }
 
 const DONE = { request: 'Asked. The new state is on the page.', checkIn: 'Noted. The deadline moved.', leave: 'Your tokens and their rewards are back in your wallet.', reward: 'Collected.', share: 'Shared with all holders.', claim: 'Claimed.', bring: 'It is in The Coil now.', gift: 'The test BNB is in your wallet.', take: 'The tokens are in your wallet. Now you can seal a ballot.', buy: 'Bought. The tokens are in your wallet.', ballot: 'Sealed and sent. This page keeps no copy of your choice.' };
 async function run(what, job) {
@@ -490,4 +494,4 @@ async function poll() {
   polling = false; next = setTimeout(poll, missed ? Math.min(6000, 2000 + 1000 * missed) : 6000);
 }
 next = setTimeout(poll, 6000); addEventListener('online', poll); addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
-net.discover(); addEventListener('hashchange', route); route();
+net.onKey(progress); net.discover(); addEventListener('hashchange', route); route();

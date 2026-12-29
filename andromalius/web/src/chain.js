@@ -1,6 +1,7 @@
 // Reads and writes. No keys, no server: the page talks to a public BSC node and to the visitor's own wallet.
 import { createPublicClient, createWalletClient, custom, http, parseAbi, keccak256, getAddress, getContractAddress, isAddress, zeroHash, BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from 'viem';
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts';
+import { fetchKey } from './key.js';
 import { CHAIN, RPC, COIL_TEMPLATE, GAP_COIL, FIRST_COIL, TOKEN_TEMPLATES, VAULTS, CORE, TOOLS, HANDOUT, FORWARD_CODE, FORWARD_BEACON, HINTS } from './config.js';
 
 // Public nodes are sometimes slow. If one is silent for 2.5 seconds the next is asked as well, then both once more, because a lost connection stays silent while a new one works.
@@ -122,9 +123,9 @@ export function helpers(total, mine, cap) {
 const found = new Map();
 export const wallets = () => { const l = [...found.values()]; return l.length ? l : window.ethereum ? [{ info: { name: 'Browser wallet', uuid: 'injected' }, provider: window.ethereum }] : []; };
 export const discover = () => { addEventListener('eip6963:announceProvider', e => found.set(e.detail.info.uuid, e.detail)); dispatchEvent(new Event('eip6963:requestProvider')); };
-let wallet = null, kit = null;
+let wallet = null;
 export async function connect(provider, onChange) {
-  const use = a => { kit = null; wallet = a ? createWalletClient({ account: getAddress(a), chain: CHAIN, transport: custom(provider) }) : null; return wallet?.account.address ?? null; };
+  const use = a => { wallet = a ? createWalletClient({ account: getAddress(a), chain: CHAIN, transport: custom(provider) }) : null; return wallet?.account.address ?? null; };
   const [account] = await provider.request({ method: 'eth_requestAccounts' });
   provider.on?.('accountsChanged', a => { if (wallet) onChange(use(a[0])); });
   return use(account);
@@ -156,7 +157,7 @@ export async function guest(say) {
     next = nonce + 1; return hash;
   } };
 }
-export const disconnect = () => { wallet = null; kit = null; warm = null; };
+export const disconnect = () => { wallet = null; };
 export const onTestnet = async () => await wallet?.getChainId() === CHAIN.id;
 export const gas = me => pub.getBalance({ address: me });
 export const height = () => pub.getBlockNumber({ cacheTime: 0 });
@@ -174,30 +175,42 @@ export async function send(address, abi, functionName, args = [], say = () => {}
 }
 
 // ---------------------------------------------------------------- sealed ballot
-// The Zama kit is large, so it loads only when someone votes or opens a verdict.
+// The Zama kit is large, so it loads only when someone starts a ballot or opens a verdict. It gets a throwaway account, never the visitor's wallet.
+let kit = null; const nobody = privateKeyToAccount(generatePrivateKey());
 const zama = () => kit ??= (async () => {
   const [{ ZamaSDK }, { web }, { createConfig }, { bscTestnet: z }] = await Promise.all([import('@zama-fhe/sdk'), import('@zama-fhe/sdk/web'), import('@zama-fhe/sdk/viem'), import('@zama-fhe/sdk/chains')]);
   const chain = { ...z, network: RPC[0] };
-  return new ZamaSDK(createConfig({ chains: [chain], publicClient: pub, walletClient: wallet, relayers: { [chain.id]: web() }, telemetry: 'off' }));
+  return new ZamaSDK(createConfig({ chains: [chain], publicClient: pub, walletClient: createWalletClient({ account: nobody, chain: CHAIN, transport: relay }), relayers: { [chain.id]: web() }, telemetry: 'off' }));
 })().catch(e => { kit = null; throw e; });
-// The first ballot costs 16 s and later ones 6 s, so a throwaway one (always "no", never sent to BNB Chain) is sealed while the holder fills in the form.
-// Zama writes the wallet of every sealed ballot on its own public chain. So this one is made for a random address, and looking at the form does not name anybody.
-let warm = null;
-export const warmUp = t => { if (wallet) warm ??= encrypt(t.seal, false, privateKeyToAccount(generatePrivateKey()).address).catch(() => { warm = null; }); };
+const encrypt = async (seal, objects, who) => (await zama()).encrypt({ values: [{ type: 'ebool', value: objects }], contractAddress: seal, userAddress: who });
 
-const encrypt = async (seal, objects, who = wallet.account.address) => (await zama()).encrypt({ values: [{ type: 'ebool', value: objects }], contractAddress: seal, userAddress: who });
+// The first ballot costs far more time than later ones: the key, the kit, and its start. All of it happens while the holder gets a wallet and fills in the form.
+// It ends with a throwaway ballot (always "no", never sent to BNB Chain). Zama writes the wallet of every sealed ballot on its own public chain,
+// so this one is made for the throwaway account, and looking at the form does not name anybody.
+let ready = null, loaded = null, tell = () => {}; export const key = { step: '', here: 0, all: 0 }, onKey = f => { tell = f; };
+const at = (step, here = key.here, all = key.all) => tell(Object.assign(key, { step, here, all }));
+const fetched = () => loaded ??= (async () => { at('load', 0, 0); await fetchKey((here, all) => at('load', here, all)); })().catch(() => { loaded = null; }); // then the kit tries by itself
+export const prepare = t => ready ??= (async () => {
+  try { await fetched(); at('start'); await encrypt(t.seal, false, nobody.address); at('done'); } catch { ready = null; at(''); }
+})();
 
 /** Locks tokens with a first ballot, or replaces the ballot of a wallet that is already in. */
 export async function ballot(t, whole, objects, say) {
   const me = wallet.account.address, allowed = async () => await read(t.token, TOKEN, 'allowance', [me, t.seal]) >= whole * UNIT;
-  say('Sealing your ballot in this browser. This can take half a minute.');
-  const late = setTimeout(() => say('Still sealing. The first ballot needs a download of 4.6 MB from Zama, which takes longer on a slow connection. Keep this page open.'), 30000);
-  let sealed; try { await warm; sealed = await encrypt(t.seal, objects); } finally { clearTimeout(late); } const b = [sealed.encryptedValues[0], sealed.inputProof];
-  if (!whole) return send(t.seal, SEALABI, 'sealAgain', b, (m, h) => say(`Replacing your sealed ballot. ${m}`, h));
+  prepare(t); let over = false, late;
+  // Sealing and the leave to lock tokens do not need each other, so they run side by side.
+  const sealing = fetched().then(() => encrypt(t.seal, objects, me)).then(r => [r.encryptedValues[0], r.inputProof], e => { console.error(e); throw Object.assign(new Error('not sealed'), { unsealed: true }); }).finally(() => { over = true; }); sealing.catch(() => {});
+  const sealed = async () => {
+    if (!over && key.step === 'load') { say('Getting ready to seal. Your ballot is sealed right after this.', null, true, true); await fetched(); }
+    if (!over) { say('Sealing your ballot in this browser. This can take half a minute.'); late = setTimeout(() => say('Still sealing. Older phones and slow connections need longer. Keep this page open.'), 30000); }
+    try { return await sealing; } finally { clearTimeout(late); }
+  };
+  if (!whole) return send(t.seal, SEALABI, 'sealAgain', await sealed(), (m, h) => say(`Replacing your sealed ballot. ${m}`, h));
   if (!await allowed()) {
     await send(t.token, TOKEN, 'approve', [t.seal, whole * UNIT], (m, h) => say(`Step 1 of 2: allow The Seal to lock your tokens. ${m}`, h));
     for (let i = 0; i < 8 && !await allowed(); i++) await pause(1500); // public nodes can lag a block behind
   }
+  const b = await sealed();
   return send(t.seal, SEALABI, 'join', [whole, ...b], (m, h) => say(`Last step: send the sealed ballot. ${m}`, h));
 }
 
@@ -238,6 +251,7 @@ const rejected = e => e?.code === 4001 || (e instanceof BaseError && !!e.walk(x 
 export function explain(e) {
   if (rejected(e)) return 'You cancelled it in your wallet. Nothing was sent.';
   if (e?.gift !== undefined) return e.gift === 429 ? 'Too many guest wallets were made from your connection in the last hour. Try again later, or connect a wallet of your own.' : 'No test BNB could be sent right now. Try again in a minute, or connect a wallet of your own.';
+  if (e?.unsealed) return 'Your ballot could not be sealed, so no ballot was sent. Check your connection and try again.';
   if (e?.code === -32002) return 'Your wallet already has a request open. Finish it there.';
   if (e instanceof BaseError) {
     const name = e.walk(x => x instanceof ContractFunctionRevertedError)?.data?.errorName; if (WORDS[name]) return WORDS[name];

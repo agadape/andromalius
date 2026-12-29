@@ -91,3 +91,19 @@ test('kept numbers of other contracts, broken ones and no storage are left out',
   const d = shelf(); remember(d, 'r', kept(1)); assert.deepEqual(recall(d, 'new'), []); assert.deepEqual(recall(null, 'r'), []); assert.equal(remember(null, 'r', kept(1)), false); assert.equal(remember(shelf(true), 'r', kept(1)), false);
   for (const text of ['{', 'null', '{"rules":"r","all":{}}', '{"rules":"r","all":[null,{"t":{"ok":true,"token":"<img>"},"s":{"at":1,"balance":{"big":"1"}}},{"t":{"ok":false},"s":{}}]}']) assert.deepEqual(recall({ getItem: () => text }, 'r'), [], text);
 });
+
+// ---- Zama's public key
+const { fetchKey } = await import('../src/key.js');
+const LISTED = { response: { fheKeyInfo: [{ fhePublicKey: { urls: ['u:pk'] } }], crs: { 2048: { urls: ['u:crs'] } } } };
+const file = (sizes, breaks = false) => ({ ok: true, headers: new Headers({ 'content-length': String(sizes.reduce((a, b) => a + b, 0)) }), body: new ReadableStream({ pull(c) { if (!sizes.length) return breaks ? c.error(new Error('cut')) : c.close(); c.enqueue(new Uint8Array(sizes.shift())); } }) });
+test('the key reports real bytes and ends complete', async () => {
+  const seen = []; await fetchKey((h, a) => seen.push([h, a]), async u => u.startsWith('https') ? { ok: true, json: async () => LISTED } : file(u === 'u:pk' ? [10] : [40, 50]), async () => {});
+  assert.deepEqual(seen.at(-1), [100, 100]); assert.ok(seen.every(([h, a], i) => (!a || h <= a) && (!i || h >= seen[i - 1][0])));
+});
+test('a download that breaks or falls silent starts again, and never counts backwards', async () => {
+  let tries = 0; const seen = [];
+  await fetchKey((h, a) => seen.push([h, a]), async (u, { signal }) => { if (u.startsWith('https')) return { ok: true, json: async () => LISTED }; if (u === 'u:pk') return file([10]);
+    tries++; if (tries === 1) { const f = file([40], true); f.headers.set('content-length', '90'); return f; } if (tries === 2) return new Promise((_, no) => signal.addEventListener('abort', () => no(new Error('silent')))); return file([40, 50]); }, async () => {}, 60);
+  assert.equal(tries, 3); assert.deepEqual(seen.at(-1), [100, 100]); assert.ok(seen.every(([h], i) => !i || h >= seen[i - 1][0]));
+});
+test('a key that never comes is given up, so the page can say so', async () => { await assert.rejects(fetchKey(() => {}, async () => { throw new Error('off'); }, async () => {}), /off/); });
