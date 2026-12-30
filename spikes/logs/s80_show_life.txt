@@ -1,0 +1,103 @@
+   2s creator screen 1280,720,1.5
+   7s creator see #make button
+   9s creator see #pick div button
+  10s creator connected
+  12s creator see #mk-name
+  15s creator see #mk-symbol
+  16s creator see #make label:has(input[value=quick])
+  17s creator see #make button
+  21s   signed on the page 0x638ac31983d8fe1a0c8560ed1cf7a0defa2485fec86e65bfe76b18311810c54d
+  23s creator launched
+  24s creator page of the token
+  28s creator filmed launch: 373 frames, 17.8 s, 20.9 a second see #mk-name@1.3 press #mk-name@2.8 see #mk-symbol@4.5 press #mk-symbol@5.0 see #make label:has(input[value=quick])@5.9 press #make label:has(input[value=quick])@6.8 see #make button@7.0 press #make button@8.7 launched@12.6 page of the token@13.9
+  28s TOKEN 0xA1b7f62869AF8e2e69BF9BCf38AdD6f25724F888
+  32s coil 0x9329Df6ac300AC1bCa367a1fBE24B07BAdCA5902 seal 0xE37395149a57c7f2aD93748254D391FF59b0373F
+  35s OK   a holder buys everything on sale 0x220f33c551b80a61eedfbe432d00aa45878b12d905bb3864794830d84ec33675
+  40s OK   passes 1% to another holder 0xaa0efa1b2b3602735791f2b2dc2a985bc5e81ee68a076e741b9c38c059e5c1ea
+  42s OK   passes 1% to another holder 0x8b6aaca6080dc305b7b5b42e8e4c69e1bbbe2230d5e86556214e05cf950dd99b
+  45s OK   passes 1% to another holder 0x89258ecedf4f1a1d7da11932967e412554e1bbc9d0b1ec339dc357ef48cdfff4
+  47s OK   passes 1% to another holder 0x181e8cb4fc5278d0e81ca4e2f2a84a9dd3512e3a5c2e21be55e4492ab08748a6
+  49s OK   the tax inside the token moves on to The Coil 0x407b198aec62a8553a8fedf922050e5da787236019c96743227088e4e4f011ea
+  51s key from a file PublicKey
+  51s key from a file CRS
+  76s OK   holder 3 lets The Seal take tokens 0x72577091b85122fd38cfa94d71efc47f40c86e4d676d6005626d9a2123e99747
+  77s OK   holder 4 lets The Seal take tokens 0x59b7ce15d5e5e71fd45455f4c9d96774194ecbd401565b043aea3f9248c3623d
+  77s OK   holder 5 lets The Seal take tokens 0x03ff1357f6cb2aa8904213c95448eddf40d56aa985c248ae1398c40f52d72e0e
+  77s OK   holder 2 lets The Seal take tokens 0x9c495f3730850dfe04766b512bc6d587d460e9e5f1a730a09d827e901b313bab
+  80s OK   holder 3 locks 1% and objects 0x4de38812052380590eabf51d6159da65fbc7765c01c2cfa981ec25d81bb71845
+  81s OK   holder 4 locks 1% and objects 0x73c8deab2071f00f8c9b999e0eb3d52d0b571276a6b0a826afe4e360072de200
+  81s OK   holder 5 locks 1% and objects 0xf25fba4120a7161b2b84a3c4d0431ee200d3a612e9677d9e5ebc47c58dfcc37d
+  81s OK   holder 2 locks 1% and objects 0x7efd120b241019a7af43795283a3ca8a47d43bca9a4c8ce895236b0830b58f7e
+  82s voters 4
+  83s holder screen 1280,720,1.5
+  90s holder see #act [data-do=connect]
+  92s holder see #pick div button
+  93s holder key from a file PublicKey
+  93s holder key from a file CRS
+  93s holder form
+  95s holder key from a file PublicKey
+  95s holder key from a file CRS
+  96s holder see #ballot label:nth-of-type(2)
+  98s holder see #ballot [data-do=all]
+ 101s holder see #ballot button.wide
+ 104s   signed on the page 0xb803f44f4803f9debcb6a2a3abebd606349beb0b18ab4157e7a3728b82d3b4b6
+ 116s   signed on the page 0xc13b5c63be46baefc4fd0b45f1ecdcf165ae4c3298ec8ce756d98d31d64f4810
+ 118s holder ballot sealed
+ 122s holder filmed ballot: 533 frames, 28.1 s, 18.9 a second see #ballot label:nth-of-type(2)@1.8 press #ballot label:nth-of-type(2)@3.7 see #ballot [data-do=all]@4.6 press #ballot [data-do=all]@5.5 see #ballot button.wide@6.7 press #ballot button.wide@8.0 ballot sealed@23.7
+ 124s creator screen 1280,720,1.5
+ 130s creator see #act [data-do=connect]
+ 132s creator see #pick div button
+ 133s creator key from a file PublicKey
+ 133s creator key from a file CRS
+ 135s creator see #t-creator
+ 135s creator key from a file PublicKey
+ 135s creator key from a file CRS
+ 146s OK   step 2: buys on PancakeSwap 0xf5b4af0682a39f10232cb751b39d47d7d529e0cb3de196ce4cc5ee9e72f19bb8
+ 146s creator first step open
+ 148s creator see #act [data-do=request]
+ 148s OK   lets PancakeSwap take tokens 0x46264f782f24b1514af747fe14fd2b5b975cd222a46909a8bdbea2b39d55b6ad
+ 151s   signed on the page 0x8a2e5e0286346e510b9a0d6e796f6cc09b82092a6a1d6431404d5eb70796e550
+ 153s creator asked
+ 153s OK   step 2: sells them again 0xaafb6c438aa32c3691d7b513a1f03fa6768c8295da50d9e04071fa5999a30d9b
+ 155s FAIL step 2: the tax moves on 0x39d1234af39689b66c52777d5b02404035da506813fe6567322ad118d7569111
+ 155s nothing to move: undefined
+ 157s creator filmed ask: 255 frames, 11.0 s, 23.2 a second see #act [data-do=request]@1.7 press #act [data-do=request]@3.9 asked@6.5
+ 212s creator vote is over
+ 213s creator see #act [data-do=count]
+ 217s   signed on the page 0xea13b277efeae0aeb1f4b8e3a9cc2fbc0013117f48d0c9f5a0cc1dcd38ab2604
+ 228s   signed on the page 0xa4ee8b3e0892600d1361ddde303b064e0af0d9359dbe047f16d6a1acf5d7a7b9
+ 231s   signed on the page 0xfeac350660f8b406266f3ad409c4650b95b77521be3111bc8e0958119d56eccf
+ 232s creator settled
+ 238s creator filmed verdict: 675 frames, 26.5 s, 25.5 a second see #act [data-do=count]@1.5 press #act [data-do=count]@2.6 settled@20.5
+ 242s NOBODY TRADES FROM HERE ON
+ 244s holder screen 1280,720,1.5
+ 250s holder see #act [data-do=connect]
+ 252s holder see #pick div button
+ 253s holder key from a file PublicKey
+ 253s holder key from a file CRS
+ 254s holder key from a file PublicKey
+ 254s holder key from a file CRS
+ 256s lamps at 546.6979370117188 out 0
+ 264s holder filmed lit: 171 frames, 7.6 s, 22.4 a second 
+ 383s holder lamp 1 is out
+ 386s holder filmed out1: 275 frames, 10.4 s, 26.4 a second lamp 1 is out@7.4
+ 386s quiet 1
+ 507s holder lamp 2 is out
+ 510s holder filmed out2: 423 frames, 16.0 s, 26.4 a second lamp 2 is out@13.1
+ 510s quiet 2
+ 624s holder lamp 3 is out
+ 627s holder filmed out3: 340 frames, 13.2 s, 25.7 a second lamp 3 is out@10.3
+ 628s quiet 3
+ 742s holder lamp 4 is out
+ 745s holder filmed out4: 293 frames, 10.8 s, 27.0 a second lamp 4 is out@7.9
+ 745s quiet 0
+ 745s for the holders 0.000054845357378245 creator gone false
+ 752s holder filmed dead: 147 frames, 5.1 s, 28.5 a second 
+ 752s holder a part can be shared
+ 754s holder see #act [data-do=share]
+ 757s   signed on the page 0xa3c6a16b26fb98529f5f6265620a33a77fa626a0fb4e1c8dd8963d870224e8cb
+ 760s holder shared
+ 764s holder filmed share: 325 frames, 12.0 s, 27.1 a second see #act [data-do=share]@1.5 press #act [data-do=share]@3.6 shared@7.4
+ 764s end: The trading stopped Four steps in a row were quiet, so 0.0000494 BNB belongs to the holders now. The 0.000077 BNB that was free before stays with the creator. The Last Show (LAST), 0xA1b7…F888 Copy Held now 0.000126 BNB Paid to the creator 0 BNB For the holders 0.0000494 BNB All four lamps are out. New trades light them again, and new royalty starts from the beginning. Shared with the holders so far: 1 of ten parts. Holders Creator The next part for the holders opens in 56 s. 5 wallets have sealed ballots in place, counting for 5% of the supply. That is enough for a count. Your ballot is sealed. It counts in every release until you change it or leave. Nobody can read it, not even this page. 
+ 765s delays 1 held 0.000126385124379094 paid 0
+ 765s errors []

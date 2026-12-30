@@ -333,7 +333,7 @@ Promise.allSettled([['folk', new URL('./media/folk.webp', import.meta.url), -.86
   sleeve(g, S, W / 2, H / 2, .14, -.368, .2, .22, .36, -1); const o = document.createElement('canvas'); o.height = Math.min(700, H); o.width = W * o.height / H; const og = o.getContext('2d'); og.imageSmoothingQuality = 'high'; og.drawImage(k, 0, 0, o.width, o.height); document.documentElement.style.setProperty('--folk', `url(${o.toDataURL()})`);
   upload(); share('lord', 0, 0); live.cut++; dispatchEvent(new Event('dressed'));
 });
-document.fonts.load('700 100px "Grenze Gotisch"', 'Andromalius').catch(() => {}).then(() => { cutLetters(); upload(); measure(); document.body.classList.add('cut'); });
+Promise.allSettled([700, 500].map(n => document.fonts.load(`${n} 100px "Grenze Gotisch"`, 'Andromalius'))).then(() => { cutLetters(); upload(); measure(); document.body.classList.add('cut'); });
 // Ink: every word is wetted from left to right through a brush edge that is painted once.
 { const c = document.createElement('canvas'); c.width = 384; c.height = 96; const g = c.getContext('2d'), im = g.createImageData(384, 96), noise = (a, b) => { const i = Math.floor(a), j = Math.floor(b), u = ease(a - i), w = ease(b - j), h = (m, n) => rnd(m * 13.7 + n * 91.3); return mix(mix(h(i, j), h(i + 1, j), u), mix(h(i, j + 1), h(i + 1, j + 1), u), w); };
   for (let Y = 0; Y < 96; Y++) for (let X = 0; X < 384; X++) { const f = (X - 128) / 128, k = noise(X / 26, Y / 7) * .55 + noise(X / 7, Y / 5) * .3 + noise(X / 3, Y / 3) * .15; im.data[(Y * 384 + X) * 4 + 3] = 255 * ease(clamp((k * .8 + .1 - f) * 5 + .5)); }

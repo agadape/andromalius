@@ -8,7 +8,7 @@
 <a href="SPIKE_LOG.md">Every experiment, with transactions</a>
 </p>
 
-# Andromalius
+# <img src="docs/logo.png" alt="" width="40" align="top"> Andromalius
 
 **A Four.meme tax token pays its creator from every trade, from the first minute. Andromalius holds that royalty from launch and releases it only while people keep trading the token. Before each release, holders can object with ballots that nobody can read, not even the creator.**
 
