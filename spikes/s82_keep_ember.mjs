@@ -1,0 +1,26 @@
+// S82: keeps the demo token EMBER traded while the hackathon is judged. BSC testnet only, and all wallets are ours: these are not trades by real users.
+// node s82_keep_ember.mjs        only reads: which step is running, how much tax it still needs, what the wallets hold
+// COPY_PORT=8547 before the command works on a local copy of the testnet (anvil --fork-url) instead of the real one
+// node s82_keep_ember.mjs go     buys and sells a little on PancakeSwap, only if the running step does not have enough tax yet
+process.loadEnvFile(new URL('./.env', import.meta.url));
+import fs from 'fs'; import { createPublicClient, createWalletClient, http, parseAbi, parseEther, formatEther as f } from 'viem'; import { bscTestnet } from 'viem/chains'; import { privateKeyToAccount } from 'viem/accounts';
+const go = process.argv[2] === 'go', EMBER = '0xb6355697dCF5A3B1f7eDF66880D80418e3904Cc6', COIL = '0x2C344b856295778F7310A3E0f80c658842B412ae', WBNB = '0xae13d989daC2f0dEbFf460aC112a837C89BAa7cd', ROUTER = '0xD99D1c33F9fC3444f8101754aBC46c52416550D1', LAST_DAY = Date.parse('2027-01-23T00:00:00+07:00') / 1000;
+const BUDGET = parseEther('0.004'), LIMIT = 6, FLOOR = parseEther('0.01'); // one purchase, purchases per run, and what always stays in the wallet
+setTimeout(() => { console.log('HARD STOP'); process.exit(2); }, 240000).unref();
+const copy = process.env.COPY_PORT, t = http(copy ? `http://127.0.0.1:${Number(copy)}` : 'https://bsc-testnet-rpc.publicnode.com', { timeout: 25000, retryCount: 5 }), pub = createPublicClient({ chain: bscTestnet, transport: t, pollingInterval: 800 }); if (await pub.getChainId() !== 97) throw new Error('not testnet');
+const key = process.env.TEST_PRIVATE_KEY, me = privateKeyToAccount(key.startsWith('0x') ? key : '0x' + key), wallet = createWalletClient({ account: me, chain: bscTestnet, transport: t }), nap = ms => new Promise(r => setTimeout(r, ms));
+const K = JSON.parse(fs.readFileSync(new URL('../andromalius/contracts/out/TheCoil.sol/TheCoil.json', import.meta.url))).abi, A = parseAbi(['function balanceOf(address) view returns (uint256)', 'function allowance(address,address) view returns (uint256)', 'function approve(address,uint256) returns (bool)', 'function dispatchTax()', 'function totalTaxCollected() view returns (uint256)', 'function getAmountsOut(uint256,address[]) view returns (uint256[])', 'function swapExactTokensForETHSupportingFeeOnTransferTokens(uint256,uint256,address[],address,uint256)', 'function swapExactETHForTokensSupportingFeeOnTransferTokens(uint256,address[],address,uint256) payable']);
+const rd = (address, abi, functionName, args = []) => pub.readContract({ address, abi, functionName, args }), wib = s => new Date(Number(s) * 1000).toLocaleString('sv-SE', { timeZone: 'Asia/Jakarta' }) + ' WIB';
+const tx = async (say, address, abi, functionName, args = [], value = 0n) => { for (let k = 0; ; k++) try { await pub.simulateContract({ account: me, address, abi, functionName, args, value }); break; } catch (e) { if (k > 4) throw e; await nap(1500); } const hash = await wallet.writeContract({ address, abi, functionName, args, value }), r = await pub.waitForTransactionReceipt({ hash }); console.log(r.status === 'success' ? 'OK  ' : 'FAIL', say, hash); if (r.status !== 'success') throw new Error(say); await nap(2500); };
+const look = async () => { const [s, block, money, tax] = await Promise.all([rd(COIL, K, 'status'), pub.getBlock(), pub.getBalance({ address: me.address }), rd(EMBER, A, 'totalTaxCollected')]), step = (block.timestamp - s.start) / s.stepTime, need = s.held / 10n + (s.held % 10n ? 1n : 0n);
+  console.log(`step ${step + 1n}, ends ${wib(s.start + (step + 1n) * s.stepTime)} | lamps out ${s.quiet} of 4 | for holders ${f(s.forHolders)} | held ${f(s.held)} | tax in this step ${f(s.stepTax)}, needed ${f(need)} | wallet ${f(money)} | all tax so far ${f(tax)}`); return { ...s, now: block.timestamp, step, need, money, enough: s.stepTax >= need }; };
+let s = await look(); console.log(s.enough ? 'ENOUGH: this step already counts as traded' : 'NOT ENOUGH YET'); const over = Number(s.now) > LAST_DAY, trade = go && !s.enough && !over; if (go && over) console.log('The judging is over, nothing is traded');
+for (let k = 0; trade && k < LIMIT && !s.enough; k++) {
+  if (s.money < BUDGET + FLOOR) { console.log('STOPPED: too little test BNB'); break; }
+  const had = await rd(EMBER, A, 'balanceOf', [me.address]), late = () => s.now + 900n;
+  await tx('buys on PancakeSwap', ROUTER, A, 'swapExactETHForTokensSupportingFeeOnTransferTokens', [0n, [WBNB, EMBER], me.address, late()], BUDGET);
+  const got = await rd(EMBER, A, 'balanceOf', [me.address]) - had; if (await rd(EMBER, A, 'allowance', [me.address, ROUTER]) < got) await tx('lets PancakeSwap take these tokens', EMBER, A, 'approve', [ROUTER, got]);
+  await tx('sells them again', ROUTER, A, 'swapExactTokensForETHSupportingFeeOnTransferTokens', [got, 0n, [EMBER, WBNB], me.address, late()]);
+  await tx('the tax moves on to The Coil', EMBER, A, 'dispatchTax').catch(e => console.log('nothing to move:', e.shortMessage)); s = await look();
+}
+if (trade) { console.log(s.enough ? 'DONE: this step counts as traded' : 'NOT ENOUGH, this step still needs trades'); process.exitCode = s.enough ? 0 : 4; } // no process.exit here: on Windows it can crash Node while a connection closes
