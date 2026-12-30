@@ -1,7 +1,7 @@
 // Launches a tax token whose royalty goes to The Coil. The vault is part of the launch and cannot be changed afterwards.
 import { encodeAbiParameters, encodePacked, keccak256, parseAbi, parseAbiParameters, parseEther, parseEventLogs, stringToHex, zeroAddress, zeroHash } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
-import { CHAIN, CORE, COIL_TEMPLATE, OPEN_APPROVER, PRESET, WBNB } from './config.js';
+import { CHAIN, CORE, COIL_TEMPLATE, PULSE_COIL, OPEN_APPROVER, PRESET, WBNB } from './config.js';
 import { pub, send, account } from './chain.js';
 
 const DAY = 86400;
@@ -17,7 +17,7 @@ const E18 = 10n ** 18n, FORWARD_VAULT = keccak256(stringToHex('SafuSkill.Forward
 /** Everything a launch says, in OpenFour's own encoding. The vault names `creator` as the only wallet that can ask for the royalty. */
 export function launchArgs({ name, symbol, pace, creator, now, id }) {
   const p = PACES[pace], init = encodeAbiParameters(parseAbiParameters('address, uint64, uint64, uint64'), [creator, BigInt(p.step), BigInt(p.vote), BigInt(p.absent)]);
-  const tokenParams = encodeAbiParameters(TAX, [{ founder: creator, buyFeeRate: TERMS.tax, sellFeeRate: TERMS.tax, rateFounder: TERMS.royalty, rateHolder: TERMS.holders, rateBurn: 0n, rateLiquidity: 0n, minShare: 10_000n * E18, taxVaultTypeId: FORWARD_VAULT, taxVaultInitParams: encodeAbiParameters(VAULT, [{ template: COIL_TEMPLATE, init }]) }]);
+  const tokenParams = encodeAbiParameters(TAX, [{ founder: creator, buyFeeRate: TERMS.tax, sellFeeRate: TERMS.tax, rateFounder: TERMS.royalty, rateHolder: TERMS.holders, rateBurn: 0n, rateLiquidity: 0n, minShare: 10_000n * E18, taxVaultTypeId: FORWARD_VAULT, taxVaultInitParams: encodeAbiParameters(VAULT, [{ template: PULSE_COIL || COIL_TEMPLATE, init }]) }]);
   return encodeAbiParameters(ARGS, [{ requestId: id, presetId: PRESET, validTimestamp: BigInt(now + 3600), createFee: 0n, presaleQuote: 0n, antiSniperEnabled: false, partner: zeroAddress,
     init: { name, symbol, tokenUri: '', maxSupply: TERMS.supply * E18, saleAmount: TERMS.sold * E18, raiseAmount: parseEther(TERMS.goal), quoteAsset: WBNB, tokenSalt: zeroHash, tokenParams, vaultParams: '0x', curveParams: '0x', tradeParams: '0x', migrateParams: '0x', customDataParams: '0x' } }]);
 }

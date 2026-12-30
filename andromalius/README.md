@@ -2,13 +2,16 @@
 
 What it is, why it exists and how it earns: see the [main README](../README.md). Limits: [PRIVACY.md](PRIVACY.md). Our review: [SECURITY.md](SECURITY.md).
 
+> Version 3 of The Coil was deployed on 30 December 2026. It releases royalty only while the token is traded. The Seal is unchanged. Tokens launched before keep the rules they were launched with, and the website shows those.
+>
 > Version 2.1 was deployed on 24 December 2026. It closes a gap that let a creator be paid without a count ([SECURITY.md, F1](SECURITY.md)). Version 2, from 23 December, still has that gap.
 
 ## Contracts
 
-- [`TheCoil.sol`](contracts/src/TheCoil.sol): royalty vault, used as a template by OpenFour's ForwardVault. Steps, requests, payments, and sharing after a creator disappears.
+- [`TheCoil.sol`](contracts/src/TheCoil.sol): royalty vault, used as a template by OpenFour's ForwardVault. Steps, what trading frees, requests, payments, and sharing with holders when the trading stops or the creator disappears.
 - [`TheSeal.sol`](contracts/src/TheSeal.sol): locked tokens and standing sealed ballots on [Zama FHEVM](https://docs.zama.org). Every vault gets its own copy.
 - [`TheHandout.sol`](contracts/src/TheHandout.sol): testnet only. Gives each wallet 1% of a demo token once, so visitors can seal a ballot. No owner, and it refuses to be deployed on BNB Chain mainnet.
+- [`archive/v2.1`](contracts/archive/v2.1): the vault that released by time alone, used by SILVER, QUICK, SILENT and STUBBORN.
 - [`archive/v1`](contracts/archive/v1): the first version, used by BRASS.
 
 What a creator sets at launch, and cannot change later:
@@ -22,6 +25,19 @@ What a creator sets at launch, and cannot change later:
 
 The token has to be paired with BNB. Sharing with holders needs a holder share above zero in the token's tax settings.
 
+What The Coil counts for each step, from the BNB that arrives and from the token's own `totalTaxCollected()`:
+
+| Rule | In numbers |
+| --- | --- |
+| Free at the end of a step | A quarter of the royalty of that step |
+| Held | The other three quarters, added to what was held before |
+| Freed by trading | Held royalty, so that a step never frees more than the tax paid in it, its own quarter included |
+| Quiet step | Its tax is less than a tenth of what is held |
+| Trading stopped | Four quiet steps in a row. What is held now belongs to the holders. What was freed before stays with the creator |
+| Leaves in one step | A quarter of all royalty at most, for each of the first four steps |
+
+The vault accepts BNB from its ForwardVault only, so nobody can pass off their own money as royalty.
+
 One release, call by call:
 
 | Call | Who | Effect |
@@ -31,6 +47,7 @@ One release, call by call:
 | `TheSeal.close` | Anyone, after the window | Compares the sealed total and marks the answer for opening |
 | `TheSeal.finalize` | Anyone | Posts the answer with Zama's signatures |
 | `TheCoil.settle` | Anyone | Pays, or waits a step |
+| `TheCoil.shareWithHolders` | Anyone, once the trading stopped or the creator is gone | Shares one of ten parts with all holders |
 
 ## Website
 
@@ -84,7 +101,9 @@ The page has a few of its own, for the history and the calendar file: `npm test`
 
 ## Evidence
 
-- 65 contract tests, five of them for the testnet handout, including fake results, borrowed tokens, dust questions, an encryption outage and random stories checked against a plain copy of the rules. Twelve faults put in on purpose were all caught.
+- 78 contract tests, five of them for the testnet handout, including fake results, borrowed tokens, dust questions, an encryption outage, dead tokens, faked trades and random stories checked against a plain copy of the rules. All 28 faults put in on purpose were caught.
+- Version 3 on BSC testnet, 30 December 2026: the whole life of [ASH](https://testnet.bscscan.com/tx/0x5a30995aaf7d5c8d243bf49f30a71f54aef8322e213d5c28faa3ecd0d035469b), with steps of two minutes and real Zama decryption. The first request was [delayed](https://testnet.bscscan.com/tx/0x053700629da90fa57b146f42a5f918d0a04caa2f579bf476f8b8b23432446506) by a sealed count, two wallets sealed again, and the second was [paid](https://testnet.bscscan.com/tx/0x40339ca535ce8b2933e7afb761e059579b70545aa8521340e55c1ab5cc8b9524), 0.000207 tBNB. Then nobody traded. Before the fourth quiet step sharing was refused. After it the vault said `TradingStopped` with the creator still there, and holders sent [the first](https://testnet.bscscan.com/tx/0x789b8945ea3f018402a44ea41e313cde407de9a39fe3f509c6e795cadd184ba5) to [the last](https://testnet.bscscan.com/tx/0x23f809d397339a3ba7a1630d71310de2d1e36f150c0ae3474c99e3e8427d4784) of ten parts. All of the 0.000078 tBNB that was still held reached them. The website's own forecast matched the contract in all ten closed steps we compared, four of which had royalty in them. All wallets and all trades are ours ([logs](../spikes/logs/s78_ash.txt)).
+- Version 3 inside a real launch on a private copy of BSC testnet: 18 checks from the launch over the move to PancakeSwap to four silent steps ([log](../spikes/logs/s76_real_launch.txt)).
 - Version 2.1 on BSC testnet, 24 December 2026, with real Zama decryption: five of our wallets sealed once. [The first release was delayed](https://testnet.bscscan.com/tx/0x8036c8c118d4c230e466e092839ca60103dff913ef531d5260535420b64153fc), and the creator's wallet could not leave before the count. Two wallets sealed again and [the next release was paid](https://testnet.bscscan.com/tx/0xc1023eda3445f8b0e6e0fa75772ea7d75b1f9d7fbafba11a56697b5b30ba4f5d).
 - Version 2 on BSC testnet with real Zama decryption: five wallets sealed once. [The first release was delayed](https://testnet.bscscan.com/tx/0x6f2223a7ac3c6c72383f0fbc65b1fe58296867bbbbe5d8b005c2a14ad253e478), two wallets sealed again, one of them with a new answer, and [the second release was paid](https://testnet.bscscan.com/tx/0xed01226c03233087a02c37311c9f9183c7d354660ae228485b93f43173cee802). The other three ballots counted again by themselves. All five wallets belong to us.
 - Version 2 through the buttons of the website, on 23 December 2026 with test wallets in place of a browser extension: five wallets sealed once, [the first release was delayed](https://testnet.bscscan.com/tx/0x446d63cc6fe89917b0cf728dbe2a9af4c8551009a76b25c1badafa8d749dc112), two wallets sealed again, one of them with a new answer, and [the second release was paid](https://testnet.bscscan.com/tx/0xaee1d8a054a5c0db38baa4b700c5d852eea95c85693061bbb7a05980375af280). Collecting rewards and taking tokens back worked too.
@@ -97,13 +116,20 @@ The page has a few of its own, for the history and the calendar file: `npm test`
 
 | Contract | Address |
 | --- | --- |
-| **The Seal, template (version 2.1)** | [0xF7b78D35f4E2E808F499f1A4dBFF0E8c53C7c2cA](https://testnet.bscscan.com/address/0xF7b78D35f4E2E808F499f1A4dBFF0E8c53C7c2cA) |
-| **The Coil, template (version 2.1)** | [0xFa9FE8e07E8A40F60649fC867F260b847eC10702](https://testnet.bscscan.com/address/0xFa9FE8e07E8A40F60649fC867F260b847eC10702) |
+| **The Seal, template (version 2.1, also used by version 3)** | [0xF7b78D35f4E2E808F499f1A4dBFF0E8c53C7c2cA](https://testnet.bscscan.com/address/0xF7b78D35f4E2E808F499f1A4dBFF0E8c53C7c2cA) |
+| **The Coil, template (version 3)** | [0x59B11ce27d28ae82cC957fC3c5363C43C774839e](https://testnet.bscscan.com/address/0x59B11ce27d28ae82cC957fC3c5363C43C774839e) |
 | The Handout, free test tokens | [0xe4d306bf32fc4da57ba1798cd97cdc751b4cfa9f](https://testnet.bscscan.com/address/0xe4d306bf32fc4da57ba1798cd97cdc751b4cfa9f) |
-| **Demo token, Silver Serpent (SILVER)**, 7-day steps | [0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F](https://testnet.bscscan.com/address/0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F) |
+| **Demo token, Ember Serpent (EMBER)**, version 3, 7-day steps | [0xb6355697dCF5A3B1f7eDF66880D80418e3904Cc6](https://testnet.bscscan.com/address/0xb6355697dCF5A3B1f7eDF66880D80418e3904Cc6) |
+| The Coil of EMBER | [0x2C344b856295778F7310A3E0f80c658842B412ae](https://testnet.bscscan.com/address/0x2C344b856295778F7310A3E0f80c658842B412ae) |
+| The Seal of EMBER | [0x3bc3C4759c71b80e94654b9412f26A36Fd0c473B](https://testnet.bscscan.com/address/0x3bc3C4759c71b80e94654b9412f26A36Fd0c473B) |
+| **Token whose trading stopped, Ash Serpent (ASH)**, version 3, 2-minute steps | [0x46268B1A4287300A442F0eFeB090936832E78b5C](https://testnet.bscscan.com/address/0x46268B1A4287300A442F0eFeB090936832E78b5C) |
+| The Coil of ASH | [0x4590eeFB6b9B87B8DC5E80595cDC63701A6FbC3C](https://testnet.bscscan.com/address/0x4590eeFB6b9B87B8DC5E80595cDC63701A6FbC3C) |
+| The Seal of ASH | [0xA20f3a5EFa8f72e9B38E729930CA7EDEC1435350](https://testnet.bscscan.com/address/0xA20f3a5EFa8f72e9B38E729930CA7EDEC1435350) |
+| The Coil, template (version 2.1) | [0xFa9FE8e07E8A40F60649fC867F260b847eC10702](https://testnet.bscscan.com/address/0xFa9FE8e07E8A40F60649fC867F260b847eC10702) |
+| Earlier demo token, Silver Serpent (SILVER), version 2.1, 7-day steps | [0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F](https://testnet.bscscan.com/address/0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F) |
 | The Coil of SILVER | [0x52182141685E2C6260f78f2Ae7d1E4C4C532a98B](https://testnet.bscscan.com/address/0x52182141685E2C6260f78f2Ae7d1E4C4C532a98B) |
 | The Seal of SILVER | [0xe4d24A2E48E0d7122FFd7c97ce7F7F374eD73De0](https://testnet.bscscan.com/address/0xe4d24A2E48E0d7122FFd7c97ce7F7F374eD73De0) |
-| **Test token, Quick Serpent (QUICK)**, 2-minute steps | [0x40d5A414C532ffE88B3F8Df6248EbE36a5535660](https://testnet.bscscan.com/address/0x40d5A414C532ffE88B3F8Df6248EbE36a5535660) |
+| Test token, Quick Serpent (QUICK), version 2.1, 2-minute steps | [0x40d5A414C532ffE88B3F8Df6248EbE36a5535660](https://testnet.bscscan.com/address/0x40d5A414C532ffE88B3F8Df6248EbE36a5535660) |
 | The Coil of QUICK | [0x73a74c3CdCF25FFA80B18CD2E8bA35Ed8EdF9De1](https://testnet.bscscan.com/address/0x73a74c3CdCF25FFA80B18CD2E8bA35Ed8EdF9De1) |
 | The Seal of QUICK | [0xE5f94938790FdCF6856bb8098737927d8754C353](https://testnet.bscscan.com/address/0xE5f94938790FdCF6856bb8098737927d8754C353) |
 | The Seal, template (version 2) | [0x5957788064b0C9C70660A7674C48b7EF028c47e9](https://testnet.bscscan.com/address/0x5957788064b0C9C70660A7674C48b7EF028c47e9) |
@@ -119,5 +145,7 @@ The page has a few of its own, for the history and the calendar file: `npm test`
 | Fast test token, used for the rounds above | [0x61D8E3d58eb3B2D8a7568896cC0F09F853784a40](https://testnet.bscscan.com/address/0x61D8E3d58eb3B2D8a7568896cC0F09F853784a40) |
 | A token that pays its creator directly, for comparison | [0x3446FBE4fB5A8D71Dd79e8A4665A117B6A155750](https://testnet.bscscan.com/address/0x3446FBE4fB5A8D71Dd79e8A4665A117B6A155750) |
 | The Coil of the fast test token | [0x00e2994Eec2Fec80C3bBD0C885f4BB80c0887EbC](https://testnet.bscscan.com/address/0x00e2994Eec2Fec80C3bBD0C885f4BB80c0887EbC) |
+
+EMBER was [launched](https://testnet.bscscan.com/tx/0xd48b945868141477f879f0443b5a3dac2059cd68c29b89a1b0107d6fe5b2b26b) on 30 December 2026 with 7-day steps, a 1-hour window and a 60-day limit for a silent creator. Its first step ends on 6 January. Five of our test wallets and one guest wallet have sealed ballots in it. ASH was launched the same day and has lived its whole life.
 
 SILVER was [launched](https://testnet.bscscan.com/tx/0x4f6fb85d3512413a4dc4bce18a7a7910588bbb43fbc8d21c112038660fc6866a) on 24 December 2026 with 7-day steps, a 1-hour window and a 60-day limit for a silent creator. Its first release can be asked for on 31 December. Five of our test wallets have sealed ballots in it. QUICK was [launched](https://testnet.bscscan.com/tx/0x1edcd6290a7031d4923c0f3e52a076b2ec2f7eeb0d1e6aadcadbe9960c24c12d) the same day. COPPER was [launched](https://testnet.bscscan.com/tx/0x99da1baa18baa220c0d6d9528754ecf302bbb69bafe49db0b5adf5678bd8cc69) on 23 December 2026 with 7-day steps, a 1-hour window and a 60-day limit for a silent creator. Its first release can be asked for on 30 December. Five of our test wallets have sealed ballots in it. BRASS was [launched](https://testnet.bscscan.com/tx/0x1e5c5f7c3efd9912b4c73619e2b7f054ab427e3e51bf55c45708b7a6689c853b) on 23 December 2026 with 7-day steps, 1-hour votes and a 60-day limit for a silent creator. Its first release can be asked for on 30 December. The fast test token has 10-minute steps and 2-minute votes. All tokens were launched on our own copy of OpenFour, made with their [fork kit](https://github.com/four-meme-community/openfour-docs), because the official testnet only accepts launches signed by the Four.meme API. The other addresses are in [openfour-testnet.json](openfour-testnet.json). This template allows votes as short as one minute, for demos only.

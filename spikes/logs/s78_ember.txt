@@ -1,0 +1,27 @@
+   65s OK   the creator launches 0xd48b945868141477f879f0443b5a3dac2059cd68c29b89a1b0107d6fe5b2b26b 
+   65s TOKEN 0xb6355697dCF5A3B1f7eDF66880D80418e3904Cc6
+   71s forward 0x49fF8f1c8e2d422D0d37d89C8799d79AB7456783 coil 0x2C344b856295778F7310A3E0f80c658842B412ae seal 0x3bc3C4759c71b80e94654b9412f26A36Fd0c473B
+  122s OK   a holder buys everything on sale 0x5fd10619f66986f9e4ef8d05c591d678b74672423358512c058cbf78fb2b769d 
+  174s OK   passes 1% to holder 2 0x3c7d45c1329b7a462ff63e9e446bcb7ed300480aac073a676a3e392c0b05b0b6 
+  195s OK   passes 1% to holder 3 0xd67bbbb4cda37bcfffdee955eac753fdf279432286e02f38aeb916c117db8759 
+  227s OK   passes 1% to holder 4 0x967d443a2fda9275ed83c26085f708d0866e000acf5488482705f7dd502ae6f3 
+  244s OK   passes 1% to holder 5 0x9e9e927d4a0aef4a14cfcbde91a32b4ca84bcc926e73c0c31f4dfc2e4e5f5e0e 
+  291s OK   puts 30% into The Handout for visitors 0x3cf520f5d4b608a286d18b6ff727f239b54b43139222def1e4b5b8bc1f673426 
+  317s OK   the tax moves on to The Coil 0x59bb058755dde8982250143d164bb730da86a6bab831ed33b991b3f497da758b 
+stopped here: the server with Zama's public key did not answer (connect timeout). Continued with the same token.
+    1s forward 0x49fF8f1c8e2d422D0d37d89C8799d79AB7456783 coil 0x2C344b856295778F7310A3E0f80c658842B412ae seal 0x3bc3C4759c71b80e94654b9412f26A36Fd0c473B
+HARD STOP
+    1s forward 0x49fF8f1c8e2d422D0d37d89C8799d79AB7456783 coil 0x2C344b856295778F7310A3E0f80c658842B412ae seal 0x3bc3C4759c71b80e94654b9412f26A36Fd0c473B
+   26s OK   holder 3 lets The Seal take tokens 0x13912567d33d73dbfab1cc5df028939f4c0002dc0e88d82d6fbd5bda2ee15027 
+   26s OK   holder 1 lets The Seal take tokens 0x5664ae5e79895b6463cb3ba7f22f582f0be996141376ecf8893b57195c5fc4a3 
+   28s OK   holder 2 lets The Seal take tokens 0x1216cb0d6b9277c5db494d81fcdde91d99d6f93409b9b2c83f91c091c9f37991 
+   29s OK   holder 5 lets The Seal take tokens 0x2b37f945513ed0a6eee0316edffd32e16fda5995daa2e9ce5c6e54877e54059c 
+   29s OK   holder 4 lets The Seal take tokens 0xdbfe4525ff14ca2d97667d15fec00f8a892b20a9bbed10e7d89e43adc46e26ba 
+   31s OK   holder 3 locks 1% with a sealed ballot 0x75903dadc8080ed2dfb54700fd3890de3e29b5b803891aeb187115ff471bae3f 
+   32s OK   holder 2 locks 1% with a sealed ballot 0x0f623232e79026ef9905cb6367eb9e31f75e1220022d6d3aa1b11f034e66cc71 
+   32s OK   holder 1 locks 1% with a sealed ballot 0x417c36c5abcf4148879f7f6b9df48af978dcac63d02b10fa521ff447d0d0a130 
+   37s OK   holder 5 locks 1% with a sealed ballot 0x95121f541d1bda3ccdd540279a134ff4d007100fbf39d2f183c7b0ace88eb4fc 
+   39s OK   holder 4 locks 1% with a sealed ballot 0x8478a7e1f5775b7596a69453522eb1ec4ad20aa1b389bd1ff07cad0ddbb4d2b7 
+   42s ballots 5 counted 500000000 needed 500000000
+   43s       now | received 0.0000846 held 0 can ask 0 paid 0 quiet 0 for holders 0
+   43s free shares in The Handout 30

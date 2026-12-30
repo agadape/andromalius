@@ -1,0 +1,34 @@
+launch: token 0x524c9C28ddD8181077563f4103989a1AeaE6674B gas 4477962n
+ok   the vault knows its creator
+gas of bringing in royalty, first time 353168n
+      step 1, bought on the curve        received 0.000033176463035349 | held 0 | step tax 0.000039215677346748 | can ask 0 | paid 0 | quiet 0 | for holders 0
+ok   royalty arrived, nothing was left behind in the token
+ok   the token told the vault how much tax was paid
+ok   nothing to ask for yet
+      step 1 over                        received 0.000033176463035349 | held 0.000024882347276512 | step tax 0 | can ask 0.000008294115758837 | paid 0 | quiet 0 | for holders 0
+ok   a quarter is free
+gas of bringing in royalty in a new step 216001n
+      step 2, bought on the curve        received 0.000045617638323719 | held 0.000024882347276512 | step tax 0.000014705880955519 | can ask 0.000008294115758837 | paid 0 | quiet 0 | for holders 0
+      step 2 over                        received 0.000045617638323719 | held 0.000022617641609363 | step tax 0 | can ask 0.000022808819161859 | paid 0 | quiet 0 | for holders 0
+ok   exactly the tax of step 2 was freed
+ok   the creator asked for all of it
+ok   the token moved to PancakeSwap
+      step 3, traded on PancakeSwap      received 0.000351268601074365 | held 0.000022617641609363 | step tax 0.000361289554078775 | can ask 0.000022999996714356 | paid 0 | quiet 0 | for holders 0
+ok   royalty also arrives from PancakeSwap
+ok   and its tax is counted
+ok   nothing was left behind in the token
+ok   the creator was paid
+      step 3 over                        received 0.000351268601074365 | held 0.000229238222062985 | step tax 0 | can ask 0.000099221559849521 | paid 0.000022808819161859 | quiet 0 | for holders 0
+      four silent steps later            received 0.000351268601074365 | held 0 | step tax 0 | can ask 0.000099221559849521 | paid 0.000022808819161859 | quiet 0 | for holders 0.000229238222062985
+ok   the held part belongs to the holders now
+ok   although the creator is still here
+      first of ten parts shared          received 0.000351268601074365 | held 0 | step tax 0 | can ask 0.000099221559849521 | paid 0.000022808819161859 | quiet 0 | for holders 0.000206314399856687
+ok   a tenth went out
+ok   a holder can claim it in the real token
+ok   BNB sent by hand is refused
+ok   every BNB is accounted for
+ALL OK
+
+real	2m2.854s
+user	0m0.030s
+sys	0m0.015s

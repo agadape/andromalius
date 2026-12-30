@@ -1,0 +1,228 @@
+'forge clean' running (wd: C:\BNB Privacy\andromalius\contracts)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: C:\BNB Privacy\andromalius\contracts)
+INFO:Detectors:
+Detector: reentrancy-balance
+Reentrancy in TheSeal.join(uint64,externalEbool,bytes) (src/TheSeal.sol#114-139):
+	External call allowing reentrancy:
+	- token.safeTransferFrom(msg.sender,address(this),amount) (src/TheSeal.sol#128)
+	Balance read before the call:
+	- before = token.balanceOf(address(this)) (src/TheSeal.sol#127)
+	Possible stale balance used after the call in a condition:
+	- token.balanceOf(address(this)) - before != amount (src/TheSeal.sol#129)
+		- stale variable `before`
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities
+INFO:Detectors:
+Detector: reentrancy-eth
+Reentrancy in TheCoil._pay() (src/TheCoil.sol#330-342):
+	External calls:
+	- (ok,None) = address(creator).call{value: amount}() (src/TheCoil.sol#335)
+	State variables written after the call(s):
+	- paid -= amount (src/TheCoil.sol#339)
+	TheCoil.paid (src/TheCoil.sol#95) can be used in cross function reentrancies:
+	- TheCoil._pay() (src/TheCoil.sol#330-342)
+	- TheCoil._unlocked(TheCoil.Book) (src/TheCoil.sol#223-228)
+	- TheCoil.paid (src/TheCoil.sol#95)
+	- TheCoil.status() (src/TheCoil.sol#297-322)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1
+INFO:Detectors:
+Detector: divide-before-multiply
+TheSeal.join(uint64,externalEbool,bytes) (src/TheSeal.sol#114-139) performs a multiplication on the result of a division:
+	- supply = token.totalSupply() / UNIT (src/TheSeal.sol#118)
+	- cap = uint64(supply * CAP_BPS / 10_000) (src/TheSeal.sol#119)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#divide-before-multiply
+INFO:Detectors:
+Detector: incorrect-equality
+TheCoil._closeSteps() (src/TheCoil.sol#207-214) uses a dangerous strict equality:
+	- b.step == was.step (src/TheCoil.sol#211)
+TheCoil._closed() (src/TheCoil.sol#181-205) uses a dangerous strict equality:
+	- abandoned || current == b.step (src/TheCoil.sol#184)
+TheCoil.request() (src/TheCoil.sol#237-255) uses a dangerous strict equality:
+	- amount == 0 (src/TheCoil.sol#243)
+TheCoil.settle() (src/TheCoil.sol#258-272) uses a dangerous strict equality:
+	- pending == 0 (src/TheCoil.sol#259)
+TheCoil.shareWithHolders() (src/TheCoil.sol#278-295) uses a dangerous strict equality:
+	- ! abandoned && b.forHolders == 0 (src/TheCoil.sol#285)
+TheCoil.shareWithHolders() (src/TheCoil.sol#278-295) uses a dangerous strict equality:
+	- amount == 0 (src/TheCoil.sol#288)
+TheSeal._payReward(address) (src/TheSeal.sol#305-315) uses a dangerous strict equality:
+	- amount == 0 (src/TheSeal.sol#307)
+TheSeal.open(uint64) (src/TheSeal.sol#188-197) uses a dangerous strict equality:
+	- s == State.Open || s == State.Counting (src/TheSeal.sol#192)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+INFO:Detectors:
+Detector: reentrancy-no-eth
+Reentrancy in TheSeal._payReward(address) (src/TheSeal.sol#305-315):
+	External calls:
+	- ok = rewardAsset.transfer(holder,amount) (src/TheSeal.sol#310-312)
+	State variables written after the call(s):
+	- _owed[holder] = amount (src/TheSeal.sol#313)
+	TheSeal._owed (src/TheSeal.sol#72) can be used in cross function reentrancies:
+	- TheSeal.rewardOf(address) (src/TheSeal.sol#268-270)
+Reentrancy in TheSeal.finalize(bytes,bytes) (src/TheSeal.sol#222-232):
+	External calls:
+	- FHE.checkSignatures(handles,clearVerdict,proof) (src/TheSeal.sol#228)
+	State variables written after the call(s):
+	- r.state = State.Objected (src/TheSeal.sol#230)
+	TheSeal._rounds (src/TheSeal.sol#67) can be used in cross function reentrancies:
+	- TheSeal.expire() (src/TheSeal.sol#235-242)
+	- TheSeal.finalize(bytes,bytes) (src/TheSeal.sol#222-232)
+	- TheSeal.open(uint64) (src/TheSeal.sol#188-197)
+	- TheSeal.round(uint256) (src/TheSeal.sol#262)
+	- TheSeal.stateOf(uint256) (src/TheSeal.sol#261)
+	- r.state = State.Released (src/TheSeal.sol#230)
+	TheSeal._rounds (src/TheSeal.sol#67) can be used in cross function reentrancies:
+	- TheSeal.expire() (src/TheSeal.sol#235-242)
+	- TheSeal.finalize(bytes,bytes) (src/TheSeal.sol#222-232)
+	- TheSeal.open(uint64) (src/TheSeal.sol#188-197)
+	- TheSeal.round(uint256) (src/TheSeal.sol#262)
+	- TheSeal.stateOf(uint256) (src/TheSeal.sol#261)
+Reentrancy in TheSeal.join(uint64,externalEbool,bytes) (src/TheSeal.sol#114-139):
+	External calls:
+	- _pullRewards() (src/TheSeal.sol#125)
+		- IPaysHolders(address(token)).claimFee(self) (src/TheSeal.sol#293)
+	- token.safeTransferFrom(msg.sender,address(this),amount) (src/TheSeal.sol#128)
+	- _pullRewards() (src/TheSeal.sol#130)
+		- IPaysHolders(address(token)).claimFee(self) (src/TheSeal.sol#293)
+	State variables written after the call(s):
+	- _pullRewards() (src/TheSeal.sol#130)
+		- _rewardPerToken += (balance - _rewardsSeen) * 1e18 / totalLocked (src/TheSeal.sol#296)
+	TheSeal._rewardPerToken (src/TheSeal.sol#70) can be used in cross function reentrancies:
+	- TheSeal._earned(TheSeal.Seat) (src/TheSeal.sol#301-303)
+Reentrancy in TheSeal.leave() (src/TheSeal.sol#157-174):
+	External calls:
+	- this.removeBallot(s.objects) (src/TheSeal.sol#166)
+	- token.safeTransfer(msg.sender,uint256(s.locked) * UNIT) (src/TheSeal.sol#168)
+	- _pullRewards() (src/TheSeal.sol#169)
+		- IPaysHolders(address(token)).claimFee(self) (src/TheSeal.sol#293)
+	State variables written after the call(s):
+	- totalLocked -= s.locked (src/TheSeal.sol#171)
+	TheSeal.totalLocked (src/TheSeal.sol#64) can be used in cross function reentrancies:
+	- TheSeal.totalLocked (src/TheSeal.sol#64)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-2
+INFO:Detectors:
+Detector: unused-return
+TheSeal.close() (src/TheSeal.sol#200-219) ignores return value by FHE.allowThis(r.verdict) (src/TheSeal.sol#216)
+TheSeal.close() (src/TheSeal.sol#200-219) ignores return value by FHE.makePubliclyDecryptable(r.verdict) (src/TheSeal.sol#217)
+TheSeal._keep(euint64) (src/TheSeal.sol#284-287) ignores return value by FHE.allowThis(v) (src/TheSeal.sol#285)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+INFO:Detectors:
+Detector: missing-zero-check
+BaseTaxVault.initialize(address,address,address,address[],bytes).quote (src/vendor/openfour/taxvault/BaseTaxVault.sol#41-42) lacks a zero-check on :
+		- _taxVaultQuote = quote (src/vendor/openfour/taxvault/BaseTaxVault.sol#52-53)
+TheCoil.constructor(address,address,address,uint64,uint64).sealTemplate_ (src/TheCoil.sol#122) lacks a zero-check on :
+		- sealTemplate = sealTemplate_ (src/TheCoil.sol#123)
+TheCoil.constructor(address,address,address,uint64,uint64).wrappedNative_ (src/TheCoil.sol#122) lacks a zero-check on :
+		- wrappedNative = wrappedNative_ (src/TheCoil.sol#124)
+TheCoil.constructor(address,address,address,uint64,uint64).author_ (src/TheCoil.sol#122) lacks a zero-check on :
+		- _author = author_ (src/TheCoil.sol#125)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+INFO:Detectors:
+Detector: reentrancy-benign
+Reentrancy in TheSeal._pullRewards() (src/TheSeal.sol#290-299):
+	External calls:
+	- IPaysHolders(address(token)).claimFee(self) (src/TheSeal.sol#293)
+	State variables written after the call(s):
+	- _rewardPerToken += (balance - _rewardsSeen) * 1e18 / totalLocked (src/TheSeal.sol#296)
+	- _rewardsSeen = balance (src/TheSeal.sol#297)
+Reentrancy in TheSeal.claimReward() (src/TheSeal.sol#177-183):
+	External calls:
+	- _pullRewards() (src/TheSeal.sol#178)
+		- IPaysHolders(address(token)).claimFee(self) (src/TheSeal.sol#293)
+	State variables written after the call(s):
+	- _owed[msg.sender] += _earned(s) (src/TheSeal.sol#180)
+	- s.rewardMark = _rewardPerToken (src/TheSeal.sol#181)
+Reentrancy in TheSeal.leave() (src/TheSeal.sol#157-174):
+	External calls:
+	- this.removeBallot(s.objects) (src/TheSeal.sol#166)
+	State variables written after the call(s):
+	- _toRemove.push(s.objects) (src/TheSeal.sol#166)
+Reentrancy in TheSeal.leave() (src/TheSeal.sol#157-174):
+	External calls:
+	- this.removeBallot(s.objects) (src/TheSeal.sol#166)
+	- token.safeTransfer(msg.sender,uint256(s.locked) * UNIT) (src/TheSeal.sol#168)
+	- _pullRewards() (src/TheSeal.sol#169)
+		- IPaysHolders(address(token)).claimFee(self) (src/TheSeal.sol#293)
+	State variables written after the call(s):
+	- _owed[msg.sender] += _earned(s) (src/TheSeal.sol#170)
+Reentrancy in TheCoil.request() (src/TheCoil.sol#237-255):
+	External calls:
+	- id = seal.open(voteTime) (src/TheCoil.sol#252)
+	State variables written after the call(s):
+	- roundId = id (src/TheCoil.sol#253)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+INFO:Detectors:
+Detector: reentrancy-events
+Reentrancy in TheCoil._pay() (src/TheCoil.sol#330-342):
+	External calls:
+	- (ok,None) = address(creator).call{value: amount}() (src/TheCoil.sol#335)
+	Event emitted after the call(s):
+	- Paid(creator,amount) (src/TheCoil.sol#337)
+	- PayFailed(creator,amount) (src/TheCoil.sol#340)
+Reentrancy in TheSeal.finalize(bytes,bytes) (src/TheSeal.sol#222-232):
+	External calls:
+	- FHE.checkSignatures(handles,clearVerdict,proof) (src/TheSeal.sol#228)
+	Event emitted after the call(s):
+	- Verdict(id,objected) (src/TheSeal.sol#231)
+Reentrancy in TheCoil.request() (src/TheCoil.sol#237-255):
+	External calls:
+	- id = seal.open(voteTime) (src/TheCoil.sol#252)
+	Event emitted after the call(s):
+	- Requested(id,amount) (src/TheCoil.sol#254)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+INFO:Detectors:
+Detector: timestamp
+TheCoil.receive() (src/TheCoil.sol#161-177) uses timestamp for comparisons
+	Dangerous comparisons:
+	- t > b.taxSeen (src/TheCoil.sol#170)
+TheCoil._closed() (src/TheCoil.sol#181-205) uses timestamp for comparisons
+	Dangerous comparisons:
+	- abandoned || current == b.step (src/TheCoil.sol#184)
+	- old > before (src/TheCoil.sol#188)
+	- b.held != 0 (src/TheCoil.sol#194)
+	- quiet >= QUIET_STEPS (src/TheCoil.sol#195)
+	- b.stepTax > own (src/TheCoil.sol#187)
+	- uint256(b.stepTax) * PULSE < before (src/TheCoil.sol#193)
+TheCoil._closeSteps() (src/TheCoil.sol#207-214) uses timestamp for comparisons
+	Dangerous comparisons:
+	- b.step == was.step (src/TheCoil.sol#211)
+	- b.forHolders != was.forHolders (src/TheCoil.sol#213)
+TheCoil._unlocked(TheCoil.Book) (src/TheCoil.sol#223-228) uses timestamp for comparisons
+	Dangerous comparisons:
+	- most > b.earned (src/TheCoil.sol#226)
+	- b.step > STEPS (src/TheCoil.sol#225)
+	- most > paid (src/TheCoil.sol#227)
+TheCoil.request() (src/TheCoil.sol#237-255) uses timestamp for comparisons
+	Dangerous comparisons:
+	- pending != 0 (src/TheCoil.sol#238)
+	- block.timestamp < nextRequestAt (src/TheCoil.sol#239)
+	- amount == 0 (src/TheCoil.sol#243)
+TheCoil.settle() (src/TheCoil.sol#258-272) uses timestamp for comparisons
+	Dangerous comparisons:
+	- pending == 0 (src/TheCoil.sol#259)
+	- wait > nextRequestAt (src/TheCoil.sol#267)
+TheCoil.shareWithHolders() (src/TheCoil.sol#278-295) uses timestamp for comparisons
+	Dangerous comparisons:
+	- ! abandoned && pending == 0 && block.timestamp > uint256(lastCheckIn) + absentTime (src/TheCoil.sol#280)
+	- ! abandoned && b.forHolders == 0 (src/TheCoil.sol#285)
+	- block.timestamp < nextDripAt (src/TheCoil.sol#286)
+	- amount == 0 (src/TheCoil.sol#288)
+	- b.dripsLeft > 1 (src/TheCoil.sol#289)
+TheSeal.leave() (src/TheSeal.sol#157-174) uses timestamp for comparisons
+	Dangerous comparisons:
+	- r.state == State.Open && block.timestamp < r.end + ANSWER_TIME (src/TheSeal.sol#159)
+TheSeal.open(uint64) (src/TheSeal.sol#188-197) uses timestamp for comparisons
+	Dangerous comparisons:
+	- s == State.Open || s == State.Counting (src/TheSeal.sol#192)
+TheSeal.close() (src/TheSeal.sol#200-219) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < r.end (src/TheSeal.sol#204)
+TheSeal.expire() (src/TheSeal.sol#235-242) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < r.end + ANSWER_TIME (src/TheSeal.sol#239)
+	- block.timestamp < r.closedAt + ANSWER_TIME (src/TheSeal.sol#239)
+TheSeal._notWaitingForClose() (src/TheSeal.sol#275-278) uses timestamp for comparisons
+	Dangerous comparisons:
+	- r.state == State.Open && block.timestamp >= r.end (src/TheSeal.sol#277)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Slither:. analyzed (32 contracts with 76 detectors), 42 result(s) found

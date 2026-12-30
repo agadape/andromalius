@@ -1,0 +1,13 @@
+tokens 44 | nothing after week 1 (weeks 2-4 together under 1% of week 1): 27 | under 5%: 30
+part of the first four weeks a creator who stays could collect (no objections). Current rule: 100% for every token.
+  base 0%, each new BNB frees 0.5 old: median 0%, full pay 5, under 30% 34
+  base 0%, each new BNB frees 1 old: median 1%, full pay 7, under 30% 34
+  base 0%, each new BNB frees 3 old: median 1%, full pay 9, under 30% 32
+  base 25%, each new BNB frees 0.5 old: median 25%, full pay 7, under 30% 30
+  base 25%, each new BNB frees 1 old: median 26%, full pay 8, under 30% 29
+  base 25%, each new BNB frees 3 old: median 26%, full pay 10, under 30% 27
+faking trades: cost of 1 BNB of royalty when half the tax is royalty and half goes to holders, 3% tax, 0.25% pool fee, 6% makers
+  other people hold 100%: lose 1.23, freed at k=0.5 0.47, k=1 0.94, k=3 2.82
+  other people hold 75%: lose 0.98, freed at k=0.5 0.47, k=1 0.94, k=3 2.82
+  other people hold 50%: lose 0.73, freed at k=0.5 0.47, k=1 0.94, k=3 2.82
+  other people hold 25%: lose 0.48, freed at k=0.5 0.47, k=1 0.94, k=3 2.82

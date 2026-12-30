@@ -21,7 +21,9 @@ contract MockToken is ERC20("Meme", "MEME") {
     uint256 public sharedWithHolders;
     bool public rewardsOff;
     bool public claimBroken;
+    bool public taxBroken;
     uint256 public onTransfer; // reward paid out in the middle of the next transfer
+    uint256 private _tax;
     uint256 private _perShare;
     mapping(address => uint256) private _mark;
     mapping(address => uint256) private _due;
@@ -31,6 +33,10 @@ contract MockToken is ERC20("Meme", "MEME") {
     function setFee(uint256 bps) external { feeBps = bps; }
     function setRewardsOff(bool off) external { rewardsOff = off; }
     function setClaimBroken(bool b) external { claimBroken = b; }
+    function setTaxBroken(bool b) external { taxBroken = b; }
+    /// Same counter as OpenFour's TaxToken: all tax that traders ever paid, in BNB.
+    function totalTaxCollected() external view returns (uint256) { require(!taxBroken, "broken"); return _tax; }
+    function trade(uint256 tax) external { _tax += tax; }
     function setOnTransfer(uint256 n) external { onTransfer = n; }
 
     function reward(uint256 amount) public {

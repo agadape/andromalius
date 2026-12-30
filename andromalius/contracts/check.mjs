@@ -46,14 +46,14 @@ const copyOf = a => `363d3d373d3d3d363d73${a.slice(2)}5af43d82803e903d91602b57fd
 
 try {
   const only = process.argv[2]?.toLowerCase();
-  if (only && !/^0x[0-9a-f]{40}$/.test(only)) throw new Error('That is not a token address. Example: npm run check -- 0x15d2963382c65e200Dc7C0ffc25DD8607D3e834F');
+  if (only && !/^0x[0-9a-f]{40}$/.test(only)) throw new Error('That is not a token address. Example: npm run check -- 0xb6355697dCF5A3B1f7eDF66880D80418e3904Cc6');
   console.log('Building the contracts in this folder. The first time takes a minute.');
   try { execFileSync('forge', ['build', '--skip', 'test', '--skip', 'script'], { cwd: HERE, stdio: ['ignore', 'ignore', 'pipe'] }); }
   catch (e) { throw new Error(e.code === 'ENOENT' ? 'Foundry is missing, see https://getfoundry.sh' : `The build failed. Did "bash setup.sh" run?\n${e.stderr}`); }
   if (parseInt(await ask('eth_chainId', []), 16) !== 97) throw new Error('That node is not BSC testnet.');
 
   console.log('\nThe contracts the website trusts');
-  const coil = site('COIL_TEMPLATE'), values = await compare('TheCoil', coil);
+  const coil = site('PULSE_COIL'), before = site('COIL_TEMPLATE'), values = await compare('TheCoil', coil);
   let seal;
   if (values.length === 5) {
     const [sealWord, wbnb, vote, drip, author] = values, addr = w => `0x${w.slice(24)}`; seal = addr(sealWord);
@@ -65,7 +65,7 @@ try {
 
   console.log('\nThe tokens');
   if (!seal) console.log('  skipped, because the contracts above are not the ones in this folder');
-  else for (const [name, token] of only ? [['Your token', only]] : [['Silver Serpent', site('DEMO')], ['Quick Serpent', site('QUICK')], ['Silent Serpent', site('SILENT')], ['Stubborn Serpent', site('STUBBORN')]]) {
+  else for (const [name, token] of only ? [['Your token', only]] : [['Ember Serpent', site('DEMO')], ['Ash Serpent', site('ASH')], ...[['Silver Serpent', 'SILVER'], ['Quick Serpent', 'QUICK'], ['Silent Serpent', 'SILENT'], ['Stubborn Serpent', 'STUBBORN']].map(([n, k]) => [n, site(k)])]) {
     // A token can say anything about itself, so its own code and that of the part which passes the royalty on have to be the known ones first.
     if (await codeAt(token) !== copyOf(site('TOKEN_TEMPLATES'))) { say(false, `${name}: not a token of the OpenFour copy that the website uses. ${link(token)}`); continue; }
     const vault = await addressFrom(token, '0x4d853ee5'); // founder(), who gets the royalty
@@ -73,9 +73,10 @@ try {
     const held = known && await addressFrom(vault, '0xf3a7c7fe'); // clonedVault()
     if (!held) { say(false, `${name}: its royalty does not go to The Coil. ${link(token)}`); continue; }
     const [code, bound] = [await codeAt(held), await addressFrom(held, '0xb07d5f98')]; // taxVaultToken()
-    if (code !== copyOf(coil) || bound !== token) { say(false, `${name}: its royalty goes to another kind of vault. ${link(held)}`); continue; }
+    const old = code === copyOf(before);
+    if (!old && code !== copyOf(coil) || bound !== token) { say(false, `${name}: its royalty goes to another kind of vault. ${link(held)}`); continue; }
     const box = await addressFrom(held, '0x3fb27b85'); // seal()
-    say(!!box && await codeAt(box) === copyOf(seal), `${name}: its vault is a copy of TheCoil above, its ballot box a copy of TheSeal above. ${link(held)}`);
+    say(!!box && await codeAt(box) === copyOf(seal), `${name}: its vault is a copy of ${old ? 'the earlier version 2.1 (source in archive/v2.1, not compared here)' : 'TheCoil above'}, its ballot box a copy of TheSeal above. ${link(held)}`);
   }
   console.log(wrong ? `\n${wrong} did not match.` : '\nEverything matches.');
   console.log('Not checked here: what the contracts of OpenFour and Zama do. The tokens only have to use the OpenFour ones the website knows.');

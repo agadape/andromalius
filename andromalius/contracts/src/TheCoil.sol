@@ -6,13 +6,17 @@ import {BaseTaxVault} from "openfour/taxvault/BaseTaxVault.sol";
 import {ModuleEncodeSchema, ParamDescriptor} from "openfour/libraries/OpenFourTypes.sol";
 import {TheSeal} from "./TheSeal.sol";
 
-interface IHolderRewards {
+interface ITaxToken {
     function manualFundHolderRewards(uint256 amountQuote) external payable;
+    function totalTaxCollected() external view returns (uint256);
 }
 
 /// @title The Coil
 /// @notice Template for OpenFour's ForwardVault. Holds the creator royalty of one tax token from launch and
-///         releases it in steps. Holders can object through standing sealed ballots in this vault's own copy of The Seal.
+///         releases it only while the token lives. A quarter of each step's royalty is free when the step ends. The rest
+///         is held until traders pay new tax, and no step frees more than the tax traders paid in it. When trading dies,
+///         the held part belongs to the holders. Holders can also object to a release through standing sealed ballots in
+///         this vault's own copy of The Seal.
 ///         Runs as a minimal proxy, so shared settings are immutables in the template code.
 contract TheCoil is BaseTaxVault {
     struct Params {
@@ -38,14 +42,38 @@ contract TheCoil is BaseTaxVault {
         uint64 absentAfter;
         uint64 nextRequestAt;
         uint64 nextDripAt;
+        uint256 received;
+        uint256 held;
+        uint256 stepRoyalty;
+        uint256 stepTax;
+        uint256 forHolders;
+        uint8 quiet;
     }
 
-    bytes32 public constant TYPE_ID = keccak256("Andromalius.TheCoil.v2");
+    /// @dev `step` is the step that is still running. Everything about earlier steps is already in the other numbers.
+    struct Book {
+        uint128 received; // all royalty that ever arrived
+        uint128 earned; // the part that trading has freed for the creator
+        uint128 held; // royalty of earlier steps that waits for new tax
+        uint128 stepRoyalty; // royalty of the running step
+        uint128 stepTax; // tax that traders paid in the running step
+        uint128 taxSeen; // the token's own tax counter at the last payment
+        uint128 forHolders; // held royalty of a token that stopped trading, not shared out yet
+        uint64 step;
+        uint8 quiet; // steps in a row with too little trading
+        uint8 dripsLeft;
+    }
+
+    bytes32 public constant TYPE_ID = keccak256("Andromalius.TheCoil.v3");
     uint256 public constant STEPS = 4;
     /// @notice After this many objections in a row the next request is paid without a vote.
     uint8 public constant MAX_DELAYS = 2;
-    /// @notice An abandoned vault is shared out to all holders in this many parts.
+    /// @notice What belongs to the holders is shared out in this many parts.
     uint8 public constant DRIPS = 10;
+    /// @notice A step is quiet when its tax is less than one part in this many of what is held.
+    uint256 public constant PULSE = 10;
+    /// @notice After this many quiet steps in a row the held royalty belongs to the holders.
+    uint8 public constant QUIET_STEPS = 4;
 
     address public immutable sealTemplate;
     address public immutable wrappedNative;
@@ -63,12 +91,14 @@ contract TheCoil is BaseTaxVault {
     uint64 public nextRequestAt;
     uint64 public nextDripAt;
     uint8 public delays;
-    uint8 public dripsLeft;
     bool public abandoned;
     uint256 public paid;
     uint256 public pending;
     uint256 public roundId;
+    Book private _book;
 
+    event StepClosed(uint256 indexed step, uint256 royalty, uint256 tax, uint256 freed, uint256 held);
+    event TradingStopped(uint256 forHolders);
     event CheckedIn(uint64 at);
     event Requested(uint256 indexed roundId, uint256 amount);
     event Delayed(uint256 indexed roundId, uint8 delays, uint64 nextRequestAt);
@@ -86,7 +116,8 @@ contract TheCoil is BaseTaxVault {
     error NothingPending();
     error VoteRunning();
     error TooEarly();
-    error CreatorStillHere();
+    error NothingForHolders();
+    error OnlyRoyalty();
 
     constructor(address sealTemplate_, address wrappedNative_, address author_, uint64 minVoteTime_, uint64 dripTime_) {
         sealTemplate = sealTemplate_;
@@ -110,7 +141,7 @@ contract TheCoil is BaseTaxVault {
         voteTime = p.voteTime;
         absentTime = p.absentTime;
         start = lastCheckIn = uint64(block.timestamp);
-        dripsLeft = DRIPS;
+        _book.dripsLeft = DRIPS;
         seal = TheSeal(Clones.clone(sealTemplate));
         seal.initialize(_taxVaultToken, wrappedNative);
     }
@@ -126,13 +157,74 @@ contract TheCoil is BaseTaxVault {
         _;
     }
 
-    /// @notice Royalty the creator may ask for now.
+    /// @notice Takes royalty from the ForwardVault that made this vault. Nobody else can send, because every payment counts.
+    receive() external payable override {
+        if (msg.sender != _taxVaultInitializer) revert OnlyRoyalty();
+        emit Received(msg.sender, msg.value);
+        Book memory b = _closeSteps();
+        uint128 amount = uint128(msg.value);
+        // The token counts the whole tax, also the parts for holders, burning and liquidity. Without an answer from it,
+        // the royalty alone counts now, and only the difference once the token answers again.
+        uint128 total = b.taxSeen + amount;
+        try ITaxToken(_taxVaultToken).totalTaxCollected() returns (uint256 t) {
+            total = t > b.taxSeen ? uint128(t) : b.taxSeen;
+        } catch {}
+        b.stepTax += total - b.taxSeen;
+        b.taxSeen = total;
+        b.received += amount;
+        b.stepRoyalty += amount;
+        _book = b;
+    }
+
+    /// @dev Closes the steps that have ended since the book was last written. Writes nothing. Once the creator is gone,
+    ///      everything belongs to the holders and there is nothing left to work out.
+    function _closed() private view returns (Book memory b, uint256 freed) {
+        b = _book;
+        uint64 current = uint64((block.timestamp - start) / stepTime);
+        if (abandoned || current == b.step) return (b, 0);
+        uint128 before = b.held;
+        uint128 own = b.stepRoyalty / 4;
+        uint128 old = b.stepTax > own ? b.stepTax - own : 0;
+        if (old > before) old = before;
+        freed = own + old;
+        b.earned += own + old;
+        b.held = before - old + (b.stepRoyalty - own);
+        // Only the first of these steps can have seen a payment, so all the others were silent.
+        uint256 quiet = uint256(b.stepTax) * PULSE < before ? uint256(b.quiet) + 1 : 0;
+        if (b.held != 0) quiet += current - b.step - 1;
+        if (quiet >= QUIET_STEPS) {
+            b.forHolders += b.held;
+            b.held = 0;
+            b.dripsLeft = DRIPS;
+            quiet = 0;
+        }
+        b.quiet = uint8(quiet);
+        b.stepRoyalty = 0;
+        b.stepTax = 0;
+        b.step = current;
+    }
+
+    function _closeSteps() private returns (Book memory b) {
+        Book storage was = _book;
+        uint256 freed;
+        (b, freed) = _closed();
+        if (b.step == was.step) return b;
+        emit StepClosed(was.step, was.stepRoyalty, was.stepTax, freed, b.held);
+        if (b.forHolders != was.forHolders) emit TradingStopped(b.forHolders);
+    }
+
+    /// @notice Royalty the creator may ask for now: what trading has freed, and never more than a quarter of all
+    ///         royalty per step.
     function unlocked() public view returns (uint256) {
+        (Book memory b,) = _closed();
+        return _unlocked(b);
+    }
+
+    function _unlocked(Book memory b) private view returns (uint256) {
         if (abandoned) return 0;
-        uint256 steps = (block.timestamp - start) / stepTime;
-        if (steps > STEPS) steps = STEPS;
-        uint256 total = (paid + address(this).balance) * steps / STEPS;
-        return total > paid ? total - paid : 0;
+        uint256 most = uint256(b.received) * (b.step > STEPS ? STEPS : b.step) / STEPS;
+        if (most > b.earned) most = b.earned;
+        return most > paid ? most - paid : 0;
     }
 
     function checkIn() external onlyCreator {
@@ -145,7 +237,9 @@ contract TheCoil is BaseTaxVault {
     function request() external onlyCreator {
         if (pending != 0) revert RequestPending();
         if (block.timestamp < nextRequestAt) revert TooEarly();
-        uint256 amount = unlocked();
+        Book memory b = _closeSteps();
+        _book = b;
+        uint256 amount = _unlocked(b);
         if (amount == 0) revert NothingUnlocked();
         nextRequestAt = uint64(start + ((block.timestamp - start) / stepTime + 1) * stepTime);
         _checkIn();
@@ -177,42 +271,53 @@ contract TheCoil is BaseTaxVault {
         }
     }
 
-    /// @notice When the creator has been silent for too long, shares the held royalty with all holders,
-    ///         one part at a time, through the token's own holder rewards. Anyone can call it.
+    /// @notice Shares what belongs to the holders with all of them, one part at a time, through the token's own holder
+    ///         rewards: the held royalty once trading has stopped, or everything once the creator has been silent for too
+    ///         long. Anyone can call it.
     /// @dev Needs a token launched with a holder share above zero.
     function shareWithHolders() external {
-        if (pending != 0) revert RequestPending();
-        if (!abandoned) {
-            if (block.timestamp <= uint256(lastCheckIn) + absentTime) revert CreatorStillHere();
+        Book memory b = _closeSteps();
+        if (!abandoned && pending == 0 && block.timestamp > uint256(lastCheckIn) + absentTime) {
             abandoned = true;
+            b.dripsLeft = DRIPS;
             emit Abandoned();
         }
+        if (!abandoned && b.forHolders == 0) revert NothingForHolders();
         if (block.timestamp < nextDripAt) revert TooEarly();
-        uint256 amount = address(this).balance / dripsLeft;
+        uint256 amount = (abandoned ? address(this).balance : b.forHolders) / b.dripsLeft;
         if (amount == 0) revert NothingUnlocked();
-        if (dripsLeft > 1) dripsLeft -= 1;
+        if (b.dripsLeft > 1) b.dripsLeft -= 1;
+        if (!abandoned) b.forHolders -= uint128(amount);
+        _book = b;
         nextDripAt = uint64(block.timestamp) + dripTime;
-        emit SharedWithHolders(amount, dripsLeft);
-        IHolderRewards(_taxVaultToken).manualFundHolderRewards{value: amount}(0);
+        emit SharedWithHolders(amount, b.dripsLeft);
+        ITaxToken(_taxVaultToken).manualFundHolderRewards{value: amount}(0);
     }
 
     function status() external view returns (Status memory) {
+        (Book memory b,) = _closed();
         return Status({
             creator: creator,
             balance: address(this).balance,
             paid: paid,
-            unlocked: unlocked(),
+            unlocked: _unlocked(b),
             pending: pending,
             roundId: roundId,
             delays: delays,
-            dripsLeft: dripsLeft,
+            dripsLeft: b.dripsLeft,
             abandoned: abandoned,
             start: start,
             stepTime: stepTime,
             voteTime: voteTime,
             absentAfter: lastCheckIn + absentTime,
             nextRequestAt: nextRequestAt,
-            nextDripAt: nextDripAt
+            nextDripAt: nextDripAt,
+            received: b.received,
+            held: b.held,
+            stepRoyalty: b.stepRoyalty,
+            stepTax: b.stepTax,
+            forHolders: b.forHolders,
+            quiet: b.quiet
         });
     }
 

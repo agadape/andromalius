@@ -2,7 +2,7 @@
 import { createPublicClient, createWalletClient, custom, http, parseAbi, keccak256, getAddress, getContractAddress, isAddress, zeroHash, BaseError, ContractFunctionRevertedError, UserRejectedRequestError } from 'viem';
 import { generatePrivateKey, privateKeyToAccount } from 'viem/accounts';
 import { fetchKey } from './key.js';
-import { CHAIN, RPC, COIL_TEMPLATE, GAP_COIL, FIRST_COIL, TOKEN_TEMPLATES, VAULTS, CORE, TOOLS, HANDOUT, FORWARD_CODE, FORWARD_BEACON, HINTS } from './config.js';
+import { CHAIN, RPC, COIL_TEMPLATE, PULSE_COIL, GAP_COIL, FIRST_COIL, TOKEN_TEMPLATES, VAULTS, CORE, TOOLS, HANDOUT, FORWARD_CODE, FORWARD_BEACON, HINTS } from './config.js';
 
 // Public nodes are sometimes slow. If one is silent for 2.5 seconds the next is asked as well, then both once more, because a lost connection stays silent while a new one works.
 // The first answer counts, however late, and the node that gave it is asked first from then on.
@@ -22,9 +22,11 @@ const UNIT = 10n ** 18n, BEACON_SLOT = '0xa3f0ad74e5423aebfd80d3ef4346578335a9a7
 const TOKEN = parseAbi(['function name() view returns (string)', 'function symbol() view returns (string)', 'function totalSupply() view returns (uint256)', 'function founder() view returns (address)', 'function rateHolder() view returns (uint256)',
   'function balanceOf(address) view returns (uint256)', 'function allowance(address,address) view returns (uint256)', 'function approve(address,uint256) returns (bool)', 'function claimableFee(address) view returns (uint256)', 'function claimFee()', 'function rateFounder() view returns (uint256)', 'function feeAccumulated() view returns (uint256)', 'function feeToFounder() view returns (uint256)', 'function minDispatchQuote() view returns (uint256)', 'function dispatchTax()']);
 const FORWARD = parseAbi(['function clonedVault() view returns (address)']);
-const COIL = parseAbi(['struct Status { address creator; uint256 balance; uint256 paid; uint256 unlocked; uint256 pending; uint256 roundId; uint8 delays; uint8 dripsLeft; bool abandoned; uint64 start; uint64 stepTime; uint64 voteTime; uint64 absentAfter; uint64 nextRequestAt; uint64 nextDripAt; }',
+const STATUS = 'address creator; uint256 balance; uint256 paid; uint256 unlocked; uint256 pending; uint256 roundId; uint8 delays; uint8 dripsLeft; bool abandoned; uint64 start; uint64 stepTime; uint64 voteTime; uint64 absentAfter; uint64 nextRequestAt; uint64 nextDripAt;';
+const PULSE = parseAbi([`struct Status { ${STATUS} uint256 received; uint256 held; uint256 stepRoyalty; uint256 stepTax; uint256 forHolders; uint8 quiet; }`, 'function status() view returns (Status)']); // since version 3
+const COIL = parseAbi([`struct Status { ${STATUS} }`,
   'function status() view returns (Status)', 'function taxVaultToken() view returns (address)', 'function seal() view returns (address)', 'function request()', 'function settle()', 'function checkIn()', 'function shareWithHolders()',
-  'error NotCreator()', 'error VaultAbandoned()', 'error RequestPending()', 'error NothingUnlocked()', 'error NothingPending()', 'error VoteRunning()', 'error TooEarly()', 'error CreatorStillHere()']);
+  'error NotCreator()', 'error VaultAbandoned()', 'error RequestPending()', 'error NothingUnlocked()', 'error NothingPending()', 'error VoteRunning()', 'error TooEarly()', 'error CreatorStillHere()', 'error NothingForHolders()']);
 const SEALABI = parseAbi(['struct Round { uint64 end; uint64 closedAt; uint64 counted; uint32 voters; uint8 state; bytes32 verdict; }', 'struct Seat { uint64 locked; uint64 counted; bytes32 objects; uint256 rewardMark; }',
   'function round(uint256) view returns (Round)', 'function seatOf(address) view returns (Seat)', 'function rewardOf(address) view returns (uint256)', 'function counted() view returns (uint64)', 'function voters() view returns (uint32)', 'function cap() view returns (uint64)', 'function quorum() view returns (uint64)', 'function totalLocked() view returns (uint256)', 'function waitingRemovals() view returns (uint256)',
   'function join(uint64 wholeTokens, bytes32 ballot, bytes proof)', 'function sealAgain(bytes32 ballot, bytes proof)', 'function leave()', 'function claimReward()', 'function close()', 'function finalize(bytes,bytes)', 'function removeLeft(uint256)',
@@ -64,11 +66,11 @@ async function examine(input, guess) {
   if (!coil) throw new Error('incomplete answer');
   const [ccode, bound, seal] = await (guess?.coil === coil ? coilSoon : coilOf(coil));
   if (ccode?.toLowerCase() === clone(FIRST_COIL) && bound === token) return { ok: false, why: 'first', ...base };
-  const gap = ccode?.toLowerCase() === clone(GAP_COIL);
-  if (!gap && ccode?.toLowerCase() !== clone(COIL_TEMPLATE) || bound !== token) return { ok: false, why: 'other', ...base };
+  const runs = a => !!a && ccode?.toLowerCase() === clone(a), gap = runs(GAP_COIL), pulse = runs(PULSE_COIL);
+  if (!gap && !pulse && !runs(COIL_TEMPLATE) || bound !== token) return { ok: false, why: 'other', ...base };
   if (!seal) throw new Error('incomplete answer');
   const [deal, royalty, least] = await termsSoon;
-  return { ok: true, gap, royalty, least, sale: deal[17] ? { vault: deal[10], goal: deal[8] } : null, vault: founder, coil, seal, supply: supply / UNIT, holderShare: Number(holderShare), ...base };
+  return { ok: true, gap, pulse, royalty, least, sale: deal[17] ? { vault: deal[10], goal: deal[8] } : null, vault: founder, coil, seal, supply: supply / UNIT, holderShare: Number(holderShare), ...base };
 }
 
 // ---------------------------------------------------------------- every held token
@@ -96,7 +98,7 @@ export async function glance(tokens, me) {
 
 /** Current state of the vault, its sealed ballots, the latest release and, when a wallet is connected, that wallet's part in it. */
 export async function load(t, me, shared) {
-  const seal = (f, args) => read(t.seal, SEALABI, f, args), [block, s, tax, owed, counted, voters, cap, quorum] = await Promise.all([shared?.block ?? pub.getBlock(), read(t.coil, COIL, 'status'), ...['feeAccumulated', 'feeToFounder'].map(f => read(t.token, TOKEN, f)), ...['counted', 'voters', 'cap', 'quorum'].map(f => seal(f))]);
+  const seal = (f, args) => read(t.seal, SEALABI, f, args), [block, s, tax, owed, counted, voters, cap, quorum] = await Promise.all([shared?.block ?? pub.getBlock(), read(t.coil, t.pulse ? PULSE : COIL, 'status'), ...['feeAccumulated', 'feeToFounder'].map(f => read(t.token, TOKEN, f)), ...['counted', 'voters', 'cap', 'quorum'].map(f => seal(f))]);
   const coming = ((tax >= t.least ? tax * t.royalty / 100n : 0n) + owed) * 94n / 100n; // OpenFour keeps 6% apart for the makers of the vault
   // a round that is over never changes, so only new ones are asked for
   const past = t.past ??= new Map(), last = Number(s.roundId), first = Math.max(1, last - 199), over = r => r.state > ROUND.Counting;
@@ -247,7 +249,7 @@ export async function buy(t, budget, say) {
   return send(CORE, MARKET, 'buyByBudget', [t.token, budget, result.tokenAmount * 99n / 100n, 0n, '0x'], say, budget);
 }
 
-const WORDS = { TakenAlready: 'This wallet already had its free tokens.', Empty: 'The free tokens have run out.', NotCreator: 'Only the creator can do that.', VaultAbandoned: 'The creator was away too long. This royalty now belongs to the holders.', RequestPending: 'A release is already being decided.', NothingUnlocked: 'There is nothing to release yet.', NothingPending: 'This was already applied.', VoteRunning: 'The ballots are not counted yet.', TooEarly: 'It is too early for that. Wait for the timer.', CreatorStillHere: 'The creator is still active.', WrongState: 'Someone else was faster. The page now shows the new state.', WindowRunning: 'A release is being decided. You can leave when it ends.', CloseFirst: 'The ballots of this release have to be counted first.', RemoveFirst: 'Someone left in the meantime. Try once more.', AlreadyJoined: 'This wallet already has a ballot in place.', NotJoined: 'This wallet has no ballot here.', NothingLocked: 'That is less than one token.', TokenTakesFee: 'This token takes a fee on transfers, so it cannot be locked.' };
+const WORDS = { TakenAlready: 'This wallet already had its free tokens.', Empty: 'The free tokens have run out.', NotCreator: 'Only the creator can do that.', VaultAbandoned: 'The creator was away too long. This royalty now belongs to the holders.', RequestPending: 'A release is already being decided.', NothingUnlocked: 'There is nothing to release yet.', NothingPending: 'This was already applied.', VoteRunning: 'The ballots are not counted yet.', TooEarly: 'It is too early for that. Wait for the timer.', CreatorStillHere: 'The creator is still active.', NothingForHolders: 'Nothing belongs to the holders yet. Look at the state above.', WrongState: 'Someone else was faster. The page now shows the new state.', WindowRunning: 'A release is being decided. You can leave when it ends.', CloseFirst: 'The ballots of this release have to be counted first.', RemoveFirst: 'Someone left in the meantime. Try once more.', AlreadyJoined: 'This wallet already has a ballot in place.', NotJoined: 'This wallet has no ballot here.', NothingLocked: 'That is less than one token.', TokenTakesFee: 'This token takes a fee on transfers, so it cannot be locked.' };
 const rejected = e => e?.code === 4001 || (e instanceof BaseError && !!e.walk(x => x instanceof UserRejectedRequestError || x?.code === 4001));
 export function explain(e) {
   if (rejected(e)) return 'You cancelled it in your wallet. Nothing was sent.';

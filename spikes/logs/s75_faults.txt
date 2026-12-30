@@ -1,0 +1,33 @@
+CAUGHT leave after the window | test_creatorCannotBreakTheQuorumAfterTheWindow, testFuzz_whatStandsAtTheEndIsCounted, test_outageDuringACountHoldsTokensThreeDaysAtMost
+CAUGHT join after the window | testFuzz_whatStandsAtTheEndIsCounted, test_borrowedTokensCannotDecide
+CAUGHT no 1% cap | testFuzz_matchesPlainBook, test_oneWalletCountsForOnePercentAtMost
+CAUGHT no quorum | testFuzz_answerNeverProvesOneBallot, testFuzz_matchesPlainBook, test_belowQuorumOpensNothing, test_burnsDoNotWeakenTheRule, test_oneWalletCountsForOne
+CAUGHT no signature check | test_fakeOrOldAnswerRejected
+CAUGHT ghost ballots counted | test_outageNeverHoldsTokensAndNoGhostBallot
+CAUGHT old ballot stays | testFuzz_matchesPlainBook, test_fakeOrOldAnswerRejected, test_joinAndSealAgainWhileTheWindowRuns, test_oneBallotCountsInEveryRelease
+CAUGHT wrong bar | testFuzz_matchesPlainBook, testFuzz_whatStandsAtTheEndIsCounted, test_leavingTakesTheBallotAlong
+CAUGHT ask without limit | test_objectionWaitsAFullStep, test_oneQuestionPerStep
+CAUGHT block forever | test_cannotBeBlockedForever, test_creatorCannotBreakTheQuorumAfterTheWindow, test_limit_constantObjectionOnlyDelays, test_objectionWaitsAFullStep
+CAUGHT failed payment counted as paid | test_refusedPaymentDoesNotLock
+CAUGHT declared gone during a vote | test_noVerdictOfAbsenceDuringAVote
+CAUGHT nothing held, the old hole | testFuzz_everyBnbIsAccountedFor, test_aSecondDeathIsSharedInTenPartsToo, test_creatorLeavesDuringTheSharing, test_deadTokenPaysAQuarterAndTheRestGoesT
+CAUGHT a step frees more than its tax | testFuzz_everyBnbIsAccountedFor, testFuzz_fakedTradesNeverPay, test_sharingMoreTaxFreesMore
+CAUGHT frees more than is held | testFuzz_everyBnbIsAccountedFor, testFuzz_fakedTradesNeverPay, test_aSecondDeathIsSharedInTenPartsToo, test_abandonedRoyaltyReachesLockedHolders, test
+CAUGHT silent steps not counted | testFuzz_everyBnbIsAccountedFor, test_aSecondDeathIsSharedInTenPartsToo, test_creatorLeavesDuringTheSharing, test_deadTokenPaysAQuarterAndTheRestGoesT
+CAUGHT dust keeps a dead token alive | testFuzz_everyBnbIsAccountedFor, test_fourQuietStepsInARow
+CAUGHT one quiet step too many | testFuzz_everyBnbIsAccountedFor, test_aSecondDeathIsSharedInTenPartsToo, test_creatorLeavesDuringTheSharing, test_fourQuietStepsInARow, test_sharingAn
+CAUGHT the same money for creator and holders | testFuzz_everyBnbIsAccountedFor, test_aSecondDeathIsSharedInTenPartsToo, test_fourQuietStepsInARow, test_tokenThatWakesUpStartsAgain
+CAUGHT schedule only, the hole of version 2.1 | testFuzz_everyBnbIsAccountedFor, test_aSecondDeathIsSharedInTenPartsToo, test_deadTokenPaysAQuarterAndTheRestGoesToHolders, test_holdingTheCrowdBackBr
+CAUGHT no limit per step | testFuzz_everyBnbIsAccountedFor, test_askingLateDoesNotPushTheScheduleBack, test_fourStepsPayEverythingWhileTheTokenLives, test_limit_constantObjectio
+CAUGHT anybody can fake royalty | test_onlyRoyaltyIsAccepted
+CAUGHT broken tax counter frees nothing | test_brokenTaxCounterFreesLessNotMore
+CAUGHT old tax counts again at every payment | testFuzz_everyBnbIsAccountedFor, test_brokenTaxCounterFreesLessNotMore, test_fourQuietStepsInARow, test_sharingMoreTaxFreesMore
+CAUGHT ten parts start over | test_silentCreatorLosesItToHolders
+CAUGHT holders part shared twice | test_aSecondDeathIsSharedInTenPartsToo, test_deadTokenPaysAQuarterAndTheRestGoesToHolders, test_sharingAndPayingSideBySide
+CAUGHT ten parts only once | test_aSecondDeathIsSharedInTenPartsToo
+CAUGHT all parts at once | test_silentCreatorLosesItToHolders
+28 of 28
+
+real	0m56.196s
+user	0m0.000s
+sys	0m0.015s

@@ -59,11 +59,21 @@ contract TheCoilTest is SealBase {
 
     function _make(address c) internal returns (TheCoil) { return _init(WBNB, _params(c)); }
 
-    function _royalty(TheCoil c, uint256 n) internal {
+    /// Royalty of a token that gives its whole tax to the creator.
+    function _royalty(TheCoil c, uint256 n) internal { _trade(c, n, n); }
+
+    /// Traders paid `tax`, and `n` of it reached the vault.
+    function _trade(TheCoil c, uint256 tax, uint256 n) internal {
+        token.trade(tax);
         vm.deal(address(this), n);
         (bool ok,) = address(c).call{value: n}("");
         assertTrue(ok);
     }
+
+    /// Enough trading to free everything that is held, with next to no new royalty.
+    function _pulse() internal { _trade(coil, 100 ether, 1); }
+
+    function _step(uint256 n) internal { vm.warp(uint256(coil.start()) + n * 7 days); }
 
     function _skip(uint256 t) internal { vm.warp(block.timestamp + t); }
 
@@ -81,14 +91,15 @@ contract TheCoilTest is SealBase {
         coil.request();
     }
 
-    function test_fourStepsPayEverything() public {
+    function test_fourStepsPayEverythingWhileTheTokenLives() public {
         _five(2);
         for (uint256 i = 1; i <= 4; i++) {
-            vm.warp(uint256(coil.start()) + i * 7 days);
+            _step(i);
             _round(false); // nobody votes again, the five ballots stay
-            assertEq(creator.balance, i * 1 ether);
+            assertApproxEqAbs(creator.balance, i * 1 ether, 9);
+            _pulse();
         }
-        assertEq(address(coil).balance, 0);
+        assertLt(address(coil).balance, 9);
     }
 
     /// The most that holders can do. Everybody objects every time, and the creator asks as early as the rules allow.
@@ -97,6 +108,7 @@ contract TheCoilTest is SealBase {
         uint256[6] memory has = [uint256(0), 0, 3 ether, 3 ether, 3 ether, 4 ether];
         for (uint256 i; i < 6; i++) {
             uint256 next = coil.nextRequestAt();
+            _pulse(); // the token lives, so only the objections hold the money back
             vm.warp(next == 0 ? uint256(coil.start()) + 7 days : next);
             if (coil.delays() < 2) {
                 _round(true);
@@ -104,10 +116,10 @@ contract TheCoilTest is SealBase {
                 vm.prank(creator);
                 coil.request(); // the third request in a row is paid at once
             }
-            assertEq(creator.balance, has[i]);
+            assertApproxEqAbs(creator.balance, has[i], 9);
         }
         assertLt(block.timestamp, uint256(coil.start()) + 45 days); // six steps of a week and a few windows of a day
-        assertEq(address(coil).balance, 0);
+        assertLt(address(coil).balance, 9);
     }
 
     function test_silenceMeansPaid() public {
@@ -203,7 +215,7 @@ contract TheCoilTest is SealBase {
 
     function test_silentCreatorLosesItToHolders() public {
         _skip(30 days);
-        vm.expectRevert(TheCoil.CreatorStillHere.selector);
+        vm.expectRevert(TheCoil.NothingForHolders.selector);
         coil.shareWithHolders();
         _skip(1);
         coil.shareWithHolders();
@@ -229,18 +241,23 @@ contract TheCoilTest is SealBase {
         _skip(29 days);
         vm.prank(creator);
         coil.checkIn();
+        _pulse();
         _skip(29 days);
-        vm.expectRevert(TheCoil.CreatorStillHere.selector);
+        _pulse();
+        vm.expectRevert(TheCoil.NothingForHolders.selector);
         coil.shareWithHolders();
     }
 
-    function test_noSharingDuringAVote() public {
+    function test_noVerdictOfAbsenceDuringAVote() public {
+        _pulse();
         _skip(7 days);
         vm.prank(creator);
         coil.request();
-        _skip(60 days);
-        vm.expectRevert(TheCoil.RequestPending.selector);
+        _pulse();
+        _skip(31 days);
+        vm.expectRevert(TheCoil.NothingForHolders.selector);
         coil.shareWithHolders();
+        assertFalse(coil.abandoned());
     }
 
     function test_tokenWithoutHolderRewardsStaysWithCreator() public {
@@ -267,12 +284,13 @@ contract TheCoilTest is SealBase {
         assertEq(coil.paid(), 0);
         assertEq(coil.pending(), 0);
         p.setAccepts(true);
+        _pulse();
         _skip(6 days);
         p.ask(coil);
         _skip(1 days);
         seal.close();
         coil.settle();
-        assertEq(address(p).balance, 2 ether);
+        assertApproxEqAbs(address(p).balance, 2 ether, 9);
     }
 
     function test_reentryGainsNothing() public {
@@ -321,27 +339,32 @@ contract TheCoilTest is SealBase {
     /// Every answer is a hint about the sealed total, so dust must not buy extra questions, also after the last step.
     function test_oneQuestionPerStep() public {
         _five(2);
-        _skip(28 days + 1 hours);
+        _step(3);
+        _pulse();
+        _step(4);
+        _skip(1 hours);
         _round(false);
-        assertEq(creator.balance, 4 ether);
+        assertApproxEqAbs(creator.balance, 4 ether, 9);
         for (uint256 i = 1; i < 4; i++) {
-            _royalty(coil, 1);
+            _royalty(coil, 100);
             vm.prank(creator);
             vm.expectRevert(TheCoil.TooEarly.selector);
             coil.request();
-            vm.warp(uint256(coil.start()) + (4 + i) * 7 days);
+            _step(4 + i);
             _round(false);
         }
         assertEq(seal.roundCount(), 4);
     }
 
     function test_askingLateDoesNotPushTheScheduleBack() public {
-        _skip(13 days);
+        _skip(8 days);
+        _pulse();
+        _skip(5 days);
         _round(false);
         _skip(1 hours);
         assertEq(creator.balance, 1 ether);
         _round(false); // day 14 has passed, no full step of waiting
-        assertEq(creator.balance, 2 ether);
+        assertApproxEqAbs(creator.balance, 2 ether, 9);
     }
 
     function test_vaultsDoNotShareASeal() public {
@@ -366,13 +389,213 @@ contract TheCoilTest is SealBase {
         assertEq(coil.status().absentAfter, coil.start() + 30 days);
     }
 
-    function testFuzz_neverUnlocksMoreThanTheSchedule(uint96 first, uint96 second, uint32 wait) public {
-        TheCoil c = _make(creator);
-        _royalty(c, first);
-        _royalty(c, second);
-        _skip(wait);
-        uint256 steps = uint256(wait) / 7 days;
-        if (steps > 4) steps = 4;
-        assertEq(c.unlocked(), (uint256(first) + second) * steps / 4);
+    // ---- Released only while the token lives ----
+
+    /// The hole of version 2.1: a creator who only waited got all of the royalty of a dead token.
+    function test_deadTokenPaysAQuarterAndTheRestGoesToHolders() public {
+        for (uint256 i = 1; i <= 8; i++) {
+            _step(i);
+            if (coil.unlocked() > 0) _round(false);
+            else { vm.prank(creator); coil.checkIn(); } // the creator is there, but nobody trades
+        }
+        assertEq(creator.balance, 1 ether);
+        assertFalse(coil.abandoned());
+        for (uint256 i; i < 10; i++) { coil.shareWithHolders(); _skip(1 days); }
+        assertEq(token.sharedWithHolders(), 3 ether);
+        assertEq(address(coil).balance, 0);
+        vm.expectRevert(TheCoil.NothingForHolders.selector);
+        coil.shareWithHolders();
+    }
+
+    /// Every step is held the same way, so waiting with the crowd until the second step brings nothing.
+    function test_holdingTheCrowdBackBringsNothing() public {
+        coil = _make(creator);
+        _step(1);
+        _royalty(coil, 4 ether);
+        _step(20);
+        assertEq(coil.unlocked(), 1 ether);
+        assertEq(coil.status().forHolders, 3 ether);
+    }
+
+    function test_steadyTokenIsPaidOneStepLater() public {
+        coil = _make(creator);
+        for (uint256 i; i < 10; i++) { _step(i); _royalty(coil, 1 ether); }
+        _step(10);
+        assertEq(coil.unlocked(), 9.25 ether);
+        assertEq(coil.status().held, 0.75 ether);
+    }
+
+    /// 1 BNB of tax frees 1 BNB at most, so a token that shares more of its tax empties the held part sooner.
+    function test_sharingMoreTaxFreesMore() public {
+        _step(1);
+        uint256 snap = vm.snapshotState();
+        _trade(coil, 1 ether, 1 ether); // all of the tax is royalty
+        _step(2);
+        assertEq(coil.unlocked(), 2 ether, "1 at launch, now a quarter of the new BNB and 0.75 held ones");
+        assertEq(coil.status().held, 3 ether);
+        vm.revertToState(snap);
+        _trade(coil, 1 ether, 0.5 ether); // the holders get the other half
+        _step(2);
+        assertEq(coil.unlocked(), 2 ether, "the same money for half the royalty");
+        assertEq(coil.status().held, 2.5 ether);
+    }
+
+    function test_neverMoreThanAQuarterPerStep() public {
+        _step(1);
+        _trade(coil, 100 ether, 4 ether); // a very good second step
+        assertEq(coil.unlocked(), 1 ether, "the running step frees nothing yet");
+        _step(2);
+        assertEq(coil.status().held, 3 ether, "all of the first step is free");
+        assertEq(coil.unlocked(), 4 ether, "two quarters of 8");
+    }
+
+    function test_fourQuietStepsInARow() public {
+        _step(3); // one quarter at step 1, then steps 2 and 3 were silent
+        assertEq(coil.status().quiet, 2);
+        _trade(coil, 0.3 ether - 1, 1); // just under a tenth of the 3 that are held
+        _step(4);
+        assertEq(coil.status().quiet, 3);
+        _trade(coil, 0.3 ether, 1); // enough
+        _step(5);
+        assertEq(coil.status().quiet, 0);
+        _step(8);
+        assertEq(coil.status().forHolders, 0);
+        uint256 held = coil.status().held;
+        uint256 due = coil.unlocked();
+        _step(9);
+        assertEq(coil.status().forHolders, held);
+        assertEq(coil.status().held, 0);
+        assertEq(coil.unlocked(), due, "what was freed stays with the creator");
+    }
+
+    function test_tokenThatWakesUpStartsAgain() public {
+        _step(5);
+        vm.prank(creator);
+        coil.checkIn();
+        _royalty(coil, 2 ether);
+        _step(6);
+        assertEq(coil.unlocked(), 1.5 ether);
+        assertEq(coil.status().held, 1.5 ether);
+        assertEq(coil.status().forHolders, 3 ether, "what the holders got stays theirs");
+        coil.shareWithHolders();
+        assertEq(token.sharedWithHolders(), 0.3 ether);
+    }
+
+    /// A token can wake up and die again. The second time is shared in ten parts like the first.
+    function test_aSecondDeathIsSharedInTenPartsToo() public {
+        for (uint256 life; life < 2; life++) {
+            for (uint256 i; i < 5; i++) { _skip(7 days); vm.prank(creator); coil.checkIn(); }
+            for (uint256 i; i < 10; i++) {
+                coil.shareWithHolders();
+                assertEq(token.sharedWithHolders(), life * 3 ether + (i + 1) * 0.3 ether);
+                _skip(1 days);
+            }
+            if (life == 0) _royalty(coil, 4 ether);
+        }
+        assertFalse(coil.abandoned());
+        assertEq(coil.unlocked(), 2 ether);
+    }
+
+    /// A vote about the freed part does not hold up the holders' part, and the two never mix.
+    function test_sharingAndPayingSideBySide() public {
+        _step(5);
+        vm.prank(creator);
+        coil.request();
+        coil.shareWithHolders();
+        assertFalse(_count());
+        coil.settle();
+        assertEq(creator.balance, 1 ether);
+        assertEq(token.sharedWithHolders(), 0.3 ether);
+        assertEq(address(coil).balance, coil.status().forHolders);
+    }
+
+    /// The creator disappears while the held part is being shared. Then everything goes to the holders.
+    function test_creatorLeavesDuringTheSharing() public {
+        _step(4);
+        vm.prank(creator);
+        coil.checkIn();
+        _step(5);
+        for (uint256 i; i < 5; i++) { coil.shareWithHolders(); _skip(1 days); }
+        assertEq(coil.status().dripsLeft, 5);
+        _step(9);
+        for (uint256 i; i < 10; i++) {
+            coil.shareWithHolders();
+            _skip(7 days); // quiet steps must not start the ten parts over again
+        }
+        assertTrue(coil.abandoned());
+        assertEq(token.sharedWithHolders(), 4 ether);
+        assertEq(address(coil).balance, 0);
+    }
+
+    function test_onlyRoyaltyIsAccepted() public {
+        vm.deal(creator, 1 ether);
+        vm.prank(creator);
+        (bool ok, bytes memory why) = address(coil).call{value: 1 ether}("");
+        assertFalse(ok);
+        assertEq(bytes4(why), TheCoil.OnlyRoyalty.selector);
+    }
+
+    /// Royalty must arrive even if the token's tax counter fails, and must not count twice afterwards.
+    function test_brokenTaxCounterFreesLessNotMore() public {
+        _step(1);
+        token.setTaxBroken(true);
+        _trade(coil, 2 ether, 1 ether);
+        assertEq(coil.status().stepTax, 1 ether, "the royalty alone");
+        token.setTaxBroken(false);
+        _royalty(coil, 1);
+        assertEq(coil.status().stepTax, 2 ether + 1, "what was missing, once");
+    }
+
+    /// Money is never created or lost, and no step frees more than traders paid in it. Checked against plain arithmetic.
+    function testFuzz_everyBnbIsAccountedFor(uint64[8] calldata tax, uint8[8] calldata part, uint8 idle, uint8 asks) public {
+        coil = _make(creator);
+        uint256 held; uint256 earned; uint256 received; uint256 quiet; uint256 left;
+        for (uint256 n; n < 8; n++) {
+            uint256 royalty = uint256(tax[n]) * part[n] / 255;
+            bool silent = (idle >> n) & 1 == 1;
+            if (!silent) { // in two payments, some of the tax without a payment of its own
+                _trade(coil, tax[n] / 2, royalty / 3);
+                _trade(coil, tax[n] - tax[n] / 2, royalty - royalty / 3);
+            }
+            uint256 t = silent ? 0 : tax[n];
+            if (silent) royalty = 0;
+            _step(n + 1);
+            uint256 own = royalty / 4;
+            uint256 free = own + held < t ? own + held : t; // `own` is never above `t`, royalty is a part of the tax
+            quiet = t * 10 < held ? quiet + 1 : 0;
+            uint256 before = earned;
+            earned += free; received += royalty; held = held + royalty - free;
+            if (quiet == 4) { left += held; held = 0; quiet = 0; }
+            TheCoil.Status memory s = coil.status();
+            assertLe(earned - before, t);
+            assertEq(s.held, held);
+            assertEq(s.quiet, quiet);
+            assertEq(s.forHolders, left);
+            assertEq(s.received, received);
+            uint256 most = received * (n + 1 > 4 ? 4 : n + 1) / 4;
+            assertEq(s.unlocked, (most < earned ? most : earned) - s.paid);
+            assertEq(address(coil).balance, received - s.paid);
+            if ((asks >> n) & 1 == 1 && s.unlocked > 0 && s.pending == 0) {
+                vm.prank(creator);
+                coil.request(); // writes the book in between, which must not change any number
+            }
+        }
+    }
+
+    /// The creator fakes trades in one step. As long as the token would have lived anyway, this never frees more than it costs.
+    function testFuzz_fakedTradesNeverPay(uint64[8] calldata tax, uint8 when, uint64 fake, uint8 part) public {
+        uint256[2] memory freed;
+        for (uint256 run; run < 2; run++) {
+            coil = _make(creator);
+            for (uint256 n; n < 8; n++) {
+                uint256 t = uint256(tax[n]) + (run == 1 && n == when % 8 ? fake : 0);
+                _trade(coil, t, t * part / 255);
+                _step(n + 1);
+            }
+            TheCoil.Status memory s = coil.status();
+            vm.assume(s.forHolders == 0);
+            freed[run] = s.received - s.held;
+        }
+        assertLe(freed[1], freed[0] + fake + 8, "8 for rounding");
     }
 }

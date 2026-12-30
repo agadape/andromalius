@@ -1,6 +1,8 @@
 # Security review
 
-Our own review of version 2, made on 24 December 2026. **It is not an audit.** The people who wrote the contracts also reviewed them.
+Our own review of version 2, made on 24 December 2026, and of the new vault of version 3, made on 30 December 2026. **It is not an audit.** The people who wrote the contracts also reviewed them.
+
+Version 3 changes The Coil only: royalty is released while the token is traded, and goes to the holders when the trading stops. The Seal is the same contract as before.
 
 Covered: [`TheCoil.sol`](contracts/src/TheCoil.sol) and [`TheSeal.sol`](contracts/src/TheSeal.sol), and how they are called by OpenFour's TaxToken and ForwardVault. Not covered: the inner workings of OpenFour, Zama and OpenZeppelin.
 
@@ -8,18 +10,26 @@ Covered: [`TheCoil.sol`](contracts/src/TheCoil.sol) and [`TheSeal.sol`](contract
 
 | Method | Result |
 | --- | --- |
-| Read both contracts line by line, looking for ways to be paid without a count, to keep someone's tokens, or to read a ballot | One bug, fixed (F1). Six accepted risks (R1 to R6) |
-| Slither 0.11.6, 76 detectors | 39 entries, no new problem. It did not find F1 |
-| 65 contract tests, five of them for the testnet handout and four with random input, repeated 500 times with three different seeds | All pass |
-| 12 faults planted one at a time | All 12 caught |
+| Read both contracts line by line, looking for ways to be paid without a count, to keep someone's tokens, or to read a ballot | One bug, fixed (F1). Eight accepted risks (R1 to R8) |
+| Slither, 76 detectors | 39 entries on version 2.1 and 42 on version 3, no new problem. It did not find F1 |
+| 78 contract tests, five of them for the testnet handout. Those with random input ran 3,000 times with each of three different seeds | All pass |
+| 28 faults planted one at a time | All 28 caught |
+| Every plan of faked trades from a small grid, against the new rule | None made a profit |
+| The new vault in a real launch on a copy of BSC testnet | 18 checks pass |
 | Holder rewards against the real token on a copy of BSC testnet | Pass |
 | Attacks on the privacy of ballots, live | See [PRIVACY.md](PRIVACY.md) |
 
-Raw output: [Slither](../spikes/logs/s45_slither.txt), [planted faults](../spikes/logs/s45_faults.txt) and the [script](../spikes/s45_faults.py) behind them.
+Raw output: Slither for [version 2.1](../spikes/logs/s45_slither.txt) and [version 3](../spikes/logs/s79_slither.txt), [planted faults](../spikes/logs/s75_faults.txt) and the [script](../spikes/s45_faults.py) behind them, [faked trades](../spikes/logs/s75_rules.txt), [real launch](../spikes/logs/s76_real_launch.txt).
+
+## What version 3 fixes: a dead token paid everything
+
+This was a weakness of the rules, not a bug in the code. Version 2.1 released by time alone. A creator could stop working on the first day, come back once per step, and collect all of the royalty while nobody traded the token any more. Holders could delay that twice in a row and no longer. A test on the real contract showed it, and so did real tokens: in 27 of 44, weeks 2 to 4 together brought less than 1% of the royalty of week 1.
+
+In version 3 the same dead token pays a quarter, and the rest goes to the holders (`test_deadTokenPaysAQuarterAndTheRestGoesToHolders`). Holding a crowd back until the second step does not help either (`test_holdingTheCrowdBackBringsNothing`). Tokens launched before 30 December keep the old rule.
 
 ## F1. Paid without a count, by breaking the quorum after the window
 
-**Serious. Found and fixed on 24 December 2026. Version 2.1 on testnet has the fix. Tokens launched on 23 December run version 2 and keep the bug. The website warns on their pages.**
+**Serious. Found and fixed on 24 December 2026. Version 2.1 and later have the fix. Tokens launched on 23 December run version 2 and keep the bug. The website warns on their pages.**
 
 Leaving was blocked while a window ran, but not between its end and the count. In that gap nobody can join any more. A creator could:
 
@@ -44,15 +54,17 @@ On testnet we asked both versions the same question, "may the creator's wallet l
 
 - **R1. Somebody has to open the verdict.** If nobody counts and posts the answer within three days, the release goes through as "no objection". A creator can simply wait. Anyone can do both steps, and one objecting holder is enough as long as Zama answers. If Zama is silent for three days, the creator is paid even if everybody objected. Without this rule an outage could lock the royalty forever.
 - **R2. Wallets are not people.** One person with enough tokens in enough wallets can delay a release, defeat an objection or, by owning all the other counted wallets, read the last ballot. No contract can see this.
-- **R3. Sharing with holders happens at one moment.** After a creator disappears, each of the ten parts goes to whoever holds the token right then. Somebody can buy shortly before and sell shortly after. Borrowed money may make this possible inside one transaction. We have not tried it. Paying in ten parts and the token's own tax make it less attractive, but on a token with little liquidity they may not be enough.
+- **R3. Sharing with holders happens at one moment.** After the trading stops or a creator disappears, each of the ten parts goes to whoever holds the token right then. Somebody can buy shortly before and sell shortly after. Borrowed money may make this possible inside one transaction. We have not tried it. Paying in ten parts and the token's own tax make it less attractive, but on a token with little liquidity they may not be enough.
 - **R4. OpenFour can upgrade its ForwardVault.** Whoever controls that upgrade could redirect royalty that has not reached The Coil yet. What is already held is out of reach.
 - **R5. No admin, no upgrade.** Nobody can take the money or change the rules, and nobody can repair a bug in a token that is already launched. F1 shows what that costs.
 - **R6. An objection only delays, and a creator can fake presence or buy votes with the first release.** These follow from the rules and are not bugs. The numbers are in [PRIVACY.md, Limits](PRIVACY.md#limits).
+- **R7. The market can be nudged.** Faked trades bring no profit, because a step frees at most the tax paid in it. They can keep a dead token from being declared dead, for a tenth of what is held once in four steps. The numbers are in [PRIVACY.md, Limits](PRIVACY.md#limits).
+- **R8. The vault relies on the token's tax counter.** `totalTaxCollected()` belongs to OpenFour's token. If it stops working, the vault frees less than it should, never more (`test_brokenTaxCounterFreesLessNotMore`). Then the held part can end up with the holders although the token is alive.
 
 Smaller points:
 
-- The testnet template allows windows as short as one minute, for demos. A mainnet template needs a longer minimum, because holders have to notice a request.
-- Wrapped BNB sent to The Coil by mistake stays there. The royalty itself arrives as BNB.
+- The testnet template allows windows as short as one minute, for demos. A mainnet template needs a longer minimum, because holders have to notice a request, and longer steps, because a few quiet minutes say nothing about a token.
+- The Coil refuses BNB from anyone but its ForwardVault. Wrapped BNB sent to it by mistake stays there. The royalty itself arrives as BNB.
 - A creator wallet that refuses BNB does not lose the money. It stays in the vault until the next step.
 
 ## What Slither reported

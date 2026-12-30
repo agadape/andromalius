@@ -1,0 +1,56 @@
+    5s OK   the creator launches 0x5a30995aaf7d5c8d243bf49f30a71f54aef8322e213d5c28faa3ecd0d035469b 
+    5s TOKEN 0x46268B1A4287300A442F0eFeB090936832E78b5C
+    8s forward 0xDd866f3acd23c6a431BDef1C78122Df683C355eA coil 0x4590eeFB6b9B87B8DC5E80595cDC63701A6FbC3C seal 0xA20f3a5EFa8f72e9B38E729930CA7EDEC1435350
+   12s OK   a holder buys everything on sale 0x14ef9a52e5e6d96e5a229485d790145849bebf6d207847aa7dbc29c41d2c38e0 
+   23s OK   passes 1% to holder 2 0x228876b4a103cbe8090e4fcd27e14e162a1d78f70d6a4cc04f80060655b30f5b 
+   26s OK   passes 1% to holder 3 0xe514ec2b6a45dcf6958f83d3c2f3715bb35890345b0a6254d9bcff595f83b2fe 
+   28s OK   passes 1% to holder 4 0x1ed222f174f8ec2ee0089b20d5e939a288dc9a5516f7847be8ae0ce65d3d5d89 
+   30s OK   passes 1% to holder 5 0xf8098d9763e5dabfb64450e1f883a36a34899ba9c1719f17f68a3c019c8d3bf8 
+   32s OK   the tax moves on to The Coil 0x3588f5fa5b654c1e79992ed8d9928682e3725321d70b2ca3c844af8ca648c7f7 
+   63s OK   holder 3 lets The Seal take tokens 0x5dad19844574e8e45b9010b920ec7d405a8940ea0c3ebd5d4059832d6556bf81 
+   65s OK   holder 2 lets The Seal take tokens 0x535e160e2681891552f65f4fa3b3d32354cb36911eda417d0eec8648f08be529 
+   65s OK   holder 1 lets The Seal take tokens 0x97b7f041e24315eaba102f6adc70bdf40b4deb687e0bf12e317dc829309b78e0 
+   65s OK   holder 4 lets The Seal take tokens 0xb73a9b3efbe2ef2854c821e59f271ef0f4649683abcc9fcb810bbb35dc95ff87 
+   68s OK   holder 5 lets The Seal take tokens 0x7920142766760b77b387f4fe3573597a8e39e7fdbf030f7a0a337a81819905f5 
+   68s OK   holder 3 locks 1% with a sealed ballot 0x8e84a60227e86d9e64cc2434ae9ad49bd37c4b7062f827fa44f61bdac9ce239d 
+   69s OK   holder 1 locks 1% with a sealed ballot 0x049400009098f24448c08d1221c246278aeed9ffcc08e52a2877d69f873bbb7d 
+   71s OK   holder 2 locks 1% with a sealed ballot 0xd3645e0518247a57c7d8e74336e0bcafed1a735abd778c0292929221e289f786 
+   72s OK   holder 4 locks 1% with a sealed ballot 0x2d698c589068d7f9316854754bd1cf15841f6e3ecfcc8358dac56e9e5b22df3c 
+   73s OK   holder 5 locks 1% with a sealed ballot 0x9bbf8171b8f0462470ea2dc09467fe1dd5821dc8df096a15fe5dee85734ee568 
+   77s ballots 5 counted 500000000 needed 500000000
+   77s       now | received 0.0000846 held 0 can ask 0 paid 0 quiet 0 for holders 0
+   82s OK   step 1: buys on PancakeSwap 0xed92432bef20d86d31714a10f03e8eba5258857f8318893fae70fa9afa8fb708 
+   85s OK   lets PancakeSwap take tokens 0x4d84c72750685638fac03850d0e5570d3957364d04a04d609df27175640ccee0 
+   90s OK   step 1: sells them again 0x49261f5cc90bc9195b266da2eef76edc01819d3ae7dc9ba6cd20158015f6d090 
+   93s OK   step 1: the tax moves on 0x823c9f39c8ddb344585a50d65834a40121d9abf0114982fb40a62748a8e80340 
+   95s       step 1 so far | received 0.000155675129205704 held 0 can ask 0 paid 0 quiet 0 for holders 0
+  128s OK   request 1 0xc5a3bb65302ae233c87ab27e7b15dd3f8957ccc0233c1f051461cf1ab9d37461 StepClosed(0, 155675129205704, 184013155089481, 38918782301426, 116756346904278) Requested(1, 38918782301426)
+  134s OK   step 2: buys on PancakeSwap 0xecb67ea86092992485caf2b7e349b6812f445b9cc9313b38a42b28faeb0b176b 
+  142s OK   step 2: sells them again 0xbded44660a03e92cfb10570323e8b1905fea27edb1a007df26b901a22a36ccaa 
+  147s OK   step 2: the tax moves on 0xc7466bb69061e08d269427bffedd503d5604cf2414bcfd926286591323c301d8 
+  150s       step 2 so far | received 0.000226742488150579 held 0.000116756346904278 can ask 0.000038918782301426 paid 0 quiet 0 for holders 0
+  206s OK   the ballots are counted without opening them 0xe0c8caec74a26f2cba8a56c1e207c79fde57f8eadc43144fee07be34a0704b9b 
+  226s OK   Zama opens the one answer 0x45baa69216c86c59c567b9cd2b7d67ece3d254975df47490f3f4a0d4bc89cf6c 
+  233s OK   the answer is applied 0x053700629da90fa57b146f42a5f918d0a04caa2f579bf476f8b8b23432446506 Delayed(1, 1, 1798594553)
+  248s OK   step 3: buys on PancakeSwap 0xd6f2335313d6265452d471f46ad30498e42c87908799fc0a9fe370d23de7bfed 
+  254s OK   step 3: sells them again 0xb4ef5dc558aeec38abfa7eaf7a8ac9d1cd421179fecb5b8253526d2fd597d1c8 StepClosed(1, 71067358944875, 84003970384011, 84003970384011, 103819735465142)
+  262s OK   step 3: the tax moves on 0x2f6cc8814debb0ebdc3bacacaf11155be2dda28a81e87a32067096fa3d376c0c 
+  266s       step 3 so far | received 0.000297802097423465 held 0.000103819735465142 can ask 0.000122922752685437 paid 0 quiet 0 for holders 0
+  373s OK   step 4: buys on PancakeSwap 0x131e1342705bfd3aa0e534f6c33bbe1e41d95d8bd8690b3a8d342da3ea71b1bd 
+  377s OK   holder 5 seals a new ballot 0xd23ffeb40bed5527e20e3871ff15c73d1c60275ce8b676122bbe66c24492d086 
+  378s OK   holder 4 seals a new ballot 0xc737d523566f058814b8c90ec689c85de66259b4e5615a42d5f9d24e490377b1 
+  379s OK   step 4: sells them again 0xbb79b82153f65ab3af7bc57665b271f8c4f6de19be9613db77713d1f98272b2b StepClosed(2, 71059609272886, 83994810015229, 83994810015229, 90884534722799)
+  380s OK   request 2 0x9a49f07f90171461861f71ff95807655d8f69d38e3536cb8921c7218154be97f Requested(2, 206917562700666)
+  380s OK   step 4: the tax moves on 0x796e6e22b3bf44d493286f0e5c7b5248830987939cb52f16cdb9053129d52c21 
+  383s       step 4 so far | received 0.000368853977546436 held 0.000090884534722799 can ask 0.000206917562700666 paid 0 quiet 0 for holders 0
+  444s OK   the ballots are counted without opening them 0x3dcf0400dcc4ad5f61407755a59a76cb1a935997bdfa46206e4fffd49d5e7884 
+  459s OK   Zama opens the one answer 0x4df3c1c697042a26daa37ba309a27d775c4f0eb27b1ea95b78cebad2ae61860a 
+  464s OK   the answer is applied 0x40339ca535ce8b2933e7afb761e059579b70545aa8521340e55c1ab5cc8b9524 Paid(0x2e56519021ba3d1f2BD583fC1caA3abA77Dc03C8, 206917562700666)
+  466s NOBODY TRADES FROM HERE ON
+  467s       last trade | received 0.000368853977546436 held 0.000090884534722799 can ask 0 paid 0.000206917562700666 quiet 0 for holders 0
+  468s sharing now: NothingForHolders
+  471s OK   the creator checks in and stays 0x97e667429eac2f30c19baedea9060a37c1ef14ff5c36d6893b87010627f5493a 
+  471s       quiet steps 0 | received 0.000368853977546436 held 0.000090884534722799 can ask 0 paid 0.000206917562700666 quiet 0 for holders 0
+  606s       quiet steps 1 | received 0.000368853977546436 held 0.000077950740941551 can ask 0.000083985673904219 paid 0.000206917562700666 quiet 1 for holders 0
+  726s       quiet steps 2 | received 0.000368853977546436 held 0.000077950740941551 can ask 0.000083985673904219 paid 0.000206917562700666 quiet 2 for holders 0
+stopped here: this computer lost its internet connection (ENOTFOUND). The rest is in s78_ash_end.txt.

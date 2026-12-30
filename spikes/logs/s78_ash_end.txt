@@ -1,0 +1,21 @@
+    4s forward 0xDd866f3acd23c6a431BDef1C78122Df683C355eA coil 0x4590eeFB6b9B87B8DC5E80595cDC63701A6FbC3C seal 0xA20f3a5EFa8f72e9B38E729930CA7EDEC1435350
+    7s ballots 5 counted 500000000 needed 500000000
+    9s       now | received 0.000368853977546436 held 0 can ask 0.000083985673904219 paid 0.000206917562700666 quiet 0 for holders 0.000077950740941551
+   16s       last trade | received 0.000368853977546436 held 0 can ask 0.000083985673904219 paid 0.000206917562700666 quiet 0 for holders 0.000077950740941551
+   19s       trading stopped | received 0.000368853977546436 held 0 can ask 0.000083985673904219 paid 0.000206917562700666 quiet 0 for holders 0.000077950740941551
+   20s creator still there: true | asking for what was free before: ACCEPTED
+   35s OK   part 1 of ten for the holders 0x789b8945ea3f018402a44ea41e313cde407de9a39fe3f509c6e795cadd184ba5 StepClosed(3, 71051880122971, 83985673904219, 83985673904219, 0) TradingStopped(77950740941551) SharedWithHolders(7795074094155, 9)
+   39s again at once: TooEarly
+  140s OK   part 2 of ten for the holders 0xb198a3ff7161cad201a984b690d75dc237b2b1676008ab7d6da9b8e152448bbf StepClosed(21, 0, 0, 0, 0) SharedWithHolders(7795074094155, 8)
+  321s OK   part 3 of ten for the holders 0x54a7996aabd1c5e8a2b132f833d6c33d95dc356f618b6a91505be3becf5fce93 StepClosed(22, 0, 0, 0, 0) SharedWithHolders(7795074094155, 7)
+  391s OK   part 4 of ten for the holders 0x0b185f75893b38b518bcf1637ab5d2c9ee9aa18ae97616bd164f6b747bb7df26 StepClosed(23, 0, 0, 0, 0) SharedWithHolders(7795074094155, 6)
+  460s OK   part 5 of ten for the holders 0xb20f6d1778cd511c5744c230bbb5f298b005681e033bea59030a057e612c2964 SharedWithHolders(7795074094155, 5)
+  532s OK   part 6 of ten for the holders 0x81e176986fa2ba8a917c04abc1d16e46bca41811f9dab964fe26ed74d5ebd23c StepClosed(24, 0, 0, 0, 0) SharedWithHolders(7795074094155, 4)
+  599s OK   part 7 of ten for the holders 0xd00309d42b693704f32d74c9f10f1c8d1642129d2c9f27690c31b6f763ab1016 StepClosed(25, 0, 0, 0, 0) SharedWithHolders(7795074094155, 3)
+  679s OK   part 8 of ten for the holders 0xb3f1c0490ecfa0c3a0266a6503ed47fe6121029c21cde24fd4d61eb0a53dff34 SharedWithHolders(7795074094155, 2)
+  747s OK   part 9 of ten for the holders 0x12d6c595ce7c320c79e77d125531aeaebb7fb3be6077d107f6d269ec5ee674c3 StepClosed(26, 0, 0, 0, 0) SharedWithHolders(7795074094155, 1)
+  818s OK   part 10 of ten for the holders 0x23f809d397339a3ba7a1630d71310de2d1e36f150c0ae3474c99e3e8427d4784 SharedWithHolders(7795074094156, 1)
+  857s       all parts shared | received 0.000368853977546436 held 0 can ask 0.000083985673904219 paid 0.000206917562700666 quiet 0 for holders 0
+  857s for the holders 0.000077950740941551 | reached our five holders and The Seal 0.000077950740941551 | 100.0%
+  857s the page's own rule and the contract agree on what was freed in 10 of 10 closed steps
+  858s every BNB accounted for: true

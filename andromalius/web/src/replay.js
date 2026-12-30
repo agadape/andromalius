@@ -1,6 +1,7 @@
 // Reads when a real Four.meme token paid its creator. Mainnet, read only: no wallet, no key, nothing is sent.
 import { encodeFunctionData as enc, decodeFunctionResult as dec, parseAbi } from 'viem';
 import { ARCHIVE } from './config.js';
+import { replay } from './pulse.js';
 
 const M3 = '0xcA11bde05977b3631167028862bE2a173976CA11', HELPER = '0xF251F83e40a78868FcfA3FA4599Dad6494E46034', WBNB = '0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c'; // Multicall3 and Four.meme's own TokenManagerHelper3
 const M = parseAbi(['struct C { address target; bool allowFailure; bytes callData; }', 'struct R { bool success; bytes returnData; }', 'function aggregate3(C[]) view returns (R[])', 'function getCurrentBlockTimestamp() view returns (uint256)', 'function getBlockNumber() view returns (uint256)']);
@@ -51,10 +52,12 @@ export async function readPayouts(token) {
   }
   const points = shown().map(p => [Math.max(0, (p.t - launch) / DAY), p.v]); if (points[0][0] > 0) points.unshift([0, 0]);
   const day = seen.find(p => p.v >= now.v * .9).t;
-  return { ok: true, token, name: (text('name', name) || text('symbol', symbol)).trim().slice(0, 40), unit, launch, now: now.t, total: now.v, most: Math.max(0, day - launch) / DAY, points: points.map(p => p.map(n => +n.toPrecision(7))) };
+  return { ok: true, share: Number(word(rate)) / 100, token, name: (text('name', name) || text('symbol', symbol)).trim().slice(0, 40), unit, launch, now: now.t, total: now.v, most: Math.max(0, day - launch) / DAY, points: points.map(p => p.map(n => +n.toPrecision(7))) };
 }
 
 /** Paid to the creator by that day. */
 export function paidBy(points, day) { let v = 0; for (let i = 0; i < points.length; i++) { const [d, x] = points[i]; if (d > day + .001) { const [d0, v0] = points[i - 1] ?? [0, 0]; return d === d0 ? x : v0 + (x - v0) * (day - d0) / (d - d0) * (day > d0); } v = x; } return v; }
-/** What The Coil would have released by that day: the same rule as `unlocked()` in the contract, for a creator who asks at every step and no objections. */
-export function releasedBy(points, day) { const n = Math.floor(day / STEP + 1e-6); return paidBy(points, n * STEP) * Math.min(4, n) / 4; }
+/** What The Coil would have done with the same payments, after 0, 1, 2 … steps. */
+export const coilOf = ({ points, share }) => Array.from({ length: DAYS / STEP + 1 }, (_, n) => replay(k => paidBy(points, k * STEP), n, share ?? 1));
+/** The state on one day: the last step that has ended. */
+export const onDay = (coil, day) => coil[Math.min(coil.length - 1, Math.floor(day / STEP + 1e-6))];

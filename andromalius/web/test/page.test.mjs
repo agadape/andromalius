@@ -93,6 +93,26 @@ test('kept numbers of other contracts, broken ones and no storage are left out',
   for (const text of ['{', 'null', '{"rules":"r","all":{}}', '{"rules":"r","all":[null,{"t":{"ok":true,"token":"<img>"},"s":{"at":1,"balance":{"big":"1"}}},{"t":{"ok":false},"s":{}}]}']) assert.deepEqual(recall({ getItem: () => text }, 'r'), [], text);
 });
 
+// ---- The rule of the vault, in whole numbers like the contract
+const { closeStep, running, replay } = await import('../src/pulse.js');
+test('a step frees a quarter of its own royalty, and older royalty only up to its tax', () => {
+  assert.deepEqual(closeStep({ held: 0n, royalty: 400n, tax: 440n, quiet: 0 }), { freed: 100n, held: 300n, lost: 0n, quiet: 0, faint: false });
+  assert.deepEqual(closeStep({ held: 300n, royalty: 40n, tax: 50n, quiet: 2 }), { freed: 50n, held: 290n, lost: 0n, quiet: 0, faint: false });
+  assert.deepEqual(closeStep({ held: 300n, royalty: 900n, tax: 1000n, quiet: 0 }), { freed: 525n, held: 675n, lost: 0n, quiet: 0, faint: false });
+});
+test('a tenth of what is held is just enough for a busy step, and the fourth quiet one gives the rest to the holders', () => {
+  assert.equal(closeStep({ held: 300n, royalty: 0n, tax: 30n, quiet: 3 }).quiet, 0); assert.equal(closeStep({ held: 300n, royalty: 0n, tax: 29n, quiet: 0 }).quiet, 1);
+  assert.deepEqual(closeStep({ held: 300n, royalty: 0n, tax: 0n, quiet: 3 }), { freed: 0n, held: 0n, lost: 300n, quiet: 0, faint: true });
+});
+test('the running step says how much trading is missing and what has to wait', () => {
+  const r = running({ start: 1000, stepTime: 100, held: 301n, stepRoyalty: 0n, stepTax: 10n, quiet: 1, balance: 500n, forHolders: 0n, unlocked: 150n }, 1250);
+  assert.deepEqual([r.step, r.ends, r.need, r.later, r.faint], [2, 1300, 21n, 49n, true]);
+});
+test('payments that all come first and then stop pay a quarter, steady ones pay as the steps allow', () => {
+  assert.deepEqual(replay(() => 8, 4), { out: 2, lost: 0, died: 0, quiet: 3 }); assert.deepEqual(replay(() => 8, 5), { out: 2, lost: 6, died: 5, quiet: 4 });
+  const even = replay(k => k * 4, 4); assert.equal(even.lost, 0); assert.ok(even.out <= 16 && even.out >= 10); assert.ok(replay(k => k * 4, 4, .5).out >= even.out);
+});
+
 // ---- Zama's public key
 const { fetchKey } = await import('../src/key.js');
 const LISTED = { response: { fheKeyInfo: [{ fhePublicKey: { urls: ['u:pk'] } }], crs: { 2048: { urls: ['u:crs'] } } } };

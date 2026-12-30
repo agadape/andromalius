@@ -1,0 +1,31 @@
+PART OF THE ROYALTY PAID TO A CREATOR WHO STAYS, no objections
+  held: step 1 only, k=0.5: 44 tokens median 25%, over 60% 9, under 30% 30 | all in step 1 25%, waits, then all in step 2 100%, even for 4 steps 100%, even for 12 steps 100%, halves each step 83%
+  held: step 1 only, k=0.75: 44 tokens median 25%, over 60% 9, under 30% 30 | all in step 1 25%, waits, then all in step 2 100%, even for 4 steps 100%, even for 12 steps 100%, halves each step 95%
+  held: step 1 only, k=1: 44 tokens median 26%, over 60% 10, under 30% 29 | all in step 1 25%, waits, then all in step 2 100%, even for 4 steps 100%, even for 12 steps 100%, halves each step 100%
+  held: step 1 only, k=1.5: 44 tokens median 26%, over 60% 10, under 30% 29 | all in step 1 25%, waits, then all in step 2 100%, even for 4 steps 100%, even for 12 steps 100%, halves each step 100%
+  held: step 1 only, k=2: 44 tokens median 26%, over 60% 10, under 30% 29 | all in step 1 25%, waits, then all in step 2 100%, even for 4 steps 100%, even for 12 steps 100%, halves each step 100%
+  held: every step, k=0.5: 44 tokens median 25%, over 60% 1, under 30% 36 | all in step 1 25%, waits, then all in step 2 25%, even for 4 steps 62%, even for 12 steps 71%, halves each step 48%
+  held: every step, k=0.75: 44 tokens median 25%, over 60% 4, under 30% 34 | all in step 1 25%, waits, then all in step 2 25%, even for 4 steps 81%, even for 12 steps 94%, halves each step 60%
+  held: every step, k=1: 44 tokens median 25%, over 60% 6, under 30% 33 | all in step 1 25%, waits, then all in step 2 25%, even for 4 steps 81%, even for 12 steps 94%, halves each step 72%
+  held: every step, k=1.5: 44 tokens median 25%, over 60% 7, under 30% 31 | all in step 1 25%, waits, then all in step 2 25%, even for 4 steps 81%, even for 12 steps 94%, halves each step 95%
+  held: every step, k=2: 44 tokens median 26%, over 60% 8, under 30% 30 | all in step 1 25%, waits, then all in step 2 25%, even for 4 steps 81%, even for 12 steps 94%, halves each step 95%
+
+FAKED TRADES, every step held: result of 1 BNB of faked royalty, for the best case of the creator
+share = part of the tax that is royalty; own = part of the supply the creator owns; rest of the tax goes to holders; 6% makers, 0.25% pool fee
+  k=0.5: share 50%: -1.34 -0.73 -0.23 | share 80%: -0.58 -0.33 -0.14 | share 90%: -0.43 -0.26 -0.12 | share 100%: -0.32 -0.20 -0.11  (own 0, 50, 90%)
+  k=0.75: share 50%: -1.11 -0.61 -0.21 | share 80%: -0.34 -0.22 -0.12 | share 90%: -0.20 -0.14 -0.10 | share 100%: -0.08 -0.08 -0.08  (own 0, 50, 90%)
+  k=1: share 50%: -0.88 -0.49 -0.19 | share 80%: -0.11 -0.10 -0.09 | share 90%: +0.04 -0.03 -0.08 | share 100%: +0.15 +0.03 -0.06  (own 0, 50, 90%)
+  k=1.5: share 50%: -0.40 -0.26 -0.14 | share 80%: +0.36 +0.14 -0.05 | share 90%: +0.51 +0.21 -0.03 | share 100%: +0.62 +0.27 -0.01  (own 0, 50, 90%)
+  k=2: share 50%: +0.06 -0.02 -0.09 | share 80%: +0.83 +0.37 +0.00 | share 90%: +0.98 +0.44 +0.02 | share 100%: +1.09 +0.50 +0.03  (own 0, 50, 90%)
+
+THE RULE THAT WAS BUILT, first four weeks, no objections. share = part of the tax that is royalty (our launch page uses 90%)
+  share 90%: 44 tokens median 25%, over 60% 5, under 30% 34 | all in step 1 25%, waits, then all in step 2 25%, even for 4 steps 81%, even for 12 steps 94%, halves each step 68%
+  share 50%: 44 tokens median 26%, over 60% 8, under 30% 30 | all in step 1 25%, waits, then all in step 2 25%, even for 4 steps 81%, even for 12 steps 94%, halves each step 95%
+  share 20%: 44 tokens median 27%, over 60% 10, under 30% 28 | all in step 1 25%, waits, then all in step 2 25%, even for 4 steps 81%, even for 12 steps 94%, halves each step 95%
+
+A DEAD TOKEN WHOSE CREATOR FAKES TRADES: launch royalty 100, then nothing real. Best result of all plans tried, compared with doing nothing.
+own = part of the supply the creator owns, who then also gets that part of everything holders receive. 0.25% pool fee
+  share 100%, 10% tax: own 0%: -0.07 with (3, 0, 0, 0, 0) | own 50%: -0.17 with (3, 0, 0, 0, 0) | own 90%: -0.24 with (3, 0, 0, 0, 0) | own 100%: -0.26 with (3, 0, 0, 0, 0)
+  share 90%, 10% tax: own 0%: -0.07 with (3, 0, 0, 0, 0) | own 50%: -0.16 with (3, 0, 0, 0, 0) | own 90%: -0.22 with (3, 0, 0, 0, 0) | own 100%: -0.24 with (3, 0, 0, 0, 0)
+  share 50%, 10% tax: own 0%: -0.07 with (3, 0, 0, 0, 0) | own 50%: -0.12 with (3, 0, 0, 0, 0) | own 90%: -0.16 with (3, 0, 0, 0, 0) | own 100%: -0.17 with (3, 0, 0, 0, 0)
+  share 20%, 10% tax: own 0%: -0.07 with (3, 0, 0, 0, 0) | own 50%: -0.09 with (3, 0, 0, 0, 0) | own 90%: -0.11 with (3, 0, 0, 0, 0) | own 100%: -0.11 with (3, 0, 0, 0, 0)
