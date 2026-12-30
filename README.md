@@ -295,6 +295,8 @@ npm run check
 
 It builds the contracts on your computer, compares them byte by byte with BSC testnet, and follows six of our test tokens to their vaults. Two of them have the current vault. The other four have version 2.1, whose source is in [`archive/v2.1`](andromalius/contracts/archive/v2.1) and is not compared. It only reads and needs no wallet. Add a token address to check one you launched: `npm run check -- 0x...`. It does not check what the contracts of OpenFour and Zama do.
 
+You can also read the source without installing anything. [Sourcify](https://sourcify.dev), a public service that rebuilds a contract from its source and compares the result with the chain, has verified [The Coil](https://repo.sourcify.dev/97/0x59B11ce27d28ae82cC957fC3c5363C43C774839e), [The Seal](https://repo.sourcify.dev/97/0xF7b78D35f4E2E808F499f1A4dBFF0E8c53C7c2cA), [The Handout](https://repo.sourcify.dev/97/0xE4D306bf32fC4da57BA1798Cd97CdC751B4CFa9F), [version 2.1 of The Coil](https://repo.sourcify.dev/97/0xFa9FE8e07E8A40F60649fC867F260b847eC10702). Each token has its own small copy that points to these contracts, and `npm run check` follows that link.
+
 ## What comes next
 
 1. A round with independent holders on testnet.

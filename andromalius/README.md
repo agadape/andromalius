@@ -97,6 +97,8 @@ npm run check
 
 `npm run check` compares the contracts in this folder with the code on BSC testnet, byte by byte. It only reads.
 
+Sourcify has verified the source of [The Coil](https://repo.sourcify.dev/97/0x59B11ce27d28ae82cC957fC3c5363C43C774839e), [The Seal](https://repo.sourcify.dev/97/0xF7b78D35f4E2E808F499f1A4dBFF0E8c53C7c2cA), [The Handout](https://repo.sourcify.dev/97/0xE4D306bf32fC4da57BA1798Cd97CdC751B4CFa9F), [version 2.1 of The Coil](https://repo.sourcify.dev/97/0xFa9FE8e07E8A40F60649fC867F260b847eC10702). The status is "match" and not "exact match": the code that runs is the same, only the build note at its end differs.
+
 The page has a few of its own, for the history and the calendar file: `npm test` in `web`.
 
 ## Evidence
